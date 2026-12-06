@@ -1,0 +1,43 @@
+# 将 html/index.html 作为 GitHub Pages 首页发布
+# 说明：仓库文件结构不变，部署时生成站点目录，入口指向 html/index.html。
+# 后端为路径 A（Express + SQLite），Pages 仅托管静态页面，/api 接口不可用。
+name: Deploy Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp -r html css js images fonts data _site/
+          printf '%s' '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=html/index.html"><title>小宇宙 App 模仿</title></head><body><p>正在进入小宇宙，若未自动跳转请<a href="html/index.html">点击进入</a>。</p></body></html>' > _site/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
