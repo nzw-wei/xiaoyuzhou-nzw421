@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+
+# 环境变量（含 LLM API Key，禁止提交）
+.env
+backend/.env
+
+# 运行时生成的数据库（由 schema.sql + seed.sql 首次启动自动创建）
+backend/database/*.db
+backend/database/*.db-journal
+backend/database/*.db-wal
+backend/database/*.db-shm
+
+# 日志与临时文件
+*.log
+_tmp_*/
+.DS_Store
+Thumbs.db
+
+# 编辑器与本地工具
+.vscode/
+.idea/
+.trae/
+.screenshots/
+.trae-html-share-packages/

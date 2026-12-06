@@ -1,0 +1,28 @@
+{
+  "name": "xiaoyuzhou-app",
+  "version": "1.0.0",
+  "description": "小宇宙 App 模仿（网页设计与开发三级项目 + LLM 知识库问答实验）",
+  "main": "backend/app.js",
+  "scripts": {
+    "start": "node backend/app.js",
+    "dev": "node backend/app.js",
+    "test:api": "node backend/api-test.js",
+    "init:db": "node backend/database/init-db.js"
+  },
+  "keywords": [
+    "xiaoyuzhou",
+    "rag",
+    "express",
+    "sqlite"
+  ],
+  "author": "倪紫微 24002120421",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^1.1.1"
+  }
+}
