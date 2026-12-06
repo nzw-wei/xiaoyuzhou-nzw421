@@ -1,0 +1,473 @@
+/* ================================================================
+ * login.css —— login.html / register.html 共用样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 15:00
+ * 最后修改：2026-11-30 15:58（修正 375px 下验证码行溢出）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 说明：登录页与注册页结构一致（页头 + 单张表单卡片 + 页脚），
+ *       按「有独立样式才拆文件」的约定，两页共用这一份 CSS。
+ *
+ * 本页结构：
+ *   一、页面骨架
+ *   二、品牌区（已移除）
+ *   三、表单卡片
+ *   四、表单字段 / 错误态
+ *   五、验证码
+ *   六、按钮与链接
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * 一、页面骨架
+ * ---------------------------------------------------------------- */
+.ni_login_page {
+  flex: 1 1 auto;
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px var(--ni_page_gutter) 16px;
+}
+
+/* 登录 / 注册页与其他页面一样使用全站统一页脚 .ni_footer，
+ * 由 common.js 注入内容，本文件不再单独定义版权行样式。 */
+
+/* ----------------------------------------------------------------
+ * 二、品牌区（已移除）
+ * ----------------------------------------------------------------
+ * 原「logo + 听见更大的世界 + 卖点列表」用 position: sticky 固定在
+ * 视口顶部，移动端会压在表单上，现已从 login.html / register.html
+ * 删除该结构，相关样式不再保留。
+ * ---------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------
+ * 三、表单卡片
+ * ---------------------------------------------------------------- */
+.ni_login_card {
+  padding: 22px 22px 18px;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_lg);
+  box-shadow: 0 16px 43px rgba(26, 26, 30, 0.09);
+}
+
+.ni_login_card_title {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.ni_login_card_sub {
+  margin-top: 5px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+}
+
+/* ----------------------------------------------------------------
+ * 四、表单字段
+ * ---------------------------------------------------------------- */
+.ni_login_field {
+  margin-bottom: 9px;
+}
+
+.ni_login_label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ni_color_text_sub);
+}
+
+/* 必填星号（注册页使用） */
+.ni_login_required {
+  color: #3d7cae;
+  font-weight: 700;
+}
+
+.ni_login_input_wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--ni_color_bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--ni_radius_md);
+  transition: border-color var(--ni_transition), background var(--ni_transition);
+}
+
+.ni_login_input_wrap:focus-within {
+  background: var(--ni_color_card);
+  border-color: var(--ni_color_primary_light);
+}
+
+.ni_login_input_wrap > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--ni_color_text_light);
+}
+
+.ni_login_input_wrap input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.ni_login_input_wrap input::placeholder {
+  color: var(--ni_color_text_light);
+}
+
+/* 错误态：红框 + 抖动 */
+.ni_login_input_wrap_error {
+  border-color: #3d7cae;
+  animation: ni_login_shake 0.34s ease;
+}
+
+@keyframes ni_login_shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+.ni_login_error {
+  /* 无错误时不占高度，避免每个字段都白留一行把页面撑长 */
+  min-height: 0;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #3d7cae;
+  opacity: 0;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_login_error_show {
+  opacity: 1;
+}
+
+/* 密码可见切换 */
+.ni_login_eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  color: var(--ni_color_text_light);
+  transition: color var(--ni_transition);
+}
+
+.ni_login_eye svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ni_login_eye:hover,
+.ni_login_eye_on {
+  color: var(--ni_color_primary_deep);
+}
+
+/* 记住我 / 忘记密码 */
+.ni_login_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  margin: 4px 0 7px;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_login_remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.ni_login_checkbox {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ni_color_line);
+  border-radius: 4px;
+  transition: all var(--ni_transition);
+}
+
+.ni_login_checkbox::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--ni_transition);
+}
+
+.ni_login_checkbox_on {
+  background: var(--ni_color_primary);
+  border-color: var(--ni_color_primary);
+}
+
+.ni_login_checkbox_on::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.ni_login_forgot {
+  color: var(--ni_color_text_light);
+  transition: color var(--ni_transition);
+}
+
+.ni_login_forgot:hover {
+  color: var(--ni_color_primary_deep);
+}
+
+/* ----------------------------------------------------------------
+ * 五、图形验证码
+ * ---------------------------------------------------------------- */
+.ni_login_captcha_row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  /* 行内子项可收缩，避免验证码图块把整行撑出 390px 画布 */
+  min-width: 0;
+}
+
+.ni_login_captcha_row .ni_login_field {
+  flex: 1 1 0%;
+  /* 关键：去掉 flex 子项的 min-width:auto，否则输入框按内容宽度撑开整行 */
+  min-width: 0;
+  margin-bottom: 9px;
+}
+
+.ni_login_captcha_box {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 40px;
+  padding: 0;
+  margin-top: 22px;
+  overflow: hidden;
+  background: #f3f4f6;
+  border: 1px solid var(--ni_color_border, #e3e5ea);
+  border-radius: var(--ni_radius_md);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--ni_transition), box-shadow var(--ni_transition);
+}
+
+/* 服务端下发的 SVG 验证码图片：铺满图块，禁止拖拽与选中 */
+.ni_login_captcha_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* 加载中给个浅色底提示 */
+.ni_login_captcha_box_loading {
+  opacity: 0.6;
+}
+
+/* 拉取失败时的提示文字 */
+.ni_login_captcha_tip {
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_login_captcha_box:hover {
+  border-color: var(--ni_color_primary);
+  box-shadow: 0 0 0 3px var(--ni_color_primary_soft);
+}
+
+/* 刷新验证码时的轻微闪动，给用户「已换一张」的反馈 */
+.ni_login_captcha_box_flash {
+  animation: ni_login_captcha_flash 0.32s ease;
+}
+
+@keyframes ni_login_captcha_flash {
+  0% { opacity: 0.25; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ni_login_captcha_hint {
+  margin-top: -2px;
+  margin-bottom: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ni_color_text_light);
+}
+
+/* ----------------------------------------------------------------
+ * 六、按钮与链接
+ * ---------------------------------------------------------------- */
+.ni_login_submit {
+  width: 100%;
+  height: 42px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ni_color_primary_deep);
+  border-radius: var(--ni_radius_md);
+  box-shadow: 0 7px 18px rgba(123, 180, 232, 0.3);
+  transition: all var(--ni_transition);
+}
+
+.ni_login_submit:hover {
+  background: #3d7cae;
+}
+
+.ni_login_submit:active {
+  transform: scale(0.99);
+}
+
+.ni_login_submit_loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* 表单级错误提示 */
+.ni_login_form_error {
+  display: none;
+  padding: 9px 13px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #c0392b;
+  background: #fdecea;
+  border-radius: var(--ni_radius_sm);
+}
+
+.ni_login_form_error_show {
+  display: block;
+}
+
+/* 底部切换链接 */
+.ni_login_switch {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_login_switch a {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--ni_color_primary_deep);
+}
+
+.ni_login_switch a:hover {
+  text-decoration: underline;
+}
+
+/* 演示账号提示 */
+.ni_login_tips {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--ni_color_line);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ni_color_text_light);
+}
+
+.ni_login_tips b {
+  color: var(--ni_color_text_sub);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------
+ * 七、移动端定稿微调
+ * ----------------------------------------------------------------
+ * 新版任务书要求移动端（不要求响应式），原 1024/640 两档响应式
+ * 规则已废弃，统一收敛为下面一套尺寸。
+ * ---------------------------------------------------------------- */
+.ni_login_card {
+  padding: 16px 14px 14px;
+}
+
+.ni_login_captcha_box {
+  width: 83px;
+}
+
+/* 注册页把「邮箱 / 手机号」两个选填项并排，
+ * 少占一整行，整页高度更接近一屏 */
+.ni_login_pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+}
+
+.ni_login_pair .ni_login_field {
+  min-width: 0;
+  margin-bottom: 9px;
+}
+
+/* ----------------------------------------------------------------
+ * 八、注册页专用：密码强度条
+ * ----------------------------------------------------------------
+ * 强度条由 js/register.js 动态插入到密码输入框的包裹层之后，
+ * 因此样式写在本文件末尾，与登录页共用同一套配色变量。
+ * ---------------------------------------------------------------- */
+.ni_reg_strength_row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 13px;
+  min-height: 5px;
+}
+
+.ni_reg_strength {
+  display: block;
+  flex: 1;
+  height: 4px;
+  background: var(--ni_color_bg);
+  border-radius: 2px;
+  transition: background var(--ni_transition);
+}
+
+.ni_reg_strength_1 {
+  background: #3d7cae;
+}
+
+.ni_reg_strength_2 {
+  background: #e8a13c;
+}
+
+.ni_reg_strength_3 {
+  background: #37b26c;
+}
+
+.ni_reg_strength_text {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+  min-width: 56px;
+  text-align: right;
+}
+
+/* 登录按钮下方的小字注册入口 */
+.ni_login_below {
+  margin-top: 13px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_login_below a {
+  color: var(--ni_color_primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.ni_login_below a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,14 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "userId": "24002120421",
+    "nickname": "倪紫微",
+    "avatar": "../images/avatar-user.svg",
+    "signature": "用耳朵丈量世界的宽度",
+    "listenCount": 3862,
+    "favoriteCount": 128,
+    "followCount": 46,
+    "joinedTime": "2024-03-15T10:00:00"
+  }
+}

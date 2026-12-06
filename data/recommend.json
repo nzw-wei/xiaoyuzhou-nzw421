@@ -1,0 +1,109 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "banners": [
+      {
+        "id": "banner-01",
+        "title": "AI 大模型如何重塑内容产业",
+        "tag": "本周精选",
+        "cover": "../images/cover-01.svg",
+        "episodeId": "ep-001"
+      },
+      {
+        "id": "banner-02",
+        "title": "一家公司从巅峰到破产的三年",
+        "tag": "深度长文",
+        "cover": "../images/cover-02.svg",
+        "episodeId": "ep-003"
+      },
+      {
+        "id": "banner-03",
+        "title": "为什么我们总是难以入睡",
+        "tag": "生活科学",
+        "cover": "../images/cover-04.svg",
+        "episodeId": "ep-005"
+      },
+      {
+        "id": "banner-04",
+        "title": "好设计是如何解决真实问题的",
+        "tag": "设计观察",
+        "cover": "../images/cover-05.svg",
+        "episodeId": "ep-007"
+      }
+    ],
+    "categories": [
+      {
+        "id": "tech",
+        "name": "科技"
+      },
+      {
+        "id": "business",
+        "name": "商业"
+      },
+      {
+        "id": "culture",
+        "name": "人文"
+      },
+      {
+        "id": "life",
+        "name": "生活"
+      },
+      {
+        "id": "design",
+        "name": "设计"
+      }
+    ],
+    "podcasts": [
+      {
+        "id": "podcast-01",
+        "name": "科技早知道",
+        "cover": "../images/cover-01.svg",
+        "subscriberCount": 486200,
+        "categoryIds": [
+          "tech",
+          "business"
+        ]
+      },
+      {
+        "id": "podcast-02",
+        "name": "商业内幕档案",
+        "cover": "../images/cover-02.svg",
+        "subscriberCount": 312800,
+        "categoryIds": [
+          "business"
+        ]
+      },
+      {
+        "id": "podcast-03",
+        "name": "人文夜读",
+        "cover": "../images/cover-03.svg",
+        "subscriberCount": 205400,
+        "categoryIds": [
+          "culture",
+          "life"
+        ]
+      },
+      {
+        "id": "podcast-04",
+        "name": "生活实验室",
+        "cover": "../images/cover-04.svg",
+        "subscriberCount": 178900,
+        "categoryIds": [
+          "life",
+          "tech"
+        ]
+      },
+      {
+        "id": "podcast-05",
+        "name": "设计观察者",
+        "cover": "../images/cover-05.svg",
+        "subscriberCount": 142300,
+        "categoryIds": [
+          "design",
+          "tech"
+        ]
+      }
+    ]
+  }
+}

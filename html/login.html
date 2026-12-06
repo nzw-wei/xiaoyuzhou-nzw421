@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：账号登录 login.html（二级页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-11 15:00
+  最后修改：2026-11-30 13:50（移动端单列布局）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  安全措施：① 密码由后端 scrypt 加盐哈希存储，明文不落库
+            ② 前端图形验证码校验（满足「密码加密 或 验证码 至少 1 项」）
+            ③ 登录态用 token 保存在 localStorage，8 小时过期
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 账号登录">
+  <title>账号登录 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <div class="ni_app">
+
+    <!-- ========== 页头：顶部导航 ========== -->
+    <header class="ni_nav ni_nav_blur ni_nav_bar" id="ni_nav">
+      <div class="ni_nav_wrap">
+        <button class="ni_nav_btn ni_nav_back" type="button" data-ni_action="back" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="ni_nav_center">登录</span>
+      </div>
+    </header>
+
+    <!-- ========== 主体 ========== -->
+    <main class="ni_login_page" id="ni_loginPage">
+
+      <!-- 表单卡片 -->
+      <section class="ni_login_card">
+        <h2 class="ni_login_card_title">欢迎回来</h2>
+        <p class="ni_login_card_sub">使用账号与密码登录，新用户请先注册</p>
+
+        <form id="ni_loginForm" novalidate>
+
+          <!-- 账号 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_username">账号</label>
+            <div class="ni_login_input_wrap" id="ni_usernameWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+              <input type="text" id="ni_username" name="username" placeholder="请输入账号，如 demo" autocomplete="username" maxlength="20">
+            </div>
+            <div class="ni_login_error" id="ni_usernameError"></div>
+          </div>
+
+          <!-- 密码 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_password">密码</label>
+            <div class="ni_login_input_wrap" id="ni_passwordWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <input type="password" id="ni_password" name="password" placeholder="请输入密码（不少于 6 位）" autocomplete="current-password">
+              <button class="ni_login_eye" id="ni_passwordEye" type="button" aria-label="显示或隐藏密码">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="ni_login_error" id="ni_passwordError"></div>
+          </div>
+
+          <!-- 图形验证码 -->
+          <div class="ni_login_captcha_row">
+            <div class="ni_login_field">
+              <label class="ni_login_label" for="ni_captcha">图形验证码</label>
+              <div class="ni_login_input_wrap" id="ni_captchaWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+                <input type="text" id="ni_captcha" name="captcha" placeholder="请输入右侧 4 位字符" maxlength="4" autocomplete="off">
+              </div>
+              <div class="ni_login_error" id="ni_captchaError"></div>
+            </div>
+            <div class="ni_login_captcha_box" id="ni_captchaBox" title="看不清？点击换一张">----</div>
+          </div>
+          <p class="ni_login_captcha_hint">验证码不区分大小写，点击图块可刷新</p>
+
+          <!-- 记住账号 -->
+          <div class="ni_login_row">
+            <span class="ni_login_remember" id="ni_remember">
+              <span class="ni_login_checkbox" id="ni_rememberBox"></span>
+              记住账号
+            </span>
+          </div>
+
+          <!-- 表单级错误 -->
+          <div class="ni_login_form_error" id="ni_formError"></div>
+
+          <button class="ni_login_submit" id="ni_loginSubmit" type="submit">登录</button>
+
+          <!-- 登录按钮下方的小字注册入口 -->
+          <div class="ni_login_below">
+            还没有账号？
+            <a href="register.html" id="ni_loginToReg">点此注册</a>
+          </div>
+        </form>
+
+        <div class="ni_login_tips">
+          <b>演示账号</b>：普通用户 demo / demo123456<br>
+          管理员 24002120421 / admin123456<br>
+          密码由后端 scrypt 加盐哈希后存储。
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== 页脚（与其余页面统一，内容由 common.js 注入） ========== -->
+    <footer class="ni_footer" id="ni_footer"></footer>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

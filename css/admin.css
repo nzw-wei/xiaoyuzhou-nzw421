@@ -1,0 +1,1543 @@
+/* ================================================================
+ * admin.css —— 内容管理后台样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-10 20:10
+ * 最后修改：2026-11-30 15:58（补后台页脚样式）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 目录：
+ *   一、页面骨架（顶栏 / 左侧菜单 / 右侧内容）
+ *   二、统计卡
+ *   三、图表卡片
+ *   四、工具栏（搜索框 / 状态筛选 / 计数）
+ *   五、数据表格与分页
+ *   六、按钮
+ *   七、弹窗与表单
+ *   八、响应式
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * 一、页面骨架
+ * ---------------------------------------------------------------- */
+.ni_admin_app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ni_color_bg);
+}
+
+/* 顶栏 */
+.ni_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: var(--ni_nav_height);
+  padding: 0 var(--ni_page_gutter);
+  background: var(--ni_color_card);
+  border-bottom: 1px solid var(--ni_color_line);
+}
+
+.ni_admin_topbar_left,
+.ni_admin_topbar_right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.ni_admin_logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ni_admin_logo img {
+  width: 27px;
+  height: 27px;
+}
+
+.ni_admin_logo_name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_topbar_divider {
+  width: 1px;
+  height: 16px;
+  background: var(--ni_color_line);
+}
+
+.ni_admin_topbar_title {
+  font-size: 13px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_api_state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 23px;
+  padding: 0 9px;
+  font-size: 11px;
+  color: #2f9e5f;
+  background: rgba(47, 158, 95, 0.1);
+  border-radius: 12px;
+}
+
+.ni_admin_api_state::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.ni_admin_api_state_error {
+  color: #3d7cae;
+  background: rgba(232, 76, 60, 0.1);
+}
+
+.ni_admin_topbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+  background: transparent;
+  border-radius: var(--ni_radius_sm);
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_topbtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ni_admin_topbtn:hover {
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+}
+
+/* 主体：移动端改为纵向 — 顶部横向菜单 + 下方内容区 */
+.ni_admin_body {
+  flex: 1;
+  display: block;
+  min-height: 0;
+  width: 100%;
+}
+
+/* 菜单：移动端从左侧竖排改成顶部横向可滑动的胶囊条 */
+.ni_admin_side {
+  position: sticky;
+  top: var(--ni_nav_height);
+  z-index: 90;
+  align-self: auto;
+  display: block;
+  height: auto;
+  padding: 7px var(--ni_page_gutter);
+  border-right: none;
+  border-bottom: 1px solid var(--ni_color_line);
+  background: var(--ni_color_card);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ni_admin_side::-webkit-scrollbar {
+  display: none;
+}
+
+.ni_admin_menu {
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+  width: max-content;
+}
+
+/* 分组标题在横向菜单里改为小标签 */
+.ni_admin_menu_group {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ni_color_text_light);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.ni_admin_menu_item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 13px;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ni_color_text_sub);
+  border-radius: var(--ni_radius_full);
+  text-align: left;
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_menu_item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ni_admin_menu_item:hover {
+  color: var(--ni_color_text);
+  background: var(--ni_color_bg);
+}
+
+.ni_admin_menu_item_active {
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+  font-weight: 600;
+}
+
+.ni_admin_menu_item_active:hover {
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+}
+
+.ni_admin_menu_badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  color: #fff;
+  background: #e8a13c;
+  border-radius: 8px;
+}
+
+.ni_admin_menu_badge:empty,
+.ni_admin_menu_badge_zero {
+  display: none;
+}
+
+.ni_admin_side_foot {
+  padding: 13px 11px 0;
+  border-top: 1px solid var(--ni_color_line);
+}
+
+.ni_admin_side_foot_name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_side_foot_tip {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+/* 右侧内容 */
+.ni_admin_main {
+  min-width: 0;
+  padding: 25px var(--ni_page_gutter) 43px;
+}
+
+.ni_admin_panel_hide {
+  display: none;
+}
+
+.ni_admin_page_head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.ni_admin_page_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_page_desc {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_page_desc code {
+  padding: 1px 5px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11px;
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+  border-radius: 4px;
+}
+
+/* ----------------------------------------------------------------
+ * 二、统计卡
+ * ---------------------------------------------------------------- */
+.ni_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.ni_admin_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 13px;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_md);
+  box-shadow: var(--ni_shadow_sm);
+  transition: transform var(--ni_transition), box-shadow var(--ni_transition);
+}
+
+.ni_admin_stat:active {
+  transform: scale(0.985);
+}
+
+.ni_admin_stat_label {
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_stat_value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ni_color_text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ni_admin_stat_value_warn {
+  color: #e8a13c;
+}
+
+.ni_admin_stat_foot {
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+/* ----------------------------------------------------------------
+ * 三、图表卡片
+ * ---------------------------------------------------------------- */
+.ni_admin_charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.ni_admin_chart_card {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 13px 11px;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_md);
+  box-shadow: var(--ni_shadow_sm);
+}
+
+.ni_admin_chart_span2 {
+  grid-column: span 1;
+}
+
+.ni_admin_chart_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.ni_admin_chart_title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_chart_desc {
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_chart_body {
+  position: relative;
+  flex: 1;
+  min-height: 198px;
+}
+
+.ni_admin_chart_body_center {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.ni_admin_chart_body canvas {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: 270px;
+}
+
+/* 环形图与图例并排时都允许收缩，避免 390 宽下把卡片撑出画布 */
+.ni_admin_chart_body_center canvas {
+  flex: 1 1 170px;
+}
+
+/* 环形图图例 */
+.ni_admin_legend {
+  flex: 1 1 145px;
+  width: auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.ni_admin_legend_item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--ni_color_text_sub);
+  white-space: nowrap;
+}
+
+.ni_admin_legend_dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.ni_admin_legend_name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_admin_legend_value {
+  font-weight: 600;
+  color: var(--ni_color_text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 水平进度条 */
+.ni_admin_bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 198px;
+}
+
+.ni_admin_bar_row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ni_admin_bar_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_bar_head b {
+  font-size: 13px;
+  color: var(--ni_color_text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ni_admin_bar_track {
+  height: 8px;
+  background: var(--ni_color_bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ni_admin_bar_fill {
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  transition: width 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ni_admin_bar_fill_pass {
+  background: #37b26c;
+}
+
+.ni_admin_bar_fill_pending {
+  background: #e8a13c;
+}
+
+.ni_admin_bar_fill_reject {
+  background: #3d7cae;
+}
+
+/* ----------------------------------------------------------------
+ * 四、工具栏
+ * ---------------------------------------------------------------- */
+.ni_admin_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+
+.ni_admin_search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 288px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 13px;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_md);
+  transition: border-color var(--ni_transition), box-shadow var(--ni_transition);
+}
+
+.ni_admin_search:focus-within {
+  border-color: var(--ni_color_primary);
+  box-shadow: 0 0 0 3px var(--ni_color_primary_soft);
+}
+
+.ni_admin_search svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin-left: 8px;
+  font-size: 16px;
+  color: var(--ni_color_text);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.ni_admin_search input::placeholder {
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ni_admin_chip {
+  height: 29px;
+  padding: 0 13px;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: 14px;
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_chip:hover {
+  color: var(--ni_color_primary_deep);
+  border-color: var(--ni_color_primary_light);
+}
+
+.ni_admin_chip_active {
+  color: #fff;
+  background: var(--ni_color_primary_deep);
+  border-color: var(--ni_color_primary);
+}
+
+.ni_admin_chip_active:hover {
+  color: #fff;
+}
+
+.ni_admin_toolbar_count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------
+ * 五、数据表格与分页
+ * ---------------------------------------------------------------- */
+.ni_admin_table_wrap {
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_lg);
+  overflow: hidden;
+  box-shadow: var(--ni_shadow_sm);
+}
+
+.ni_admin_table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.ni_admin_table thead th {
+  padding: 12px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ni_color_text_light);
+  text-align: left;
+  white-space: nowrap;
+  background: var(--ni_color_bg);
+  border-bottom: 1px solid var(--ni_color_line);
+}
+
+.ni_admin_table tbody td {
+  padding: 11px 13px;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+  border-bottom: 1px solid var(--ni_color_line);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ni_admin_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ni_admin_table tbody tr:hover td {
+  background: var(--ni_color_bg);
+}
+
+.ni_admin_td_strong {
+  font-weight: 600;
+  color: var(--ni_color_text) !important;
+}
+
+.ni_admin_th_cover {
+  width: 68px;
+}
+
+.ni_admin_th_op {
+  width: 117px;
+}
+
+.ni_admin_cell_cover {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ni_radius_sm);
+  object-fit: cover;
+  background: var(--ni_color_bg);
+}
+
+.ni_admin_cell_round {
+  border-radius: 50%;
+}
+
+.ni_admin_cell_sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+/* 状态徽标 */
+.ni_admin_tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+
+.ni_admin_tag_pass {
+  color: #2f9e5f;
+  background: rgba(47, 158, 95, 0.12);
+}
+
+.ni_admin_tag_pending {
+  color: #c9821f;
+  background: rgba(232, 161, 60, 0.14);
+}
+
+.ni_admin_tag_reject {
+  color: #d33b2c;
+  background: rgba(232, 76, 60, 0.12);
+}
+
+.ni_admin_tag_admin {
+  color: #6b5bd2;
+  background: rgba(107, 91, 210, 0.12);
+}
+
+.ni_admin_tag_user {
+  color: var(--ni_color_text_sub);
+  background: var(--ni_color_bg);
+}
+
+/* 行内操作按钮 */
+.ni_admin_row_ops {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ni_admin_row_btn {
+  height: 25px;
+  padding: 0 9px;
+  font-size: 11px;
+  color: var(--ni_color_text_sub);
+  background: var(--ni_color_bg);
+  border-radius: var(--ni_radius_sm);
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_row_btn:hover {
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+}
+
+.ni_admin_row_btn_danger:hover {
+  color: #d33b2c;
+  background: rgba(232, 76, 60, 0.1);
+}
+
+/* 分页 */
+.ni_admin_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.ni_admin_pager_btn {
+  min-width: 31px;
+  height: 31px;
+  padding: 0 9px;
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_sm);
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_pager_btn:hover:not(:disabled) {
+  color: var(--ni_color_primary_deep);
+  border-color: var(--ni_color_primary_light);
+}
+
+.ni_admin_pager_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ni_admin_pager_btn_active {
+  color: #fff;
+  background: var(--ni_color_primary_deep);
+  border-color: var(--ni_color_primary);
+}
+
+.ni_admin_pager_btn_active:hover {
+  color: #fff;
+}
+
+.ni_admin_pager_info {
+  margin: 0 7px;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+}
+
+/* ----------------------------------------------------------------
+ * 六、按钮
+ * ---------------------------------------------------------------- */
+.ni_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ni_color_primary_deep);
+  border-radius: var(--ni_radius_md);
+  transition: all var(--ni_transition);
+  white-space: nowrap;
+}
+
+.ni_admin_btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ni_admin_btn:hover {
+  background: #3d7cae;
+  box-shadow: 0 5px 14px rgba(123, 180, 232, 0.28);
+}
+
+.ni_admin_btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ni_admin_btn_ghost {
+  color: var(--ni_color_text_sub);
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+}
+
+.ni_admin_btn_ghost:hover {
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+  border-color: var(--ni_color_primary_light);
+  box-shadow: none;
+}
+
+.ni_admin_btn_danger {
+  background: #d33b2c;
+}
+
+.ni_admin_btn_danger:hover {
+  background: #b8301f;
+  box-shadow: 0 5px 14px rgba(211, 59, 44, 0.3);
+}
+
+/* ----------------------------------------------------------------
+ * 七、弹窗与表单
+ * ---------------------------------------------------------------- */
+.ni_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.ni_admin_modal_show {
+  display: flex;
+}
+
+.ni_admin_modal_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 26, 0.45);
+  animation: ni_admin_fade 0.2s ease;
+}
+
+@keyframes ni_admin_fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ni_admin_modal_box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: 100%;
+  max-height: calc(100vh - 43px);
+  background: var(--ni_color_card);
+  border-radius: var(--ni_radius_lg);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.24);
+  animation: ni_admin_pop 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ni_admin_modal_box_small {
+  width: 378px;
+}
+
+@keyframes ni_admin_pop {
+  from { opacity: 0; transform: translateY(13px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ni_admin_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ni_color_line);
+}
+
+.ni_admin_modal_title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_modal_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: var(--ni_color_text_light);
+  border-radius: var(--ni_radius_sm);
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_modal_close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ni_admin_modal_close:hover {
+  color: var(--ni_color_text);
+  background: var(--ni_color_bg);
+}
+
+.ni_admin_modal_body {
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.ni_admin_modal_body .ni_admin_delete_text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_form_fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 14px;
+}
+
+.ni_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ni_admin_field_full {
+  grid-column: span 2;
+}
+
+.ni_admin_field_label {
+  font-size: 12px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_field_label i {
+  color: #3d7cae;
+  font-style: normal;
+}
+
+.ni_admin_field input,
+.ni_admin_field select,
+.ni_admin_field textarea {
+  width: 100%;
+  padding: 8px 11px;
+  font-size: 16px;       /* 低于 16px 时 iOS 聚焦会放大整页 */
+  font-family: inherit;
+  color: var(--ni_color_text);
+  background: var(--ni_color_bg);
+  border: 1px solid transparent;
+  border-radius: var(--ni_radius_sm);
+  outline: none;
+  transition: all var(--ni_transition);
+}
+
+.ni_admin_field input,
+.ni_admin_field select {
+  height: 34px;
+}
+
+.ni_admin_field textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ni_admin_field input:focus,
+.ni_admin_field select:focus,
+.ni_admin_field textarea:focus {
+  background: var(--ni_color_card);
+  border-color: var(--ni_color_primary);
+  box-shadow: 0 0 0 3px var(--ni_color_primary_soft);
+}
+
+.ni_admin_field_hint {
+  font-size: 11px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_form_error {
+  display: none;
+  padding: 8px 11px;
+  margin-top: 13px;
+  font-size: 12px;
+  color: #c0392b;
+  background: #fdecea;
+  border-radius: var(--ni_radius_sm);
+}
+
+.ni_admin_form_error_show {
+  display: block;
+}
+
+.ni_admin_modal_foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.ni_admin_modal_foot_plain {
+  margin-top: 0;
+  padding: 0 20px 18px;
+}
+
+/* ----------------------------------------------------------------
+ * 八、移动端定稿规则
+ * ----------------------------------------------------------------
+ * 新版任务书要求移动端（不要求响应式），原本按 1100/860/640 三档
+ * 写的响应式规则已废弃，统一收敛成一套移动端尺寸。
+ * 这里只保留「窄屏下进一步压缩」的两处微调，
+ * 桌面浏览器预览 390px 画布时与真机表现一致。
+ * ---------------------------------------------------------------- */
+.ni_admin_main {
+  padding: 13px var(--ni_page_gutter) 22px;
+}
+
+/* 后台表格列多，移动端允许横向滑动而不是挤成豆腐块 */
+.ni_admin_table {
+  min-width: 620px;
+}
+
+.ni_admin_table_wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 表单在手机上单列排布，避免两个输入框各占半屏 */
+.ni_admin_form_fields {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 11px;
+}
+
+.ni_admin_field_full {
+  grid-column: span 1;
+}
+
+/* 顶栏信息密度下调：副标题与接口状态在移动端隐藏 */
+.ni_admin_topbar_title,
+.ni_admin_api_state {
+  display: none;
+}
+
+.ni_admin_search {
+  width: 100%;
+}
+
+.ni_admin_toolbar_count {
+  margin-left: 0;
+}
+
+/* 左侧菜单的分组标题与底部信息在横向胶囊条里不再需要 */
+.ni_admin_menu_group,
+.ni_admin_side_foot {
+  display: none;
+}
+
+/* ----------------------------------------------------------------
+ * 页脚
+ * ----------------------------------------------------------------
+ * 后台主体自身已有下内边距，页脚只留很小的一段呼吸空间；
+ * margin-top: auto 让它在内容不足一屏时也贴在画布底部，
+ * 与前台页脚（两行灰字）保持同一套视觉。
+ * ---------------------------------------------------------------- */
+.ni_admin_footer {
+  margin-top: auto;
+  padding: 4px var(--ni_page_gutter) 18px;
+}
+
+/* ================================================================
+ * 知识库面板（LLM 实验 · RAG 新增）
+ * ================================================================ */
+
+/* 上传按钮：用 <label for="ni_kbFile"> 触发隐藏的 file input */
+.ni_admin_btn_upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ni_admin_btn_upload svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ni_admin_btn_loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* 知识库 / 模型状态条 */
+.ni_admin_kb_tip {
+  margin-bottom: 13px;
+  padding: 9px 13px;
+  border: 1px solid #cfe8d8;
+  border-radius: var(--ni_radius_sm);
+  background: #f2fbf5;
+  color: #2b7a4b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ni_admin_kb_tip_warn {
+  border-color: #f0dcb8;
+  background: #fdf8ee;
+  color: #9a6a1f;
+}
+
+body.ni_theme_dark .ni_admin_kb_tip {
+  border-color: #2d4a3a;
+  background: #1b2a22;
+  color: #7fd0a1;
+}
+
+body.ni_theme_dark .ni_admin_kb_tip_warn {
+  border-color: #4a3d24;
+  background: #2a2418;
+  color: #e0b06a;
+}
+
+/* 类型标签 */
+.ni_admin_tag_type {
+  background: var(--ni_color_primary_soft);
+  color: var(--ni_color_primary_deep);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 切片预览区 */
+.ni_admin_kb_chunks {
+  margin-top: 14px;
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_sm);
+  background: var(--ni_color_card);
+  overflow: hidden;
+}
+
+.ni_admin_kb_chunks_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--ni_color_line);
+  background: var(--ni_color_bg);
+  font-size: 12px;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_kb_chunks_body {
+  max-height: 306px;
+  overflow-y: auto;
+  padding: 11px 13px;
+}
+
+.ni_admin_kb_chunk {
+  padding: 9px 11px;
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_sm);
+  background: var(--ni_color_bg);
+}
+
+.ni_admin_kb_chunk + .ni_admin_kb_chunk {
+  margin-top: 9px;
+}
+
+.ni_admin_kb_chunk_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_kb_chunk_flag {
+  padding: 1px 7px;
+  border-radius: var(--ni_radius_full);
+  background: var(--ni_color_bg);
+  border: 1px solid var(--ni_color_line);
+  color: var(--ni_color_text_light);
+  font-size: 9px;
+}
+
+.ni_admin_kb_chunk_flag_ok {
+  border-color: #cfe8d8;
+  background: #f2fbf5;
+  color: #2b7a4b;
+}
+
+.ni_admin_kb_chunk_text {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--ni_color_text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 操作列按钮过多时允许换行 */
+.ni_admin_row_ops {
+  flex-wrap: wrap;
+}
+
+/* ================================================================
+ * 十一、PC 端布局（仅后台使用）
+ * ----------------------------------------------------------------
+ * 后台是管理员在电脑上操作的页面，因此不复用移动端 390px 画布：
+ * 左侧固定导航 + 右侧宽内容区，统计卡四列、图表三列。
+ * 900px 以下保留上面的移动端布局，避免窄窗口挤坏。
+ * ================================================================ */
+.ni_admin_app {
+  max-width: none;
+  box-shadow: none;
+}
+
+/* 顶栏里的「管理员」身份标识 */
+.ni_admin_role {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+  border: 1px solid var(--ni_color_primary_light);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.ni_admin_role svg {
+  width: 12px;
+  height: 12px;
+}
+
+@media (min-width: 900px) {
+  .ni_admin_body {
+    display: grid;
+    grid-template-columns: 226px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* 左侧竖排导航：整屏高度，滚动时固定 */
+  .ni_admin_side {
+    position: sticky;
+    top: var(--ni_nav_height);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--ni_nav_height));
+    padding: 12px 12px 16px;
+    border-right: 1px solid var(--ni_color_line);
+    border-bottom: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .ni_admin_menu {
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+  }
+
+  .ni_admin_menu_group {
+    display: block;
+    padding: 15px 10px 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .ni_admin_menu_item {
+    height: 38px;
+    gap: 9px;
+    padding: 0 11px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .ni_admin_menu_item svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ni_admin_menu_badge {
+    margin-left: auto;
+  }
+
+  .ni_admin_side_foot {
+    display: block;
+    margin-top: auto;
+    padding: 13px 10px 0;
+  }
+
+  /* 右侧内容区：宽屏下留白更充裕，但不超过 1440px 便于阅读 */
+  .ni_admin_main {
+    padding: 26px 30px 36px;
+  }
+
+  .ni_admin_panel {
+    max-width: 1440px;
+  }
+
+  .ni_admin_topbar {
+    padding: 0 26px;
+  }
+
+  .ni_admin_topbar_title,
+  .ni_admin_api_state {
+    display: inline-flex;
+  }
+
+  .ni_admin_stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .ni_admin_stat {
+    padding: 16px 18px;
+    gap: 5px;
+  }
+
+  .ni_admin_stat_value {
+    font-size: 27px;
+  }
+
+  .ni_admin_charts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ni_admin_chart_span2 {
+    grid-column: span 2;
+  }
+
+  .ni_admin_chart_card {
+    padding: 16px 18px 14px;
+  }
+
+  .ni_admin_chart_body canvas {
+    max-height: 300px;
+  }
+
+  /* 柱状 / 折线图在 PC 上给足高度，斜排的栏目名不会被裁掉 */
+  #ni_chartPodcast,
+  #ni_chartRecent {
+    height: 300px;
+    max-height: none;
+  }
+
+  /* 表格列多，PC 上按容器铺开，不再强制 620px 横向滚动 */
+  .ni_admin_table {
+    min-width: 0;
+  }
+
+  .ni_admin_table_wrap {
+    overflow: hidden;
+  }
+
+  .ni_admin_table thead th {
+    padding: 13px 16px;
+    font-size: 12px;
+  }
+
+  .ni_admin_table tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .ni_admin_th_cover {
+    width: 76px;
+  }
+
+  .ni_admin_th_op {
+    width: 132px;
+  }
+
+  .ni_admin_cell_cover {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 工具栏：搜索框定宽，计数靠右 */
+  .ni_admin_search {
+    width: 340px;
+  }
+
+  .ni_admin_toolbar_count {
+    margin-left: auto;
+  }
+
+  .ni_admin_toolbar {
+    margin-bottom: 16px;
+  }
+
+  .ni_admin_page_title {
+    font-size: 22px;
+  }
+
+  /* 表单恢复两列，弹窗更紧凑 */
+  .ni_admin_form_fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ni_admin_field_full {
+    grid-column: span 2;
+  }
+
+  .ni_admin_modal_box {
+    width: 620px;
+  }
+
+  .ni_admin_modal_box_small {
+    width: 400px;
+  }
+
+  .ni_admin_footer {
+    padding: 6px 30px 16px;
+  }
+}
+
+/* 窄屏顶栏空间有限：隐藏「管理员」标识与「返回前台」文字，只留图标。
+ * 必须写在 .ni_admin_role 定义之后，否则会被上面的 display:inline-flex 覆盖。 */
+@media (max-width: 899px) {
+  .ni_admin_role {
+    display: none;
+  }
+
+  .ni_admin_topbtn span {
+    display: none;
+  }
+
+  .ni_admin_topbar_right {
+    gap: 8px;
+  }
+
+  /* 手机上画布高度太小会把柱子压成一条线，给个固定高度 */
+  #ni_chartPodcast,
+  #ni_chartRecent {
+    height: 210px;
+  }
+}
+
+
+/* ----------------------------------------------------------------
+ * 九、无权限 / 未登录提示（就地拦截，不跳转页面）
+ * ----------------------------------------------------------------
+ * 普通用户点「内容管理后台」时，以前会跳登录页、登录页又跳回后台，
+ * 形成死循环。现在由 admin.js 直接替换内容区为这张说明卡。
+ * ---------------------------------------------------------------- */
+.ni_admin_deny {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 宽屏下 .ni_admin_body 是「226px 导航 + 内容」两列网格，
+   * 提示卡要横跨整行，否则会被挤进左侧导航列 */
+  grid-column: 1 / -1;
+  min-height: calc(100vh - var(--ni_nav_height) - 60px);
+  padding: 40px var(--ni_page_gutter);
+}
+
+.ni_admin_deny_card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 34px 34px;
+  text-align: center;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: 16px;
+}
+
+.ni_admin_deny_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  color: var(--ni_color_primary_deep);
+  background: var(--ni_color_primary_soft);
+}
+
+.ni_admin_deny_icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ni_admin_deny_title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ni_color_text);
+}
+
+.ni_admin_deny_desc {
+  margin: 0 auto;
+  max-width: 340px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_admin_deny_who {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_admin_deny_actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.ni_admin_deny_actions .ni_admin_btn {
+  text-decoration: none;
+}

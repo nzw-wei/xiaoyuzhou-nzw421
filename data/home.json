@@ -1,0 +1,51 @@
+{
+  "recommend": [
+    {
+      "episodeId": "ep-101",
+      "meta": "评论数 99+"
+    },
+    {
+      "episodeId": "ep-102",
+      "meta": "超 11w 人订阅的节目"
+    },
+    {
+      "episodeId": "ep-103",
+      "meta": "超 4w 人订阅的节目"
+    },
+    {
+      "episodeId": "ep-110",
+      "meta": "超 12w 人订阅的节目"
+    },
+    {
+      "episodeId": "ep-009",
+      "meta": "评论数 120+"
+    },
+    {
+      "episodeId": "ep-005",
+      "meta": "评论数 64+"
+    }
+  ],
+  "editorPicks": [
+    "ep-104",
+    "ep-105",
+    "ep-106"
+  ],
+  "newPods": [
+    {
+      "podcastId": "podcast-12",
+      "meta": "25 分钟"
+    },
+    {
+      "podcastId": "podcast-13",
+      "meta": "2 天前发布"
+    },
+    {
+      "podcastId": "podcast-14",
+      "meta": "2 天前发布"
+    }
+  ],
+  "player": {
+    "episodeId": "ep-110",
+    "progress": 4
+  }
+}

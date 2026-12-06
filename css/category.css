@@ -1,0 +1,525 @@
+/* ================================================================
+ * category.css —— category.html 推荐（栏目）页专属样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 10:30
+ * 最后修改：2026-12-04 17:10（删除栏目详情相关样式，页面只剩推荐列表一种形态）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 本页结构：
+ *   一、页头（返回 + 三张分类卡 + 全部分类面板）
+ *   二、筛选条（全部 / 近期热门）
+ *   三、工具行（排序说明 + 只看未订阅）
+ *   四、播客列表（封面 + 名称 + 订阅 + 简介 + 最新单集摘录）
+ *   五、深色模式
+ * ================================================================ */
+
+/* ================================================================
+ * 一、推荐列表（本页唯一视图）
+ * ----------------------------------------------------------------
+ * 按参考截图 1:1 还原（尺寸取自截图实测，统一换算到 390px 画布）：
+ *   1) 页头：淡蓝返回箭头 + 靠右的三张分类卡 + 渐隐展开箭头（点开为全部分类面板）
+ *   2) 筛选：全部 / 近期热门
+ *   3) 工具行：按节目更新时间排序 + 只看未订阅（小号开关）
+ *   4) 列表：78px 封面 + 17px 粗体标题 + 订阅加号 + 两行简介 + 浅灰单集摘录条
+ *   5) 底部：常驻迷你播放条（由 common.js 注入到 #ni_playerBar）
+ * ================================================================ */
+
+/* ---------------- 1. 页头 ---------------- */
+.ni_rec_nav {
+  height: 101px;
+  padding: 0;
+  background: var(--ni_color_card);   /* 参考图页头与内容同为白底，不能透出下层灰色 */
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.ni_rec_navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 9px;
+}
+
+/* 返回箭头：参考图里是淡蓝色 */
+.ni_rec_back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 70px;
+  flex: 0 0 auto;
+  color: #6bb0e0;
+}
+
+.ni_rec_back svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ni_rec_back:active {
+  opacity: 0.55;
+}
+
+/* 分类条：整体靠右，只露出最近的三张卡；其余分类收进右侧下拉面板 */
+.ni_rec_tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 13px;
+  height: 100%;
+  padding-right: 22px;   /* 给右侧渐隐的展开箭头留出可视区 */
+  overflow: hidden;
+}
+
+.ni_rec_tabs_loading {
+  align-self: center;
+  font-size: 12px;
+  color: var(--ni_color_text_light);
+  white-space: nowrap;
+}
+
+/* 单个分类：一整张竖向白卡，名称在上、图标在下 */
+.ni_rec_tab {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 79px;
+  height: 72px;
+  padding: 8px 4px 8px;
+  font-size: 13px;
+  line-height: 1;
+  color: #4c5058;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px rgba(70, 90, 115, 0.07);
+  transition: color var(--ni_transition), border-color var(--ni_transition), box-shadow var(--ni_transition);
+}
+
+.ni_rec_tab_name {
+  display: block;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--ni_transition);
+}
+
+.ni_rec_tab_box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 38px;
+}
+
+.ni_rec_tab_icon {
+  width: 33px;
+  height: 33px;
+  color: #a9c6dd;
+  transition: color var(--ni_transition);
+}
+
+.ni_rec_tab_active {
+  border-color: #4ca6dc;
+  box-shadow: 0 2px 9px rgba(76, 166, 220, 0.16);
+}
+
+.ni_rec_tab_active .ni_rec_tab_name {
+  color: #3f95d3;
+  font-weight: 600;
+}
+
+.ni_rec_tab_active .ni_rec_tab_icon {
+  color: #4ca6dc;
+}
+
+/* 展开箭头：浮在分类条右侧，白色渐隐避免压住卡片文字（参考图即为此效果） */
+.ni_rec_expand {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 56px;
+  color: #a9aeb6;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #ffffff 55%);
+  border: none;
+  transition: color var(--ni_transition);
+}
+
+.ni_rec_expand svg {
+  transition: transform var(--ni_transition);
+}
+
+.ni_rec_expand_open {
+  color: #4ca6dc;
+}
+
+.ni_rec_expand_open svg {
+  transform: rotate(180deg);
+}
+
+/* 下拉面板：贴页头下沿展开，列出全部分类 */
+.ni_rec_panel {
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 11px;
+  right: 11px;
+  z-index: 6;
+  padding: 11px 11px 13px;
+  background: #ffffff;
+  border-radius: 13px;
+  box-shadow: 0 13px 29px rgba(24, 44, 64, 0.16);
+  animation: ni_rec_panel_in 0.16s ease-out;
+}
+
+.ni_rec_panel[hidden] {
+  display: none !important;
+}
+
+@keyframes ni_rec_panel_in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ni_rec_panel_title {
+  margin: 0 2px 9px;
+  font-size: 11px;
+  color: #b0b4bb;
+}
+
+.ni_rec_panel_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.ni_rec_panel_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 4px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #4c5058;
+  background: #f6f8fa;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  transition: color var(--ni_transition), background var(--ni_transition), border-color var(--ni_transition);
+}
+
+.ni_rec_panel_item .ni_rec_tab_icon {
+  width: 23px;
+  height: 23px;
+}
+
+.ni_rec_panel_item_active {
+  color: #3f95d3;
+  font-weight: 600;
+  background: #ffffff;
+  border-color: #4ca6dc;
+}
+
+.ni_rec_panel_item_active .ni_rec_tab_icon {
+  color: #4ca6dc;
+}
+
+.ni_rec_expand svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------------- 2. 筛选条 ---------------- */
+.ni_rec_main {
+  padding: 0 0 7px;
+}
+
+.ni_rec_filterbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 16px 0;
+}
+
+.ni_rec_chip {
+  height: 29px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 1;
+  color: #8f949c;
+  background: #f4f5f7;
+  border: none;
+  border-radius: 5px;
+  transition: color var(--ni_transition), background var(--ni_transition);
+}
+
+.ni_rec_chip_active {
+  color: #ffffff;
+  background: #4ca6dc;
+}
+
+/* ---------------- 3. 排序说明 + 只看未订阅 ---------------- */
+.ni_rec_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 12px 16px 0;
+}
+
+.ni_rec_tip {
+  font-size: 11px;
+  color: #c4c8cd;
+}
+
+.ni_rec_unsub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #b3b8be;
+  cursor: pointer;
+}
+
+/* 小号开关（本页专用尺寸） */
+.ni_rec_unsub .ni_switch {
+  width: 31px;
+  height: 17px;
+  background: #e9ebee;
+}
+
+.ni_rec_unsub .ni_switch::after {
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+}
+
+.ni_rec_unsub .ni_switch_on {
+  background: #4ca6dc;
+}
+
+.ni_rec_unsub .ni_switch_on::after {
+  transform: translateX(14px);
+}
+
+/* ---------------- 4. 播客列表 ---------------- */
+.ni_rec_list {
+  padding: 14px 16px 0;
+}
+
+.ni_rec_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.ni_rec_cover {
+  flex: 0 0 auto;
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ni_color_bg);
+  box-shadow: 0 3px 8px rgba(30, 40, 50, 0.10);
+}
+
+.ni_rec_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ni_rec_body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ni_rec_head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ni_rec_name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #16171a;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_rec_add {
+  position: relative;
+  top: 4px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: #ffffff;
+  background: #4ca6dc;
+  border: none;
+  border-radius: 50%;
+  transition: background var(--ni_transition), transform var(--ni_transition);
+}
+
+.ni_rec_add svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ni_rec_add:active {
+  transform: scale(0.92);
+}
+
+.ni_rec_add_on {
+  color: #3f8fc9;
+  background: #e4f1fc;
+}
+
+.ni_rec_desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #a3a6ac;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ni_rec_quote {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6f747b;
+  background: #f6f7f8;
+  border-radius: 7px;
+}
+
+/* 有已发布单集时，这一行是「播放本期」按钮 */
+.ni_rec_quote_play {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ni_rec_quote_play:active {
+  background: #e9f3fc;
+  color: var(--ni_color_primary, #3b82c4);
+}
+
+.ni_rec_quote_play:focus-visible {
+  outline: 2px solid var(--ni_color_primary, #3b82c4);
+  outline-offset: 2px;
+}
+
+.ni_rec_quote_play svg {
+  color: var(--ni_color_primary, #3b82c4);
+}
+
+.ni_rec_quote svg {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  color: #b7bcc2;
+}
+
+/* 播放行图标要盖过上面的灰色默认值 */
+.ni_rec_quote.ni_rec_quote_play svg {
+  color: var(--ni_color_primary_deep, #4f8fc9);
+}
+
+.ni_rec_quote_text {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------------- 5. 深色模式 ---------------- */
+body.ni_theme_dark .ni_rec_tab {
+  color: #9aa1aa;
+  background: #23272d;
+  box-shadow: none;
+}
+
+body.ni_theme_dark .ni_rec_tab_active {
+  border-color: #4ca6dc;
+}
+
+body.ni_theme_dark .ni_rec_tab_active .ni_rec_tab_name {
+  color: #8ec4ef;
+}
+
+body.ni_theme_dark .ni_rec_chip {
+  color: #9aa1aa;
+  background: #262a30;
+}
+
+body.ni_theme_dark .ni_rec_chip_active {
+  color: #ffffff;
+  background: #4ca6dc;
+}
+
+body.ni_theme_dark .ni_rec_quote {
+  background: #24282e;
+  color: #c3c8cf;
+}
+
+body.ni_theme_dark .ni_rec_name {
+  color: #f2f2f5;
+}
+
+body.ni_theme_dark .ni_rec_unsub .ni_switch {
+  background: #3a3f47;
+}
+
+body.ni_theme_dark .ni_rec_expand {
+  background: linear-gradient(90deg, rgba(35, 39, 45, 0) 0%, #23272d 55%);
+}
+
+body.ni_theme_dark .ni_rec_panel {
+  background: #23272d;
+  box-shadow: 0 13px 29px rgba(0, 0, 0, 0.45);
+}
+
+body.ni_theme_dark .ni_rec_panel_item {
+  color: #c3c8cf;
+  background: #2b3038;
+}
+
+body.ni_theme_dark .ni_rec_panel_item_active {
+  color: #8ec4ef;
+  background: #1d2126;
+  border-color: #4ca6dc;
+}

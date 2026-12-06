@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" width="216" height="216">
+<!-- 姓名：倪紫微 | 学号：24002120421 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash -->
+<defs><linearGradient id="nzw-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2350"/><stop offset="1" stop-color="#6c5bd4"/></linearGradient></defs><rect width="216" height="216" fill="url(#nzw-g1)"/><circle cx="152" cy="62" r="34" fill="#f4e7b0" opacity="0.92"/><circle cx="168" cy="48" r="31" fill="#3a2f68"/><g fill="#ffffff" opacity="0.85"><circle cx="42" cy="38" r="2.6"/><circle cx="70" cy="24" r="1.8"/><circle cx="96" cy="52" r="1.5"/><circle cx="34" cy="82" r="1.4"/><circle cx="196" cy="118" r="2.2"/><circle cx="176" cy="158" r="1.6"/></g><path d="M0 170c38-20 66-20 102 0s70 16 114-8v54H0z" fill="#1d1838" opacity="0.5"/><path d="M0 190c44-16 70-14 108 2s74 12 108-2v26H0z" fill="#151129" opacity="0.6"/>
+</svg>

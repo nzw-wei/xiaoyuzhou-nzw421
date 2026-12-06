@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="小宇宙 Logo">
+  <defs>
+    <linearGradient id="niLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ccaf0"/>
+      <stop offset="100%" stop-color="#6fa9e0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="120" height="120" rx="28" fill="url(#niLogoGrad)"/>
+  <circle cx="60" cy="60" r="30" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
+  <circle cx="60" cy="60" r="17" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.75"/>
+  <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+  <ellipse cx="60" cy="60" rx="42" ry="15" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.45" transform="rotate(-28 60 60)"/>
+  <circle cx="94" cy="30" r="3.5" fill="#ffffff" opacity="0.85"/>
+  <circle cx="24" cy="92" r="2.5" fill="#ffffff" opacity="0.6"/>
+</svg>

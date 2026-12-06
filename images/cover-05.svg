@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="设计观察者封面">
+  <defs>
+    <linearGradient id="niCov05Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b1a3f"/>
+      <stop offset="55%" stop-color="#7a2e63"/>
+      <stop offset="100%" stop-color="#e0567f"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#niCov05Bg)"/>
+  <circle cx="150" cy="150" r="96" fill="none" stroke="#ffd7e4" stroke-width="2" opacity="0.35"/>
+  <circle cx="150" cy="150" r="66" fill="none" stroke="#ffd7e4" stroke-width="2.5" opacity="0.6"/>
+  <g opacity="0.85">
+    <path d="M150 66 L222 150 L150 234 L78 150 Z" fill="#ffe7f0" opacity="0.16" stroke="#ffe7f0" stroke-width="2.5"/>
+    <circle cx="150" cy="150" r="34" fill="#ffe7f0" opacity="0.28"/>
+  </g>
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="150" cy="70" r="7"/>
+    <circle cx="230" cy="150" r="7"/>
+    <circle cx="150" cy="230" r="7"/>
+    <circle cx="70" cy="150" r="7"/>
+  </g>
+  <g stroke="#ffb0c8" stroke-width="2.5" fill="none" opacity="0.8" stroke-linecap="round">
+    <path d="M150 70 L230 150 L150 230 L70 150 Z"/>
+  </g>
+  <circle cx="150" cy="150" r="12" fill="#ffffff"/>
+  <rect x="0" y="262" width="300" height="38" fill="#2a0f2c" opacity="0.4"/>
+</svg>

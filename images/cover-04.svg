@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="生活实验室封面">
+  <defs>
+    <linearGradient id="niCov04Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3d33"/>
+      <stop offset="60%" stop-color="#1c6b56"/>
+      <stop offset="100%" stop-color="#3ec49a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#niCov04Bg)"/>
+  <g opacity="0.14" stroke="#d4fff0" stroke-width="1">
+    <path d="M0 75 H300 M0 150 H300 M0 225 H300"/>
+    <path d="M75 0 V300 M150 0 V300 M225 0 V300"/>
+  </g>
+  <g fill="none" stroke="#d4fff0" stroke-width="3" opacity="0.9">
+    <path d="M118 78 L118 132 L82 208 Q76 222 90 222 L210 222 Q224 222 218 208 L182 132 L182 78 Z"/>
+    <line x1="106" y1="78" x2="194" y2="78" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <path d="M96 176 L128 176 L142 148 L158 200 L172 168 L186 176 L204 176" fill="none" stroke="#7ff0cc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="142" cy="148" r="5" fill="#ffffff"/>
+  <circle cx="158" cy="200" r="5" fill="#ffffff"/>
+  <g fill="#7ff0cc" opacity="0.8">
+    <circle cx="126" cy="196" r="4"/>
+    <circle cx="174" cy="204" r="5.5"/>
+    <circle cx="188" cy="192" r="3"/>
+  </g>
+  <rect x="0" y="262" width="300" height="38" fill="#07231d" opacity="0.4"/>
+</svg>

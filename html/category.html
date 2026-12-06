@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：推荐（栏目）页 category.html（一级页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-11 10:30
+  最后修改：2026-12-04 17:10（移除栏目详情模式，点节目统一进播放器）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  说明：分类推荐列表 —— 顶部横向分类 + 全部/近期热门 +
+        只看未订阅 + 播客条目。点任意节目直接进 player.html
+        播放该栏目最新一集，不再有「栏目详情页」。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 推荐栏目">
+  <title>推荐 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/category.css">
+</head>
+<body>
+  <div class="ni_app ni_has_tabbar ni_has_player">
+
+    <!-- ========== 页头：推荐模式（返回 + 分类 Tab + 展开） ========== -->
+    <header class="ni_nav ni_nav_blur ni_rec_nav" id="ni_nav">
+      <div class="ni_rec_navbar" id="ni_recNav">
+        <a class="ni_rec_back" href="index.html" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>
+        </a>
+
+        <div class="ni_rec_tabs" id="ni_recTabs">
+          <div class="ni_loading ni_rec_tabs_loading">加载分类…</div>
+        </div>
+
+        <button class="ni_rec_expand" id="ni_recExpand" type="button"
+                aria-label="展开全部分类" aria-expanded="false" aria-controls="ni_recPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- 下拉面板：默认收起，点右侧箭头后展开全部分类 -->
+      <div class="ni_rec_panel" id="ni_recPanel" hidden>
+        <div class="ni_rec_panel_title">全部分类</div>
+        <div class="ni_rec_panel_grid" id="ni_recPanelGrid"></div>
+      </div>
+    </header>
+
+    <!-- ========== 推荐列表（本页唯一形态） ========== -->
+    <main class="ni_main ni_rec_main" id="ni_recMain">
+
+      <!-- 筛选：全部 / 近期热门 -->
+      <div class="ni_rec_filterbar" id="ni_recFilterBar">
+        <button class="ni_rec_chip ni_rec_chip_active" type="button" data-ni_rec-filter="all">全部</button>
+        <button class="ni_rec_chip" type="button" data-ni_rec-filter="hot">近期热门</button>
+      </div>
+
+      <!-- 排序说明 + 只看未订阅 -->
+      <div class="ni_rec_toolbar">
+        <span class="ni_rec_tip" id="ni_recTip">按节目更新时间排序</span>
+        <label class="ni_rec_unsub">
+          <span>只看未订阅</span>
+          <span class="ni_switch" id="ni_recUnsubSwitch" role="switch" aria-checked="false" tabindex="0"></span>
+        </label>
+      </div>
+
+      <!-- 播客条目 -->
+      <div class="ni_rec_list" id="ni_recList">
+        <div class="ni_loading">加载中…</div>
+      </div>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="ni_footer" id="ni_footer"></footer>
+
+    <!-- ========== 迷你播放条（推荐页常驻，由 common.js 注入） ========== -->
+    <div id="ni_playerBar"></div>
+
+    <!-- ========== 底部 Tab 栏（移动端主导航） ========== -->
+    <nav class="ni_tabbar" aria-label="主导航">
+      <a class="ni_tabbar_item" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.6" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10.2" ry="3.6" transform="rotate(-30 12 12)" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>发现</span>
+      </a>
+      <a class="ni_tabbar_item" href="subscriptions.html">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3.6" y="5" width="16.8" height="11.4" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 19.6h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>订阅</span>
+      </a>
+      <a class="ni_tabbar_item" href="profile.html">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.4" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.4 19.4c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="18.7" cy="5.3" r="1.9" fill="#f2686e"/></svg>
+        <span>个人</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/category.js"></script>
+</body>
+</html>

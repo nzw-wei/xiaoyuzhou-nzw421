@@ -1,0 +1,322 @@
+@charset "utf-8";
+
+/* ================================================================
+ * ai.css —— AI 知识库问答页样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目 · LLM 实验）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-12-01 11:10
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 依赖：niziwei.css → global.css 的变量与基础组件
+ * 结构：介绍卡 → 对话气泡 → 引用来源 → 底部固定输入条
+ * ================================================================ */
+
+/* ---------------- 一、页面骨架 ---------------- */
+
+/* 底部输入条固定定位，正文与页脚都要给它留出空间 */
+.ni_ai_main {
+  padding-bottom: 86px;
+}
+
+.ni_ai_footer {
+  margin-bottom: 70px;
+}
+
+/* ---------------- 二、介绍卡 ---------------- */
+.ni_ai_intro {
+  margin-top: 4px;
+  padding: 13px;
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_lg);
+  box-shadow: var(--ni_shadow_card);
+}
+
+.ni_ai_intro_head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ni_ai_avatar {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--ni_color_primary), var(--ni_color_primary_light));
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+}
+
+.ni_ai_intro_text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ni_ai_intro_name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ni_color_text);
+}
+
+.ni_ai_status {
+  font-size: 10px;
+  color: var(--ni_color_text_sub);
+}
+
+.ni_ai_status_ok {
+  color: #2f9e64;
+}
+
+.ni_ai_status_warn {
+  color: #c9852f;
+}
+
+.ni_ai_intro_desc {
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ni_color_text_sub);
+}
+
+/* 快捷问题胶囊 */
+.ni_ai_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.ni_ai_chip {
+  padding: 4px 10px;
+  border: 1px solid var(--ni_color_primary_light);
+  border-radius: var(--ni_radius_full);
+  background: var(--ni_color_primary_soft);
+  color: var(--ni_color_primary_deep);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform var(--ni_transition), background var(--ni_transition);
+}
+
+.ni_ai_chip:active {
+  transform: scale(0.95);
+}
+
+/* ---------------- 三、对话区 ---------------- */
+.ni_ai_msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.ni_ai_msg {
+  display: flex;
+  width: 100%;
+}
+
+.ni_ai_msg_user {
+  justify-content: flex-end;
+}
+
+.ni_ai_bubble {
+  position: relative;
+  max-width: 86%;
+  padding: 9px 12px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.75;
+  word-break: break-word;
+  white-space: normal;
+  animation: ni_ai_bubble_in 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ni_ai_msg_bot .ni_ai_bubble {
+  background: var(--ni_color_card);
+  border: 1px solid var(--ni_color_line);
+  border-top-left-radius: 4px;
+  color: var(--ni_color_text);
+  box-shadow: var(--ni_shadow_card);
+}
+
+.ni_ai_msg_user .ni_ai_bubble {
+  background: var(--ni_color_primary);
+  border-top-right-radius: 4px;
+  color: #ffffff;
+}
+
+/* 气泡入场：轻微上浮 + 淡入 */
+@keyframes ni_ai_bubble_in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 思考中：三个跳动的小圆点 */
+.ni_ai_dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 0;
+}
+
+.ni_ai_dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ni_color_primary_deep);
+  opacity: 0.35;
+  animation: ni_ai_dot 1.1s infinite ease-in-out;
+}
+
+.ni_ai_dots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.ni_ai_dots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes ni_ai_dot {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  40% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ---------------- 四、引用来源 ---------------- */
+.ni_ai_sources {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ni_color_line);
+}
+
+.ni_ai_sources_title {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: var(--ni_color_text_light);
+}
+
+.ni_ai_source {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 9px;
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_sm);
+  background: var(--ni_color_bg);
+  color: var(--ni_color_text_sub);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: left;
+  font-family: inherit;
+  cursor: default;
+}
+
+.ni_ai_source b {
+  color: var(--ni_color_primary_deep);
+  font-weight: 600;
+}
+
+.ni_ai_source_score {
+  float: right;
+  color: var(--ni_color_text_light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 模式标记（大模型 / 原文降级） */
+.ni_ai_mode {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 2px 7px;
+  border-radius: var(--ni_radius_full);
+  background: var(--ni_color_primary_soft);
+  color: var(--ni_color_primary_deep);
+  font-size: 9px;
+}
+
+/* ---------------- 五、底部输入条 ---------------- */
+.ni_ai_composer {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 150;
+  width: 100%;
+  max-width: var(--ni_page_max);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px var(--ni_page_gutter) calc(9px + env(safe-area-inset-bottom, 0px));
+  background: var(--ni_color_card);
+  border-top: 1px solid var(--ni_color_line);
+  box-shadow: var(--ni_shadow_float);
+  transition: background var(--ni_transition), border-color var(--ni_transition);
+}
+
+.ni_ai_input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--ni_color_line);
+  border-radius: var(--ni_radius_full);
+  background: var(--ni_color_bg);
+  color: var(--ni_color_text);
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--ni_transition), background var(--ni_transition);
+}
+
+.ni_ai_input:focus {
+  border-color: var(--ni_color_primary);
+  background: var(--ni_color_card);
+}
+
+.ni_ai_input::placeholder {
+  color: var(--ni_color_text_light);
+}
+
+.ni_ai_send {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--ni_radius_full);
+  background: var(--ni_color_primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity var(--ni_transition), transform var(--ni_transition);
+}
+
+.ni_ai_send:active {
+  transform: scale(0.96);
+}
+
+.ni_ai_send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

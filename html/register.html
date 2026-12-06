@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：账号注册 register.html（二级页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-18 17:30
+  最后修改：2026-11-30 13:50（移动端单列布局）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  说明：与登录页共用 css/login.css，表单字段与后端
+        POST /api/user/register 的校验规则保持一致：
+        用户名 4-20 位字母/数字/下划线，密码 6-32 位，
+        邮箱、手机号选填但填了必须合法。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 账号注册">
+  <title>账号注册 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+  <div class="ni_app">
+
+    <!-- ========== 页头：顶部导航 ========== -->
+    <header class="ni_nav ni_nav_blur ni_nav_bar" id="ni_nav">
+      <div class="ni_nav_wrap">
+        <button class="ni_nav_btn ni_nav_back" type="button" data-ni_action="back" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="ni_nav_center">注册</span>
+      </div>
+    </header>
+
+    <!-- ========== 主体 ========== -->
+    <main class="ni_login_page" id="ni_registerPage">
+
+      <!-- 表单卡片：移动端只保留表单，品牌区已移除 -->
+      <section class="ni_login_card">
+        <h2 class="ni_login_card_title">创建账号</h2>
+        <p class="ni_login_card_sub">带 <span class="ni_login_required">*</span> 为必填项，注册成功后自动登录</p>
+
+        <form id="ni_registerForm" novalidate>
+
+          <!-- 用户名 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_regUsername">用户名 <span class="ni_login_required">*</span></label>
+            <div class="ni_login_input_wrap" id="ni_regUsernameWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+              <input type="text" id="ni_regUsername" name="username" placeholder="4-20 位字母、数字或下划线" autocomplete="username" maxlength="20">
+            </div>
+            <div class="ni_login_error" id="ni_regUsernameError"></div>
+          </div>
+
+          <!-- 昵称 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_regNickname">昵称</label>
+            <div class="ni_login_input_wrap" id="ni_regNicknameWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l2.6 6.1 6.4.5-4.9 4.2 1.5 6.2L12 16.7 6.4 20l1.5-6.2L3 9.6l6.4-.5z"/>
+              </svg>
+              <input type="text" id="ni_regNickname" name="nickname" placeholder="不填则默认使用用户名" maxlength="20">
+            </div>
+            <div class="ni_login_error" id="ni_regNicknameError"></div>
+          </div>
+
+          <!-- 邮箱 + 手机号：两个选填项并排，避免整页过长 -->
+          <div class="ni_login_pair">
+            <div class="ni_login_field">
+              <label class="ni_login_label" for="ni_regEmail">邮箱</label>
+              <div class="ni_login_input_wrap" id="ni_regEmailWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+                </svg>
+                <input type="text" id="ni_regEmail" name="email" placeholder="选填邮箱" autocomplete="email">
+              </div>
+              <div class="ni_login_error" id="ni_regEmailError"></div>
+            </div>
+
+            <div class="ni_login_field">
+              <label class="ni_login_label" for="ni_regPhone">手机号</label>
+              <div class="ni_login_input_wrap" id="ni_regPhoneWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>
+                </svg>
+                <input type="text" id="ni_regPhone" name="phone" placeholder="选填手机号" maxlength="11" autocomplete="tel">
+              </div>
+              <div class="ni_login_error" id="ni_regPhoneError"></div>
+            </div>
+          </div>
+
+          <!-- 密码 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_regPassword">密码 <span class="ni_login_required">*</span></label>
+            <div class="ni_login_input_wrap" id="ni_regPasswordWrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <input type="password" id="ni_regPassword" name="password" placeholder="6-32 位，建议字母与数字组合" autocomplete="new-password" maxlength="32">
+              <button class="ni_login_eye" id="ni_regPasswordEye" type="button" aria-label="显示或隐藏密码">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="ni_login_error" id="ni_regPasswordError"></div>
+          </div>
+
+          <!-- 确认密码 -->
+          <div class="ni_login_field">
+            <label class="ni_login_label" for="ni_regPassword2">确认密码 <span class="ni_login_required">*</span></label>
+            <div class="ni_login_input_wrap" id="ni_regPassword2Wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M9 16l2 2 4-4"/>
+              </svg>
+              <input type="password" id="ni_regPassword2" name="password2" placeholder="请再次输入密码" autocomplete="new-password" maxlength="32">
+            </div>
+            <div class="ni_login_error" id="ni_regPassword2Error"></div>
+          </div>
+
+          <!-- 图形验证码 -->
+          <div class="ni_login_captcha_row">
+            <div class="ni_login_field">
+              <label class="ni_login_label" for="ni_regCaptcha">图形验证码 <span class="ni_login_required">*</span></label>
+              <div class="ni_login_input_wrap" id="ni_regCaptchaWrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+                <input type="text" id="ni_regCaptcha" name="captcha" placeholder="请输入右侧 4 位字符" maxlength="4" autocomplete="off">
+              </div>
+              <div class="ni_login_error" id="ni_regCaptchaError"></div>
+            </div>
+            <div class="ni_login_captcha_box" id="ni_regCaptchaBox" title="看不清？点击换一张">----</div>
+          </div>
+          <p class="ni_login_captcha_hint">验证码不区分大小写，点击图块可刷新</p>
+
+          <!-- 协议勾选 -->
+          <div class="ni_login_row">
+            <span class="ni_login_remember" id="ni_regAgree">
+              <span class="ni_login_checkbox" id="ni_regAgreeBox"></span>
+              我已阅读并同意《用户协议》
+            </span>
+            <a class="ni_login_forgot" href="login.html">已有账号？去登录</a>
+          </div>
+
+          <!-- 表单级错误 -->
+          <div class="ni_login_form_error" id="ni_regFormError"></div>
+
+          <button class="ni_login_submit" id="ni_regSubmit" type="submit">注册并登录</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- ========== 页脚（与其余页面统一，内容由 common.js 注入） ========== -->
+    <footer class="ni_footer" id="ni_footer"></footer>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

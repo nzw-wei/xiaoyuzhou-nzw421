@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="未登录头像">
+  <!-- 未登录占位头像：浅灰圆底 + 浅蓝头部 + 灰蓝肩部（对齐小宇宙个人页默认态） -->
+  <defs>
+    <clipPath id="niAvGuestClip">
+      <circle cx="60" cy="60" r="52"/>
+    </clipPath>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="#f4f6f8"/>
+  <g clip-path="url(#niAvGuestClip)">
+    <circle cx="60" cy="44" r="17" fill="#bcdcf5"/>
+    <path d="M16 112c0-24 20-38 44-38s44 14 44 38z" fill="#d5d9de"/>
+  </g>
+</svg>

@@ -1,0 +1,208 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": [
+    {
+      "id": "podcast-01",
+      "name": "科技早知道",
+      "cover": "../images/cover-01.svg",
+      "description": "聚焦全球科技前沿动态，每周解读人工智能、芯片、互联网等领域的重要事件，帮助听众用更短的时间理解技术如何改变商业与生活。",
+      "subscriberCount": 486200,
+      "episodeCount": 328,
+      "categoryIds": [
+        "tech",
+        "business"
+      ],
+      "host": "李知远",
+      "updateFrequency": "每周二、周四更新"
+    },
+    {
+      "id": "podcast-02",
+      "name": "商业内幕档案",
+      "cover": "../images/cover-02.svg",
+      "description": "深挖企业兴衰背后的真实故事，从财务数据、组织架构到创始团队的决策逻辑，还原商业世界的运行规律。",
+      "subscriberCount": 312800,
+      "episodeCount": 186,
+      "categoryIds": [
+        "business"
+      ],
+      "host": "陈思齐",
+      "updateFrequency": "每周一更新"
+    },
+    {
+      "id": "podcast-03",
+      "name": "人文夜读",
+      "cover": "../images/cover-03.svg",
+      "description": "在夜晚为你读一段值得反复咀嚼的文字，涵盖文学、历史、哲学与艺术，让思考成为睡前的仪式。",
+      "subscriberCount": 205400,
+      "episodeCount": 412,
+      "categoryIds": [
+        "culture",
+        "life"
+      ],
+      "host": "苏念安",
+      "updateFrequency": "每晚 22:00 更新"
+    },
+    {
+      "id": "podcast-04",
+      "name": "生活实验室",
+      "cover": "../images/cover-04.svg",
+      "description": "用科学方法解决日常生活问题：怎么睡得更香、如何高效学习、为什么总是忍不住刷手机，答案都在这里。",
+      "subscriberCount": 178900,
+      "episodeCount": 156,
+      "categoryIds": [
+        "life",
+        "tech"
+      ],
+      "host": "周砚辞",
+      "updateFrequency": "每双周五更新"
+    },
+    {
+      "id": "podcast-05",
+      "name": "设计观察者",
+      "cover": "../images/cover-05.svg",
+      "description": "从产品设计、视觉表达到用户体验，聊聊那些让人觉得好用到感动的设计背后究竟发生了什么。",
+      "subscriberCount": 142300,
+      "episodeCount": 98,
+      "categoryIds": [
+        "design",
+        "tech"
+      ],
+      "host": "林予墨",
+      "updateFrequency": "每周三更新"
+    },
+    {
+      "id": "podcast-06",
+      "name": "高情商沟通术",
+      "cover": "../images/cover-art-01.svg",
+      "description": "拆解真实对话场景里的沟通技巧，把「会说话」变成可以练习的方法。",
+      "subscriberCount": 86400,
+      "episodeCount": 154,
+      "categoryIds": [
+        "business",
+        "culture"
+      ],
+      "host": "沟通研究所",
+      "updateFrequency": "每周三更新"
+    },
+    {
+      "id": "podcast-07",
+      "name": "睡个好觉 FM | 正念声音疗",
+      "cover": "../images/cover-art-02.svg",
+      "description": "用正念冥想与白噪音陪你入睡，十分钟进入深度睡眠。",
+      "subscriberCount": 112000,
+      "episodeCount": 96,
+      "categoryIds": [
+        "life"
+      ],
+      "host": "晚安电台",
+      "updateFrequency": "每晚 21:30 更新"
+    },
+    {
+      "id": "podcast-08",
+      "name": "听 TED 学演讲",
+      "cover": "../images/cover-art-03.svg",
+      "description": "每天精听一段 TED 演讲，跟着母语者练表达、练听力。",
+      "subscriberCount": 46300,
+      "episodeCount": 215,
+      "categoryIds": [
+        "culture"
+      ],
+      "host": "TED 学习小组",
+      "updateFrequency": "每日更新"
+    },
+    {
+      "id": "podcast-09",
+      "name": "体制内",
+      "cover": "../images/cover-art-04.svg",
+      "description": "小职员们的聊天局，聊聊体制内的真实工作与生活。",
+      "subscriberCount": 57300,
+      "episodeCount": 196,
+      "categoryIds": [
+        "business"
+      ],
+      "host": "小职员们",
+      "updateFrequency": "每周更新"
+    },
+    {
+      "id": "podcast-10",
+      "name": "河童打扰了！",
+      "cover": "../images/cover-art-05.svg",
+      "description": "关于旅行、铁道与生活方式的闲聊节目。",
+      "subscriberCount": 32800,
+      "episodeCount": 52,
+      "categoryIds": [
+        "culture",
+        "life"
+      ],
+      "host": "河童",
+      "updateFrequency": "双周更新"
+    },
+    {
+      "id": "podcast-11",
+      "name": "两只蜜蜂",
+      "cover": "../images/cover-art-06.svg",
+      "description": "两个爱吃的人聊食物、聊城市，也聊食物背后的故事。",
+      "subscriberCount": 24600,
+      "episodeCount": 121,
+      "categoryIds": [
+        "life"
+      ],
+      "host": "蜜蜂组合",
+      "updateFrequency": "每周四更新"
+    },
+    {
+      "id": "podcast-12",
+      "name": "40 转弯",
+      "cover": "../images/cover-art-07.svg",
+      "description": "四十岁前后的人生转弯处，聊聊自我与选择。",
+      "subscriberCount": 8900,
+      "episodeCount": 18,
+      "categoryIds": [
+        "life"
+      ],
+      "host": "转弯编辑部",
+      "updateFrequency": "每周一更新"
+    },
+    {
+      "id": "podcast-13",
+      "name": "晓蕾的情绪世界",
+      "cover": "../images/cover-art-08.svg",
+      "description": "陪你看清情绪背后的课题，练习与自己相处。",
+      "subscriberCount": 15600,
+      "episodeCount": 30,
+      "categoryIds": [
+        "life"
+      ],
+      "host": "晓蕾",
+      "updateFrequency": "每周五更新"
+    },
+    {
+      "id": "podcast-14",
+      "name": "硅谷比邻星",
+      "cover": "../images/cover-art-09.svg",
+      "description": "与一线从业者聊大模型、推理与 AI 产品落地。",
+      "subscriberCount": 41200,
+      "episodeCount": 64,
+      "categoryIds": [
+        "tech"
+      ],
+      "host": "比邻星",
+      "updateFrequency": "每周二更新"
+    },
+    {
+      "id": "podcast-15",
+      "name": "自我进化论",
+      "cover": "../images/cover-art-10.svg",
+      "description": "关于自我成长与高敏感人格的对谈节目。",
+      "subscriberCount": 128000,
+      "episodeCount": 88,
+      "categoryIds": [
+        "life",
+        "culture"
+      ],
+      "host": "自我进化论",
+      "updateFrequency": "每周日更新"
+    }
+  ]
+}

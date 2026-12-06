@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：搜索页 search.html（二级页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-11 12:00
+  最后修改：2026-12-04 16:40（搜索框占位文案改为「搜搜你感兴趣的话题」）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  说明：
+    1. 页面无顶栏、无底部 Tab 栏，顶部直接是搜索框 +「返回」，
+       与参考 App 的二级搜索页一致；
+    2. 搜索前展示「搜搜看 / 挖分类 / 搜索历史」三段；
+    3. 底部常驻迷你播放条（common.js 统一注入），优先显示本地正在播放的单集；
+    4. 支持 URL 参数 kw 直出结果，如 search.html?kw=AI
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 搜索">
+  <title>搜索 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/search.css">
+</head>
+<body>
+  <div class="ni_app ni_search_page">
+
+    <!-- ========== 主体 ========== -->
+    <main class="ni_main" id="ni_main">
+
+      <!-- 顶部：搜索框 + 返回 -->
+      <header class="ni_search_top">
+        <div class="ni_search_box">
+          <svg class="ni_search_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round">
+            <circle cx="10.6" cy="10.6" r="6.6"/><path d="M20 20l-4.4-4.4"/>
+          </svg>
+          <input type="text" id="ni_searchInput" placeholder="搜搜你感兴趣的话题"
+                 autocomplete="off" aria-label="搜索播客、单集">
+          <button class="ni_search_clear" id="ni_searchClear" type="button" aria-label="清空">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                 stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <button class="ni_search_back" id="ni_searchBack" type="button">返回</button>
+      </header>
+
+      <!-- 搜索前：搜搜看 / 挖分类 / 搜索历史 -->
+      <div class="ni_search_before" id="ni_searchBefore">
+
+        <!-- 一、搜搜看 -->
+        <section class="ni_ss">
+          <h2 class="ni_ss_title">搜搜看</h2>
+          <div class="ni_ss_words">
+            <button class="ni_ss_word" type="button" data-ni_word="远方值得从容抵达">远方值得从容抵达</button>
+            <button class="ni_ss_word" type="button" data-ni_word="全球出摊手记">全球出摊手记</button>
+            <button class="ni_ss_word" type="button" data-ni_word="巴菲特逝世">巴菲特逝世</button>
+            <button class="ni_ss_word" type="button" data-ni_word="兰小欢教授新播客上线">兰小欢教授新播客上线</button>
+            <button class="ni_ss_word" type="button" data-ni_word="银河计划">银河计划</button>
+            <button class="ni_ss_word" type="button" data-ni_word="发发大王">发发大王</button>
+            <button class="ni_ss_word" type="button" data-ni_word="奇遇志">奇遇志</button>
+          </div>
+        </section>
+
+        <!-- 二、挖分类 -->
+        <section class="ni_ss">
+          <a class="ni_ss_dig" href="category.html">
+            <span>挖分类</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="ni_ss_chips">
+            <button class="ni_chip" type="button" data-ni_word="社会">社会</button>
+            <button class="ni_chip" type="button" data-ni_word="商业">商业</button>
+            <button class="ni_chip" type="button" data-ni_word="兴趣生活">兴趣生活</button>
+            <button class="ni_chip" type="button" data-ni_word="人文">人文</button>
+          </div>
+        </section>
+
+        <!-- 三、搜索历史 -->
+        <section class="ni_ss" id="ni_historySection">
+          <div class="ni_ss_head">
+            <h2 class="ni_ss_title">搜索历史</h2>
+            <button class="ni_ss_clear" id="ni_clearHistory" type="button" aria-label="清空搜索历史">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                   stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="ni_ss_chips" id="ni_searchHistory"></div>
+        </section>
+      </div>
+
+      <!-- 搜索结果 -->
+      <section class="ni_search_result" id="ni_resultSection" hidden>
+        <div class="ni_search_result_head" id="ni_resultTitle">搜索结果</div>
+        <div id="ni_searchResult"></div>
+      </section>
+
+    </main>
+
+    <!-- ========== 底部迷你播放条（复用全局组件，与其他页面一致） ========== -->
+    <div id="ni_playerBar"></div>
+
+    <!-- 页脚：与其他页面共用同一套结构与内容 -->
+    <footer class="ni_footer" id="ni_footer"></footer>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

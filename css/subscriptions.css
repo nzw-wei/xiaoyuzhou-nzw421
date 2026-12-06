@@ -1,0 +1,298 @@
+/* ================================================================
+ * subscriptions.css —— 更新（我的订阅）空态页样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 13:20
+ * 最后修改：2026-12-03 17:05（按参考截图 1:1 复刻，移动端空态）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 结构（从上到下，与参考图一致）：
+ *   H1 "更新" → 右上胶囊"我的订阅" → "+ 说点?" 气泡 → 头像(60) + "+"按钮(20) → "发动态"
+ *   → 大片留白 → 空态白卡（标题 + 副文案 + 右上球体+心形插画 + 列表导入按钮）
+ *   → 迷你播放条（68px 高，覆盖 global.css 默认 54px）
+ *   → 底部三 Tab（发现 / 订阅 / 个人，个人带红点）
+ *
+ * 注：空态卡由 margin-top:auto 推到底部，左右各留 28px（wrap 14 + 卡 14）；
+ *     插画宽度按卡片百分比收缩，避免 375px 视口下被裁切。
+ * ================================================================ */
+
+/* -------- 页面骨架覆盖 -------- */
+.ni_sub_page .ni_app {
+  background: #ffffff;
+}
+
+/* .ni_wrap 默认 padding = var(--ni_page_gutter)，订阅页保持不变 */
+
+/* 参考图里头像与空态卡之间是一大片留白，卡片整体压在播放条上方。
+   所以 main 与 wrap 都改成纵向 flex，卡片用 margin-top:auto 推到底部。 */
+.ni_sub_page .ni_main_plain {
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ni_sub_page .ni_main_plain > .ni_wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* ----------------------------------------------------------------
+ * 一、H1 "更新" + 胶囊 "我的订阅"
+ * ---------------------------------------------------------------- */
+.ni_sub_topbar {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 13px 0 5px;
+}
+
+.ni_sub_title {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #151519;
+  letter-spacing: 0.2px;
+}
+
+.ni_sub_mine_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #4aa8c8;
+  background: #eaf5fa;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ni_sub_mine_pill svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.ni_sub_mine_pill:hover {
+  background: #e5f4f8;
+}
+
+/* ----------------------------------------------------------------
+ * 二、"+ 说点?" 气泡 + 头像 + "+" + "发动态"
+ * ---------------------------------------------------------------- */
+.ni_sub_prompt {
+  display: flex;
+  align-self: flex-start;
+  margin: 9px 0 2px 14px;
+}
+
+/* 白色小气泡，带轻微的投影与下方小尾巴，指向头像 */
+.ni_sub_prompt_bubble {
+  position: relative;
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #b3b3bb;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(46, 60, 72, 0.09);
+}
+
+.ni_sub_prompt_bubble::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: -4px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #ffffff;
+}
+
+.ni_sub_post {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: flex-start;
+  gap: 3px;
+  margin-left: 16px;
+  margin-top: 2px;
+}
+
+.ni_sub_avatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.ni_sub_avatar_circle {
+  display: block;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ni_sub_avatar_circle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ni_sub_avatar:hover .ni_sub_avatar_circle {
+  opacity: 0.85;
+}
+
+.ni_sub_avatar_plus {
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6cc8df, #42a9d1);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.ni_sub_avatar_plus svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ni_sub_post_text {
+  font-size: 9px;
+  color: #aaaab2;
+}
+
+/* ----------------------------------------------------------------
+ * 三、空态白卡
+ *   距屏幕左右各 28px（wrap 已有 14px，这里再收 14px），
+ *   由 margin-top:auto 推到底部，与播放条留 20px 呼吸。
+ * ---------------------------------------------------------------- */
+.ni_sub_stream {
+  margin-top: auto;
+}
+
+.ni_sub_empty {
+  position: relative;
+  margin: 0 13px;
+  padding: 20px 20px 18px;
+  background: #ffffff;
+  border-radius: 7px;
+  box-shadow: 0 4px 16px rgba(30, 40, 50, 0.085);
+  overflow: hidden;
+}
+
+.ni_sub_empty_text {
+  position: relative;
+  z-index: 1;
+  max-width: min(146px, 54%);
+}
+
+.ni_sub_empty_title {
+  margin: 0 0 7px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #1a1a1e;
+}
+
+.ni_sub_empty_desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.85;
+  color: #b0b0b8;
+}
+
+/* 右上插画：心形 + 球体轮廓（参考图风格）
+   宽度跟着卡片走，窄屏自动缩小，避免被 overflow 裁掉 */
+.ni_sub_empty_art {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: min(135px, 40%);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+}
+
+.ni_sub_empty_art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 列表导入按钮：整宽浅蓝底，图标 + 文案居中 */
+.ni_sub_import_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #55aecb;
+  background: #eaf5fa;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ni_sub_import_btn svg {
+  width: 15px;
+  height: 15px;
+  color: #4aa8c8;
+}
+
+.ni_sub_import_btn:hover {
+  background: #e0f0f7;
+}
+
+/* 加载中占位（API 慢时） */
+.ni_sub_stream > .ni_loading,
+.ni_sub_stream > .ni_empty {
+  padding: 32px 18px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ni_color_text_light);
+}
+
+/* ----------------------------------------------------------------
+ * 四、迷你播放条覆盖（global.css 默认 54px，参考图约 68px）
+ *   播放按钮：白色圆底 + 黑色三角
+ *   列表按钮：圆角方形 + 浅蓝底 + 三横线
+ * ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+ * 五、Tab 栏红点（参考图「个人」右上角有未读提示）
+ * ---------------------------------------------------------------- */
+.ni_tabbar_item_dot {
+  position: relative;
+}
+
+.ni_tabbar_dot {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  margin-left: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff5c5c;
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="用户头像10">
+  <defs><linearGradient id="niAv10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7fc96f"/><stop offset="100%" stop-color="#4a9a3a"/></linearGradient></defs>
+  <rect width="120" height="120" rx="60" fill="url(#niAv10)"/>
+  <circle cx="60" cy="46" r="20" fill="#eefbe8"/>
+  <path d="M24 108 Q60 74 96 108 Z" fill="#eefbe8"/>
+</svg>

@@ -1,0 +1,905 @@
+/* ================================================================
+ * player.css —— 全屏播放器页样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 16:10
+ * 最后修改：2026-12-03 18:40（按参考截图重做沉浸式播放器）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 目录：
+ *   一、页面骨架（模糊背景 + 纵向布局）
+ *   二、顶部工具条
+ *   三、宝丽来封面卡
+ *   四、标题 / 栏目 / 订阅
+ *   五、波形进度条
+ *   六、播放控制
+ *   七、底部信息栏
+ *   八、播放设置弹层 / 播放列表抽屉
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * 一、页面骨架
+ * ---------------------------------------------------------------- */
+.ni_pl_body {
+  /* 桌面宽屏预览时，画布两侧露出的留白与全站一致（真机宽度不足 390px 时被画布完全覆盖） */
+  background: var(--ni_color_outside);
+  overflow-x: hidden;
+}
+
+.ni_pl_app {
+  /* 背景由画布内的模糊层提供，画布本身透明；投影沿用 global.css 的画布投影 */
+  background: transparent;
+}
+
+/* 模糊封面背景：固定铺满视口，任何高度都不会露出底色 */
+.ni_pl_bg {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--ni_page_max);
+  z-index: 0;
+  overflow: hidden;
+  background: #322f2a;
+}
+
+.ni_pl_bg_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35);
+  filter: blur(58px) saturate(0.95) sepia(0.22) brightness(0.68);
+}
+
+.ni_pl_bg_mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 58% at 50% 6%, rgba(255, 222, 176, 0.2), transparent 64%),
+    linear-gradient(180deg, rgba(30, 27, 23, 0.62) 0%, rgba(32, 28, 23, 0.56) 46%, rgba(52, 48, 43, 0.78) 100%);
+}
+
+.ni_pl_page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: clamp(8px, 1.6vh, 18px);
+  color: #fff;
+}
+
+.ni_pl_main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* ----------------------------------------------------------------
+ * 二、顶部工具条
+ * ---------------------------------------------------------------- */
+.ni_pl_top {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.8vw, 11px);
+  padding: clamp(12px, 2.4vh, 22px) clamp(12px, 4.4vw, 18px) 0;
+}
+
+.ni_pl_back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.92);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_pl_back svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ni_pl_back:active {
+  opacity: 0.55;
+}
+
+/* 在听人数胶囊 */
+.ni_pl_live {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(5px, 2vw, 8px);
+  height: 34px;
+  padding: 0 clamp(10px, 3.8vw, 15px);
+  margin-left: clamp(2px, 2.8vw, 11px);
+  font-size: clamp(11px, 3.4vw, 13px);
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 17px;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ni_pl_live_dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #63d98c;
+  box-shadow: 0 0 8px rgba(99, 217, 140, 0.85);
+}
+
+.ni_pl_top_actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 5vw, 22px);
+  margin-left: auto;
+}
+
+.ni_pl_tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  color: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--ni_transition), opacity var(--ni_transition);
+}
+
+.ni_pl_tool svg {
+  width: 23px;
+  height: 23px;
+}
+
+.ni_pl_tool:active {
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+.ni_pl_tool_badge,
+.ni_pl_comment_num {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.ni_pl_tool_on {
+  color: #f0c070;
+}
+
+.ni_pl_tool_on svg {
+  fill: rgba(240, 192, 112, 0.28);
+}
+
+/* ----------------------------------------------------------------
+ * 三、宝丽来封面卡
+ * ---------------------------------------------------------------- */
+.ni_pl_card {
+  position: relative;
+  /* 短屏（如 667px 高的 SE）自动收小封面，保证播放键不被挤出屏幕 */
+  width: min(71.5%, 34vh);
+  max-width: 317px;
+  margin: clamp(10px, 2.8vh, 25px) auto 0;
+  padding: clamp(12px, 2.8vh, 24px) clamp(10px, 4.6%, 18px) 0;
+  background: #fdfdfb;
+  border-radius: 13px;
+  box-shadow:
+    0 20px 43px rgba(0, 0, 0, 0.42),
+    0 3px 9px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+.ni_pl_art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+  border-radius: 1px;
+  background: #e8ddca;
+}
+
+.ni_pl_caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(36px, 6.2vh, 52px);
+  padding: 0 4px;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-style: italic;
+  font-size: clamp(13px, 2vh, 17px);
+  letter-spacing: 1px;
+  color: #1e1c19;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右下角栏目缩略图 */
+.ni_pl_thumb {
+  position: absolute;
+  right: -12px;
+  bottom: -2px;
+  display: flex;
+  flex-direction: column;
+  width: 56px;
+  padding: 4px 4px 0;
+  background: #fdfdfb;
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+}
+
+.ni_pl_thumb img {
+  width: 100%;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.ni_pl_thumb_label {
+  display: block;
+  padding: 1px 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 5px;
+  line-height: 7px;
+  letter-spacing: 0.1px;
+  text-align: center;
+  color: #232120;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------------
+ * 四、标题 / 栏目 / 订阅
+ * ---------------------------------------------------------------- */
+.ni_pl_title {
+  margin: clamp(14px, 5.3vh, 45px) 23px 0;
+  font-size: clamp(18px, 3.4vh, 21px);
+  font-weight: 700;
+  line-height: 1.46;
+  letter-spacing: 0.2px;
+  text-align: center;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ni_pl_sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: clamp(8px, 1.6vh, 14px) 23px 0;
+}
+
+.ni_pl_pod {
+  max-width: 60%;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: #e2a459;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni_pl_sub_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 33px;
+  padding: 0 14px;
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: #eeb271;
+  background: rgba(226, 164, 89, 0.2);
+  border: 1.5px solid rgba(226, 164, 89, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--ni_transition), color var(--ni_transition);
+}
+
+.ni_pl_sub_btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ni_pl_sub_btn:active {
+  background: rgba(226, 164, 89, 0.34);
+}
+
+.ni_pl_sub_btn_on {
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ----------------------------------------------------------------
+ * 五、波形进度条
+ * ---------------------------------------------------------------- */
+.ni_pl_wave {
+  margin-top: clamp(10px, 3vh, 27px);
+}
+
+.ni_pl_times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 0 19px;
+  font-size: 16px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+
+.ni_pl_lyric {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.38);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni_pl_wave_box {
+  position: relative;
+  height: clamp(50px, 7.8vh, 68px);
+  margin: 7px 18px 0;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.ni_pl_wave_lyric {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.17);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni_pl_wave_bars {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 8px;
+  height: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.ni_pl_bar {
+  flex: 1 1 0;
+  min-width: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1.5px;
+}
+
+/* 已播部分：同一组柱子上层叠加，用 clip-path 裁出已播宽度 */
+.ni_pl_wave_bars_on {
+  color: transparent;
+}
+
+.ni_pl_wave_bars_on .ni_pl_bar {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.ni_pl_wave_head {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 2px;
+  margin-left: -1.25px;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------
+ * 六、播放控制
+ * ---------------------------------------------------------------- */
+.ni_pl_actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: clamp(10px, 2.6vh, 23px) 20px 0;
+}
+
+.ni_pl_actions_gap {
+  flex: 1 1 auto;
+}
+
+.ni_pl_act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.92);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--ni_transition), opacity var(--ni_transition);
+}
+
+.ni_pl_act svg {
+  width: 40px;
+  height: 40px;
+}
+
+.ni_pl_act_dim {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.ni_pl_act_dim svg {
+  width: 32px;
+  height: 32px;
+}
+
+.ni_pl_act:active {
+  transform: scale(0.92);
+}
+
+.ni_pl_play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 61px;
+  flex: 0 0 auto;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--ni_transition);
+}
+
+.ni_pl_play svg {
+  width: 50px;
+  height: 61px;
+  filter: drop-shadow(0 4px 13px rgba(0, 0, 0, 0.35));
+}
+
+.ni_pl_play:active {
+  transform: scale(0.94);
+}
+
+.ni_pl_like {
+  position: relative;
+}
+
+.ni_pl_like_num {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 9px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ni_pl_like_on {
+  color: #f0c070;
+}
+
+.ni_pl_like_on svg {
+  fill: rgba(240, 192, 112, 0.3);
+}
+
+/* ----------------------------------------------------------------
+ * 七、底部信息栏
+ * ---------------------------------------------------------------- */
+.ni_pl_foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: clamp(8px, 2.2vh, 20px) 20px 0;
+}
+
+/* 极短屏（≤620px 高，如 568 的老机型）再收一档，保证底部播放列表不被裁掉 */
+@media (max-height: 620px) {
+  .ni_pl_card {
+    width: min(71.5%, 29vh);
+  }
+
+  .ni_pl_caption {
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .ni_pl_title {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .ni_pl_wave_box {
+    height: 46px;
+  }
+
+  .ni_pl_foot {
+    margin-top: 6px;
+  }
+}
+
+.ni_pl_foot_btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 9px;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_pl_foot_btn svg {
+  width: 27px;
+  height: 27px;
+}
+
+.ni_pl_foot_btn:active {
+  opacity: 0.6;
+}
+
+.ni_pl_foot_center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.ni_pl_playlist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 33px;
+  padding: 0 16px;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.09);
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background var(--ni_transition);
+}
+
+.ni_pl_playlist svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ni_pl_playlist:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ni_pl_foot_chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.ni_pl_foot_chev svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ni_pl_comment_num {
+  right: -6px;
+  bottom: 5px;
+  font-size: 9px;
+}
+
+/* ----------------------------------------------------------------
+ * 八、播放设置弹层 / 播放列表抽屉
+ * ---------------------------------------------------------------- */
+.ni_pl_pop {
+  position: absolute;
+  left: 18px;
+  bottom: 115px;
+  z-index: 40;
+  width: 220px;
+  padding: 13px 14px 14px;
+  background: rgba(40, 37, 33, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  animation: ni_pl_pop_in 0.16s ease-out;
+}
+
+.ni_pl_pop[hidden] {
+  display: none;
+}
+
+@keyframes ni_pl_pop_in {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ni_pl_pop_title {
+  margin: 5px 2px 7px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ni_pl_pop_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ni_pl_chip {
+  height: 27px;
+  padding: 0 11px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all var(--ni_transition);
+}
+
+.ni_pl_chip_on {
+  color: #f0c070;
+  background: rgba(226, 164, 89, 0.18);
+  border-color: rgba(226, 164, 89, 0.5);
+}
+
+/* 抽屉 */
+.ni_pl_sheet {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--ni_page_max);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ni_pl_sheet[hidden] {
+  display: none;
+}
+
+.ni_pl_sheet_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  animation: ni_pl_fade 0.18s ease-out;
+}
+
+@keyframes ni_pl_fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.ni_pl_sheet_panel {
+  position: relative;
+  width: 100%;
+  max-width: var(--ni_page_max);
+  max-height: 68vh;
+  margin: 0 auto;
+  padding: 14px 16px 20px;
+  background: #262420;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45);
+  animation: ni_pl_sheet_in 0.22s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes ni_pl_sheet_in {
+  from { transform: translateY(22px); opacity: 0.6; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.ni_pl_sheet_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ni_pl_sheet_head em {
+  margin-left: 5px;
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.ni_pl_sheet_close {
+  width: 27px;
+  height: 27px;
+  font-size: 20px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.ni_pl_sheet_list {
+  overflow-y: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.ni_pl_sheet_item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 8px 5px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.ni_pl_sheet_item:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ni_pl_sheet_cover {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #33302b;
+}
+
+.ni_pl_sheet_body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ni_pl_sheet_title {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni_pl_sheet_sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.36);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni_pl_sheet_item_on .ni_pl_sheet_title {
+  color: #f0c070;
+}
+
+.ni_pl_sheet_item_on .ni_pl_sheet_cover {
+  outline: 1.5px solid rgba(226, 164, 89, 0.7);
+  outline-offset: -1px;
+}
+
+/* ----------------------------------------------------------------
+ * 单集简介抽屉（原 episode.html 的简介 / 章节并入播放器）
+ * ---------------------------------------------------------------- */
+.ni_pl_info_body {
+  overflow-y: auto;
+  padding: 2px 2px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ni_pl_info_meta {
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.ni_pl_info_desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ni_pl_info_sub {
+  margin: 16px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ni_pl_info_chapter {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 4px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ni_pl_info_chapter:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ni_pl_info_time {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: #e0b968;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+
+.ni_pl_info_chap_title {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.76);
+}

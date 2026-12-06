@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：内容管理后台 admin.html（三级页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-10 20:00
+  最后修改：2026-11-30 15:58（补页脚，与前台统一为两行灰字）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  功能：① 仪表盘：4 个统计卡 + 3 张图表（柱状 / 环形 / 折线），
+          数据全部来自 GET /api/admin/stat/overview
+        ② 播客管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
+        ③ 单集管理：列表 / 搜索 / 状态筛选 / 分页 / 新增 / 编辑 / 删除
+        ④ 用户管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
+        ⑤ 未登录访问自动跳转 login.html 并回跳本页
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 内容管理后台">
+  <title>内容管理 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <div class="ni_app ni_admin_app">
+
+    <!-- ========== 页头：后台顶栏 ========== -->
+    <header class="ni_admin_topbar">
+      <div class="ni_admin_topbar_left">
+        <a class="ni_admin_logo" href="index.html">
+          <img src="../images/logo.svg" alt="小宇宙">
+          <span class="ni_admin_logo_name">小宇宙</span>
+        </a>
+        <span class="ni_admin_topbar_divider"></span>
+        <span class="ni_admin_topbar_title">内容管理后台</span>
+      </div>
+
+      <div class="ni_admin_topbar_right">
+        <span class="ni_admin_api_state" id="ni_adminApiState">接口就绪</span>
+        <button class="ni_admin_topbtn" type="button" data-ni_action="theme" title="切换深色 / 浅色">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+        <a class="ni_admin_topbtn" href="index.html" title="返回前台">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>
+          </svg>
+          <span>返回前台</span>
+        </a>
+        <span class="ni_admin_role" id="ni_adminRole">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
+          </svg>
+          管理员
+        </span>
+        <div class="ni_nav_user" id="ni_navUser"></div>
+      </div>
+    </header>
+
+    <!-- ========== 主体：左侧导航 + 右侧内容区 ========== -->
+    <div class="ni_admin_body">
+
+      <!-- 左侧菜单 -->
+      <aside class="ni_admin_side">
+        <nav class="ni_admin_menu">
+          <span class="ni_admin_menu_group">总览</span>
+          <button class="ni_admin_menu_item ni_admin_menu_item_active" type="button" data-ni_panel="dash">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+            </svg>
+            仪表盘
+          </button>
+
+          <span class="ni_admin_menu_group">内容</span>
+          <button class="ni_admin_menu_item" type="button" data-ni_panel="podcasts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6"/>
+            </svg>
+            播客管理
+          </button>
+          <button class="ni_admin_menu_item" type="button" data-ni_panel="episodes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 15l4 3-4 3"/>
+            </svg>
+            单集管理
+            <span class="ni_admin_menu_badge" id="ni_adminPendingBadge">0</span>
+          </button>
+
+          <button class="ni_admin_menu_item" type="button" data-ni_panel="kb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+              <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/>
+              <path d="M9 7h7"/>
+            </svg>
+            知识库
+          </button>
+
+          <span class="ni_admin_menu_group">系统</span>
+          <button class="ni_admin_menu_item" type="button" data-ni_panel="users">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>
+              <path d="M16 8h5M18.5 5.5v5"/>
+            </svg>
+            用户管理
+          </button>
+        </nav>
+
+        <div class="ni_admin_side_foot">
+          <p class="ni_admin_side_foot_name">倪紫微 24002120421</p>
+          <p class="ni_admin_side_foot_tip">数据来源：本地 SQLite</p>
+        </div>
+      </aside>
+
+      <!-- 右侧内容 -->
+      <main class="ni_admin_main" id="ni_adminMain">
+
+        <!-- ==================== 面板 1：仪表盘 ==================== -->
+        <section class="ni_admin_panel" id="ni_panelDash" data-ni_panel="dash">
+          <div class="ni_admin_page_head">
+            <div>
+              <h1 class="ni_admin_page_title">仪表盘</h1>
+              <p class="ni_admin_page_desc">数据实时取自后端统计接口，反映当前数据库中的真实内容量。</p>
+            </div>
+            <button class="ni_admin_btn ni_admin_btn_ghost" type="button" id="ni_dashRefresh">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>
+              </svg>
+              刷新数据
+            </button>
+          </div>
+
+          <!-- 统计卡 -->
+          <div class="ni_admin_stats" id="ni_dashStats">
+            <div class="ni_admin_stat">
+              <span class="ni_admin_stat_label">单集总数</span>
+              <strong class="ni_admin_stat_value" id="ni_statTotal">--</strong>
+              <span class="ni_admin_stat_foot">全部状态合计</span>
+            </div>
+            <div class="ni_admin_stat">
+              <span class="ni_admin_stat_label">待审核</span>
+              <strong class="ni_admin_stat_value ni_admin_stat_value_warn" id="ni_statPending">--</strong>
+              <span class="ni_admin_stat_foot">需要人工处理</span>
+            </div>
+            <div class="ni_admin_stat">
+              <span class="ni_admin_stat_label">播客 / 用户</span>
+              <strong class="ni_admin_stat_value" id="ni_statPodUser">--</strong>
+              <span class="ni_admin_stat_foot">栏目数与注册用户数</span>
+            </div>
+            <div class="ni_admin_stat">
+              <span class="ni_admin_stat_label">评论总数</span>
+              <strong class="ni_admin_stat_value" id="ni_statComment">--</strong>
+              <span class="ni_admin_stat_foot">听众参与度</span>
+            </div>
+          </div>
+
+          <!-- 图表区 -->
+          <div class="ni_admin_charts">
+            <div class="ni_admin_chart_card ni_admin_chart_span2">
+              <div class="ni_admin_chart_head">
+                <h2 class="ni_admin_chart_title">各播客单集数量</h2>
+                <span class="ni_admin_chart_desc">柱状图 · 数据来自 ni_episode 分组统计</span>
+              </div>
+              <div class="ni_admin_chart_body">
+                <canvas id="ni_chartPodcast" width="720" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="ni_admin_chart_card">
+              <div class="ni_admin_chart_head">
+                <h2 class="ni_admin_chart_title">分类内容占比</h2>
+                <span class="ni_admin_chart_desc">环形图 · 按栏目分类聚合</span>
+              </div>
+              <div class="ni_admin_chart_body ni_admin_chart_body_center">
+                <canvas id="ni_chartCategory" width="360" height="300"></canvas>
+                <div class="ni_admin_legend" id="ni_chartCategoryLegend"></div>
+              </div>
+            </div>
+
+            <div class="ni_admin_chart_card ni_admin_chart_span2">
+              <div class="ni_admin_chart_head">
+                <h2 class="ni_admin_chart_title">各日期发布量</h2>
+                <span class="ni_admin_chart_desc">折线图 · 按发布日期归组</span>
+              </div>
+              <div class="ni_admin_chart_body">
+                <canvas id="ni_chartRecent" width="720" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="ni_admin_chart_card">
+              <div class="ni_admin_chart_head">
+                <h2 class="ni_admin_chart_title">审核状态分布</h2>
+                <span class="ni_admin_chart_desc">进度条 · pass / pending / reject</span>
+              </div>
+              <div class="ni_admin_chart_body">
+                <div class="ni_admin_bars" id="ni_chartStatus"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 面板 2：播客管理 ==================== -->
+        <section class="ni_admin_panel ni_admin_panel_hide" id="ni_panelPodcasts" data-ni_panel="podcasts">
+          <div class="ni_admin_page_head">
+            <div>
+              <h1 class="ni_admin_page_title">播客管理</h1>
+              <p class="ni_admin_page_desc">对应数据表 <code>ni_podcast</code>，支持搜索、分页与增删改。</p>
+            </div>
+            <button class="ni_admin_btn" type="button" data-ni_create="podcasts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              新增播客
+            </button>
+          </div>
+
+          <div class="ni_admin_toolbar">
+            <div class="ni_admin_search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input type="text" id="ni_podKw" placeholder="搜索播客名称 / 主播 / 简介，回车确认">
+            </div>
+            <span class="ni_admin_toolbar_count" id="ni_podTotal">共 0 条</span>
+          </div>
+
+          <div class="ni_admin_table_wrap">
+            <table class="ni_admin_table">
+              <thead>
+                <tr>
+                  <th class="ni_admin_th_cover">封面</th>
+                  <th>播客名称</th>
+                  <th>主播</th>
+                  <th>订阅数</th>
+                  <th>单集数</th>
+                  <th>更新频率</th>
+                  <th class="ni_admin_th_op">操作</th>
+                </tr>
+              </thead>
+              <tbody id="ni_podBody">
+                <tr><td colspan="7"><div class="ni_loading">正在加载…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ni_admin_pager" id="ni_podPager"></div>
+        </section>
+
+        <!-- ==================== 面板 3：单集管理 ==================== -->
+        <section class="ni_admin_panel ni_admin_panel_hide" id="ni_panelEpisodes" data-ni_panel="episodes">
+          <div class="ni_admin_page_head">
+            <div>
+              <h1 class="ni_admin_page_title">单集管理</h1>
+              <p class="ni_admin_page_desc">对应数据表 <code>ni_episode</code>，可按审核状态筛选。</p>
+            </div>
+            <button class="ni_admin_btn" type="button" data-ni_create="episodes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              新增单集
+            </button>
+          </div>
+
+          <div class="ni_admin_toolbar">
+            <div class="ni_admin_search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input type="text" id="ni_epKw" placeholder="搜索标题 / 所属播客 / 主播，回车确认">
+            </div>
+            <div class="ni_admin_chips" id="ni_epStatusChips">
+              <button class="ni_admin_chip ni_admin_chip_active" type="button" data-ni_status="all">全部</button>
+              <button class="ni_admin_chip" type="button" data-ni_status="pass">已通过</button>
+              <button class="ni_admin_chip" type="button" data-ni_status="pending">待审核</button>
+              <button class="ni_admin_chip" type="button" data-ni_status="reject">已驳回</button>
+            </div>
+            <span class="ni_admin_toolbar_count" id="ni_epTotal">共 0 条</span>
+          </div>
+
+          <div class="ni_admin_table_wrap">
+            <table class="ni_admin_table">
+              <thead>
+                <tr>
+                  <th class="ni_admin_th_cover">封面</th>
+                  <th>标题</th>
+                  <th>所属播客</th>
+                  <th>时长</th>
+                  <th>播放量</th>
+                  <th>发布时间</th>
+                  <th>状态</th>
+                  <th class="ni_admin_th_op">操作</th>
+                </tr>
+              </thead>
+              <tbody id="ni_epBody">
+                <tr><td colspan="8"><div class="ni_loading">正在加载…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ni_admin_pager" id="ni_epPager"></div>
+        </section>
+
+        <!-- ==================== 面板 4：用户管理 ==================== -->
+        <section class="ni_admin_panel ni_admin_panel_hide" id="ni_panelUsers" data-ni_panel="users">
+          <div class="ni_admin_page_head">
+            <div>
+              <h1 class="ni_admin_page_title">用户管理</h1>
+              <p class="ni_admin_page_desc">对应数据表 <code>ni_user</code>，密码字段不回传前端。</p>
+            </div>
+            <button class="ni_admin_btn" type="button" data-ni_create="users">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              新增用户
+            </button>
+          </div>
+
+          <div class="ni_admin_toolbar">
+            <div class="ni_admin_search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input type="text" id="ni_userKw" placeholder="搜索用户名 / 昵称 / 邮箱，回车确认">
+            </div>
+            <span class="ni_admin_toolbar_count" id="ni_userTotal">共 0 条</span>
+          </div>
+
+          <div class="ni_admin_table_wrap">
+            <table class="ni_admin_table">
+              <thead>
+                <tr>
+                  <th class="ni_admin_th_cover">头像</th>
+                  <th>用户名</th>
+                  <th>昵称</th>
+                  <th>邮箱</th>
+                  <th>角色</th>
+                  <th>收听数</th>
+                  <th>注册时间</th>
+                  <th class="ni_admin_th_op">操作</th>
+                </tr>
+              </thead>
+              <tbody id="ni_userBody">
+                <tr><td colspan="8"><div class="ni_loading">正在加载…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ni_admin_pager" id="ni_userPager"></div>
+        </section>
+
+        <!-- ==================== 面板 5：知识库（LLM 实验 · RAG） ==================== -->
+        <section class="ni_admin_panel ni_admin_panel_hide" id="ni_panelKb" data-ni_panel="kb">
+          <div class="ni_admin_page_head">
+            <div>
+              <h1 class="ni_admin_page_title">知识库管理</h1>
+              <p class="ni_admin_page_desc">
+                对应数据表 <code>ni_kb_doc</code> / <code>ni_kb_chunk</code>。
+                上传 TXT 或 PDF 后自动解析、切分并向量化，前台 AI 问答即基于这些内容作答。
+              </p>
+            </div>
+            <label class="ni_admin_btn ni_admin_btn_upload" for="ni_kbFile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>
+              </svg>
+              上传文档
+            </label>
+            <input type="file" id="ni_kbFile" accept=".txt,.pdf" hidden>
+          </div>
+
+          <!-- 知识库与模型状态 -->
+          <div class="ni_admin_kb_tip" id="ni_kbState">正在读取知识库状态…</div>
+
+          <div class="ni_admin_toolbar">
+            <div class="ni_admin_search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+              </svg>
+              <input type="text" id="ni_kbKw" placeholder="搜索知识库文件名，回车确认">
+            </div>
+            <span class="ni_admin_toolbar_count" id="ni_kbTotal">共 0 条</span>
+          </div>
+
+          <div class="ni_admin_table_wrap">
+            <table class="ni_admin_table">
+              <thead>
+                <tr>
+                  <th>文件名</th>
+                  <th>类型</th>
+                  <th>大小</th>
+                  <th>切片数</th>
+                  <th>上传人</th>
+                  <th>上传时间</th>
+                  <th class="ni_admin_th_op">操作</th>
+                </tr>
+              </thead>
+              <tbody id="ni_kbBody">
+                <tr><td colspan="7"><div class="ni_loading">正在加载…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ni_admin_pager" id="ni_kbPager"></div>
+
+          <!-- 切片预览（点击「查看切片」展开） -->
+          <div class="ni_admin_kb_chunks" id="ni_kbChunks" hidden>
+            <div class="ni_admin_kb_chunks_head">
+              <strong id="ni_kbChunksTitle">切片预览</strong>
+              <button class="ni_admin_btn ni_admin_btn_ghost" type="button" id="ni_kbChunksClose">收起</button>
+            </div>
+            <div class="ni_admin_kb_chunks_body" id="ni_kbChunksList"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ========== 页脚：与前台一致的极简两行灰字 ========== -->
+    <footer class="ni_footer ni_admin_footer" id="ni_footer"></footer>
+  </div>
+
+  <!-- ============================ 编辑弹窗 ============================ -->
+  <div class="ni_admin_modal" id="ni_adminModal">
+    <div class="ni_admin_modal_mask" data-ni_close="modal"></div>
+    <div class="ni_admin_modal_box" role="dialog" aria-modal="true" aria-labelledby="ni_modalTitle">
+      <div class="ni_admin_modal_head">
+        <h2 class="ni_admin_modal_title" id="ni_modalTitle">编辑</h2>
+        <button class="ni_admin_modal_close" type="button" data-ni_close="modal" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <form class="ni_admin_modal_body" id="ni_modalForm" novalidate>
+        <div class="ni_admin_form_fields" id="ni_modalFields"></div>
+        <div class="ni_admin_form_error" id="ni_modalError"></div>
+        <div class="ni_admin_modal_foot">
+          <button class="ni_admin_btn ni_admin_btn_ghost" type="button" data-ni_close="modal">取消</button>
+          <button class="ni_admin_btn" type="submit" id="ni_modalSubmit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ 删除确认 ============================ -->
+  <div class="ni_admin_modal" id="ni_deleteModal">
+    <div class="ni_admin_modal_mask" data-ni_close="delete"></div>
+    <div class="ni_admin_modal_box ni_admin_modal_box_small" role="dialog" aria-modal="true">
+      <div class="ni_admin_modal_head">
+        <h2 class="ni_admin_modal_title">确认删除</h2>
+        <button class="ni_admin_modal_close" type="button" data-ni_close="delete" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="ni_admin_modal_body">
+        <p class="ni_admin_delete_text" id="ni_deleteText">删除后该条记录将从数据库中移除，且不可恢复。</p>
+      </div>
+      <div class="ni_admin_modal_foot ni_admin_modal_foot_plain">
+        <button class="ni_admin_btn ni_admin_btn_ghost" type="button" data-ni_close="delete">取消</button>
+        <button class="ni_admin_btn ni_admin_btn_danger" type="button" id="ni_deleteConfirm">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

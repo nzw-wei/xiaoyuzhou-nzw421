@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：全屏播放器 player.html（自选页面）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-10-11 16:00
+  最后修改：2026-12-03 18:40（按参考截图重做：宝丽来封面、波形进度、沉浸式底栏）
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  说明：整页沉浸式深色播放器。自上而下为返回/在听人数/收藏分享、
+        宝丽来封面卡（含右下角栏目缩略图）、单集标题、栏目与订阅、
+        波形进度条、播放控制（15s / 30s / 播放键）、底部信息与播放列表。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— 全屏播放器">
+  <title>正在播放 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/player.css">
+</head>
+<body class="ni_pl_body">
+
+  <div class="ni_pl_bg" aria-hidden="true">
+    <img class="ni_pl_bg_img" id="ni_plBgImg" src="../images/cover-01.svg" alt="">
+    <div class="ni_pl_bg_mask"></div>
+  </div>
+
+  <div class="ni_app ni_pl_app">
+    <div class="ni_pl_page">
+
+      <!-- ========== 顶部：收起 / 在听人数 / 队列·收藏·分享 ========== -->
+      <header class="ni_pl_top">
+        <button class="ni_pl_back" id="ni_plBack" type="button" aria-label="收起播放器">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+        </button>
+
+        <div class="ni_pl_live" title="正在听这一集的人数">
+          <span class="ni_pl_live_dot"></span>
+          <span id="ni_plLiveText">3 人正在听</span>
+        </div>
+
+        <div class="ni_pl_top_actions">
+          <button class="ni_pl_tool" id="ni_plQueueBtn" type="button" aria-label="播放列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="11" height="12" rx="3.2"/>
+              <path d="M7.4 12.6h4.2"/>
+              <path d="M15.6 3.6h2.6a2.6 2.6 0 0 1 2.6 2.6v5"/>
+              <path d="M18 8.8l2.4 2.6 2.2-2.6" transform="translate(-1.8 0)"/>
+            </svg>
+            <span class="ni_pl_tool_badge" id="ni_plQueueBadge">199+</span>
+          </button>
+
+          <button class="ni_pl_tool" id="ni_plStarBtn" type="button" aria-label="收藏单集" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linejoin="round">
+              <path d="M12 3.6l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.9l6-.8z"/>
+            </svg>
+          </button>
+
+          <button class="ni_pl_tool" id="ni_plShareBtn" type="button" aria-label="分享单集">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3"/>
+              <path d="M14 3h7v7"/>
+              <path d="M21 3l-9 9"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ========== 主体 ========== -->
+      <main class="ni_pl_main">
+
+        <!-- 宝丽来封面卡 -->
+        <section class="ni_pl_card" id="ni_plCard">
+          <img class="ni_pl_art" id="ni_plCover" src="../images/cover-01.svg" alt="单集封面">
+          <div class="ni_pl_caption" id="ni_plCaption">SELF-EVOLUTION</div>
+
+          <a class="ni_pl_thumb" id="ni_plThumb" href="index.html" aria-label="查看所属栏目">
+            <img id="ni_plThumbImg" src="../images/cover-01.svg" alt="">
+            <span class="ni_pl_thumb_label" id="ni_plThumbLabel">SELF-EVOLUTION</span>
+          </a>
+        </section>
+
+        <!-- 单集标题 -->
+        <h1 class="ni_pl_title" id="ni_plTitle">正在加载…</h1>
+
+        <!-- 栏目 + 订阅 -->
+        <div class="ni_pl_sub">
+          <a class="ni_pl_pod" id="ni_plPod" href="index.html">—</a>
+          <button class="ni_pl_sub_btn" id="ni_plSubBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>订阅</span>
+          </button>
+        </div>
+
+        <!-- 波形进度 -->
+        <div class="ni_pl_wave" id="ni_plWave">
+          <div class="ni_pl_times">
+            <span id="ni_plTimeCurrent">00:00</span>
+            <span class="ni_pl_lyric" id="ni_plLyric">[Music]</span>
+            <span id="ni_plTimeLeft">-00:00</span>
+          </div>
+
+          <div class="ni_pl_wave_box" id="ni_plWaveBox" role="slider" tabindex="0"
+               aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="ni_pl_wave_lyric" id="ni_plWaveLyric"></span>
+            <div class="ni_pl_wave_bars" id="ni_plBars"></div>
+            <div class="ni_pl_wave_bars ni_pl_wave_bars_on" id="ni_plBarsOn"></div>
+            <div class="ni_pl_wave_head" id="ni_plWaveHead"></div>
+          </div>
+        </div>
+
+        <!-- 播放控制 -->
+        <div class="ni_pl_actions">
+          <button class="ni_pl_act ni_pl_act_dim" id="ni_plSettingBtn" type="button"
+                  aria-label="播放设置" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linejoin="round">
+              <path d="M12 2.6l8.1 4.7v9.4L12 21.4 3.9 16.7V7.3z"/>
+              <circle cx="12" cy="12" r="3.1"/>
+            </svg>
+          </button>
+
+          <span class="ni_pl_actions_gap"></span>
+
+          <button class="ni_pl_act" id="ni_plBack15" type="button" aria-label="回退 15 秒">
+            <svg viewBox="0 0 44 44">
+              <path d="M12.25 8.07A17 17 0 1 1 5.06 20.52" fill="none" stroke="currentColor"
+                    stroke-width="3.1" stroke-linecap="round"/>
+              <path d="M15.2 4.7 11.8 9.7 9.4 10.1z" fill="currentColor"/>
+              <text x="22" y="27.2" text-anchor="middle" font-size="12.6" font-weight="600"
+                    fill="currentColor">15</text>
+            </svg>
+          </button>
+
+          <button class="ni_pl_play" id="ni_plPlayBtn" type="button" aria-label="播放">
+            <svg viewBox="0 0 46 56" fill="currentColor"><path d="M4 3.5 43 28 4 52.5z"/></svg>
+          </button>
+
+          <button class="ni_pl_act" id="ni_plFwd30" type="button" aria-label="快进 30 秒">
+            <svg viewBox="0 0 44 44">
+              <path d="M31.75 8.07A17 17 0 1 0 38.94 20.52" fill="none" stroke="currentColor"
+                    stroke-width="3.1" stroke-linecap="round"/>
+              <path d="M28.8 4.7 32.2 9.7 34.6 10.1z" fill="currentColor"/>
+              <text x="22" y="27.2" text-anchor="middle" font-size="12.6" font-weight="600"
+                    fill="currentColor">30</text>
+            </svg>
+          </button>
+
+          <span class="ni_pl_actions_gap"></span>
+
+          <button class="ni_pl_act ni_pl_act_dim ni_pl_like" id="ni_plLikeBtn" type="button"
+                  aria-label="点赞" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 21h9.2a2.4 2.4 0 0 0 2.4-2l1.1-6a2 2 0 0 0-2-2.4h-4.3l.8-4a2.6 2.6 0 0 0-2.6-3.1L7 10.4"/>
+              <path d="M7 21H4.6A1.6 1.6 0 0 1 3 19.4V12a1.6 1.6 0 0 1 1.6-1.6H7z"/>
+            </svg>
+            <span class="ni_pl_like_num" id="ni_plLikeNum"></span>
+          </button>
+        </div>
+
+        <!-- 底部：简介 / 播放列表 / 评论 -->
+        <div class="ni_pl_foot">
+          <button class="ni_pl_foot_btn" id="ni_plInfoBtn" type="button" aria-label="查看单集简介">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="8.6"/>
+              <path d="M12 11v5.4" stroke-linecap="round"/>
+              <circle cx="12" cy="7.9" r="1.05" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+
+          <div class="ni_pl_foot_center">
+            <button class="ni_pl_playlist" id="ni_plPlaylistBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h9M4 12h9M4 17h6"/>
+                <path d="M17 6.5v10.2" />
+                <path d="M17 6.5l3.6 2.2-3.6 2.2"/>
+              </svg>
+              <span>播放列表</span>
+            </button>
+
+            <button class="ni_pl_foot_chev" id="ni_plChevBtn" type="button" aria-label="展开播放列表">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
+          </div>
+
+          <button class="ni_pl_foot_btn ni_pl_comment" id="ni_plCommentBtn" type="button" aria-label="评论">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12.4c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.4L5 20.5l1-3.2A6.2 6.2 0 0 1 4 12.4C4 8.8 7.6 6 12 6s8 2.8 8 6.4z"/>
+              <path d="M8.4 11.4h7.2M8.4 14h4.4"/>
+            </svg>
+            <span class="ni_pl_comment_num" id="ni_plCommentNum">99+</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- 播放设置弹层：倍速 + 循环模式 -->
+      <div class="ni_pl_pop" id="ni_plPop" hidden>
+        <div class="ni_pl_pop_title">播放速度</div>
+        <div class="ni_pl_pop_chips" id="ni_plSpeedChips"></div>
+        <div class="ni_pl_pop_title">循环方式</div>
+        <div class="ni_pl_pop_chips" id="ni_plModeChips"></div>
+      </div>
+
+      <!-- 播放列表抽屉 -->
+      <div class="ni_pl_sheet" id="ni_plSheet" hidden>
+        <div class="ni_pl_sheet_mask" data-ni_sheet-close></div>
+        <div class="ni_pl_sheet_panel" role="dialog" aria-modal="true" aria-label="播放列表">
+          <div class="ni_pl_sheet_head">
+            <span>播放列表 <em id="ni_plSheetCount">0</em></span>
+            <button class="ni_pl_sheet_close" id="ni_plSheetClose" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="ni_pl_sheet_list" id="ni_plSheetList"></div>
+        </div>
+      </div>
+
+      <!-- 单集简介抽屉：替代原 episode.html 的简介与章节 -->
+      <div class="ni_pl_sheet" id="ni_plInfoSheet" hidden>
+        <div class="ni_pl_sheet_mask" data-ni_info-close></div>
+        <div class="ni_pl_sheet_panel" role="dialog" aria-modal="true" aria-label="单集简介">
+          <div class="ni_pl_sheet_head">
+            <span>单集简介</span>
+            <button class="ni_pl_sheet_close" id="ni_plInfoClose" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="ni_pl_info_body" id="ni_plInfoBody"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 页脚：与其他页面共用同一套结构与内容 -->
+    <footer class="ni_footer" id="ni_footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/player.js"></script>
+</body>
+</html>

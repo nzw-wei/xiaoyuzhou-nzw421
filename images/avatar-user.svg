@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="用户头像">
+  <defs>
+    <linearGradient id="niAvUserBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a9cdee"/>
+      <stop offset="100%" stop-color="#6fa9e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="60" fill="url(#niAvUserBg)"/>
+  <circle cx="60" cy="46" r="20" fill="#eef4ff"/>
+  <path d="M24 108 Q60 74 96 108 Z" fill="#eef4ff"/>
+  <circle cx="60" cy="46" r="20" fill="none" stroke="#d6e3ff" stroke-width="0"/>
+  <circle cx="88" cy="30" r="7" fill="#ffffff" opacity="0.55"/>
+</svg>

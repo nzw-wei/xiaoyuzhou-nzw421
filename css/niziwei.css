@@ -1,0 +1,73 @@
+@charset "utf-8";
+
+/* ================================================================
+ * niziwei.css —— 全站统一入口样式表
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-11-29 15:35
+ * 最后修改：2026-11-30 15:58（接入 fonts/ 本地 woff2 字体，@font-face 声明）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 作用：
+ *   按课程要求，全部 10 个页面都引用这个同名外部样式表（文件名为
+ *   本人姓名全拼 niziwei.css），由它统一收敛后再按页面分发到各自的
+ *   分模块样式，避免每个页面各写一串 @import 导致引入顺序不一致。
+ *
+ * 引入顺序（所有页面第一行）：<link rel="stylesheet" href="../css/niziwei.css">
+ *   之后再引入该页面自己的模块样式（如 index.css）。
+ *
+ * 层次：
+ *   ① 全局基础       —— global.css 内的变量、重置、布局、组件、页脚
+ *   ② 全站字体        —— 本地 woff2 字体文件（fonts/ 目录，零外部请求）
+ *   ③ 页面模块样式   —— 各页面自己的 css，在页面中按需引入
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * 第一层：全局基础样式
+ * 变量、深色主题、重置、页面容器、移动顶栏、底部 Tab 栏、栅格、页脚
+ * ---------------------------------------------------------------- */
+@import url("global.css");
+
+/* ----------------------------------------------------------------
+ * 第二层：全站字体声明
+ * 字体文件放在项目 fonts/ 目录，随项目一起分发，运行时不请求任何外部
+ * 资源，满足「字体全部本地、禁止 CDN」的要求。
+ *
+ * 来源：Noto Sans SC（思源黑体，SIL Open Font License 1.1），只保留
+ *       本项目页面实际用到的 1209 个字符做子集化，常规 + 粗体各约
+ *       165KB。子集之外的字符（例如后台新录入的生僻字）自动回落到
+ *       下面的系统字体栈，不会出现方框乱码。
+ * ---------------------------------------------------------------- */
+@font-face {
+  font-family: "NiZiWei Sans";
+  src: url("../fonts/niziwei-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NiZiWei Sans";
+  src: url("../fonts/niziwei-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ni_font_sans: "NiZiWei Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  --ni_font_num: "NiZiWei Sans", "SF Pro Display", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--ni_font_sans);
+}
+
+/* 数字统一使用等宽变体，避免播放量、时长在列表里跳动 */
+.ni_num {
+  font-family: var(--ni_font_num);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,928 @@
+/* ================================================================
+ * index.css —— index.html 首页专属样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 09:20
+ * 最后修改：2026-12-03 15:40（按参考图移动端尺寸重排，393 视口下逐项对齐）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 本页结构：
+ *   一、页面底色与栅格      纯白底，左右 20px 内边距
+ *   二、搜索条              灰底圆角条 + 居中占位文案 + 扫描图标
+ *   三、快捷入口胶囊        分类 / 播客寻宝 / 小红书文学节 / 播客创作营
+ *   四、区块标题            青色大标题 + 「探索更多 →」
+ *   五、为你推荐            三行一屏，横向分页
+ *   六、编辑精选            竖排 + 引用评论气泡 + 听过数据
+ *   七、付费节目横幅        淡黄渐变 + 几何拼贴
+ *   八、TA 们开始创作       竖排三条
+ *   九、更多分类与播放条     收尾 + 首页作用域播放条覆盖
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * 一、页面底色与栅格
+ * ---------------------------------------------------------------- */
+.ni_home {
+  background: var(--ni_color_card);
+}
+
+.ni_home .ni_main {
+  padding-top: 0;
+}
+
+.ni_home .ni_wrap {
+  padding: 0 18px;
+}
+
+/* 首页按参考图不展示页脚，把空间留给播放条 */
+.ni_home .ni_footer {
+  display: none;
+}
+
+/* 播放条加高后，正文底部同步让位 */
+.ni_home.ni_has_player .ni_main {
+  padding-bottom: calc(var(--ni_tabbar_height) + 54px + 13px);
+}
+
+/* 页头：参考图顶部没有分隔线，仅在滚动收起后出现 */
+.ni_home .ni_nav {
+  border-bottom-color: transparent;
+}
+
+.ni_home .ni_nav.ni_nav_collapsed {
+  border-bottom-color: var(--ni_color_divider);
+}
+
+/* 页头大标题字号（按参考图移动端 27px） */
+.ni_home .ni_home_head_title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 页头右侧的星球图标（主题切换入口） */
+.ni_home_planet {
+  width: 34px;
+  height: 34px;
+}
+
+.ni_home_planet svg {
+  width: 29px;
+  height: 29px;
+}
+
+.ni_home_planet:active {
+  background: transparent;
+  transform: scale(0.92);
+}
+
+/* ----------------------------------------------------------------
+ * 二、搜索条
+ * ---------------------------------------------------------------- */
+.ni_home_search {
+  padding: 9px 0 0;
+}
+
+.ni_home_search_box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 13px;
+  background: #f5f5f7;
+  border-radius: 13px;
+  color: #a9a9b0;
+  transition: background var(--ni_transition);
+}
+
+.ni_home_search_box:active {
+  background: #ededf1;
+}
+
+.ni_home_search_icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #bdbdc4;
+}
+
+/* 占位文案在整条搜索框里居中（与参考图一致） */
+.ni_home_search_ph {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 68%;
+  overflow: hidden;
+  font-size: 14px;
+  color: #a9a9b0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_home_scan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  color: #bcbcc3;
+}
+
+.ni_home_scan svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ----------------------------------------------------------------
+ * 三、快捷入口胶囊
+ * ----------------------------------------------------------------
+ * 横向滚动，超出部分不换行；滚动条隐藏但保留滑动能力。
+ * ---------------------------------------------------------------- */
+.ni_home_ops {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 11px;
+  /* 让滑动区延伸到屏幕右边缘，第 4 个胶囊按参考图露出一点 */
+  margin-right: calc(-1 * var(--ni_page_gutter));
+  padding-right: 18px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ni_home_ops::-webkit-scrollbar {
+  display: none;
+}
+
+.ni_op {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform var(--ni_transition);
+}
+
+.ni_op:active {
+  transform: scale(0.96);
+}
+
+.ni_op svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* 分类：浅蓝渐变底 + 淡蓝描边 */
+.ni_op_cat {
+  padding: 0 13px;
+  background: linear-gradient(180deg, #f5fcff 0%, #e9f7ff 100%);
+  border: 1px solid #c8edfb;
+  color: #2db5e8;
+}
+
+/* 播客寻宝：白底 + 左侧小封面 */
+.ni_op_treasure {
+  padding: 0 11px 0 4px;
+  background: #ffffff;
+  border: 1px solid #e9e9ef;
+  color: #2b9fd4;
+}
+
+.ni_op_treasure img {
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+/* 活动位：浅底 + 底边三色条 */
+.ni_op_activity {
+  background: linear-gradient(180deg, #f4fbff 0%, #eaf6ff 100%);
+  border: 1px solid #e3eff8;
+  color: #1d84c0;
+  overflow: hidden;
+}
+
+.ni_op_activity::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3aa7e0 0 33%, #f2d23d 33% 66%, #8fce4a 66% 100%);
+}
+
+/* ----------------------------------------------------------------
+ * 四、区块标题
+ * ---------------------------------------------------------------- */
+.ni_sec {
+  margin-top: 25px;
+}
+
+.ni_sec_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding-bottom: 5px;
+}
+
+.ni_sec_title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+  color: #3ec6e8;
+}
+
+/* 「为你推荐」标题本身可点，进入分类页 */
+.ni_sec_title_link {
+  color: inherit;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_sec_title_link:active {
+  opacity: 0.6;
+}
+
+.ni_sec_more {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #b3b3ba;
+}
+
+.ni_sec_more svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ni_sec_more:active {
+  color: var(--ni_color_primary_deep);
+}
+
+/* ----------------------------------------------------------------
+ * 五、为你推荐：三行一屏的横向分页
+ * ----------------------------------------------------------------
+ * 参考图是一列三条单集纵向排列，右侧露出一列下一组封面；
+ * 因此用「列 = 一屏三条」的横向滚动容器还原。
+ * ---------------------------------------------------------------- */
+.ni_rec_pager {
+  display: flex;
+  gap: 11px;
+  padding: 5px 0 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ni_rec_pager::-webkit-scrollbar {
+  display: none;
+}
+
+.ni_rec_page {
+  flex: 0 0 calc(100% - 29px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-snap-align: start;
+}
+
+.ni_rec_row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_rec_row:active {
+  opacity: 0.65;
+}
+
+.ni_rec_cover {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f0f0f3;
+}
+
+.ni_rec_cover img,
+.ni_pick_cover img,
+.ni_np_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ni_rec_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ni_rec_pod {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9b9ba4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_rec_title {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ni_color_text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ni_rec_meta {
+  margin-top: 5px;
+  overflow: hidden;
+  font-size: 12px;
+  color: #b3b3ba;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 行尾的浅蓝播放键 */
+.ni_rec_play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9f6fd;
+  color: #2bb8e8;
+  transition: transform var(--ni_transition);
+}
+
+.ni_rec_play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 1px;
+}
+
+.ni_rec_row:active .ni_rec_play {
+  transform: scale(0.9);
+}
+
+/* ----------------------------------------------------------------
+ * 六、编辑精选
+ * ----------------------------------------------------------------
+ * 顶部一行：封面 + 栏目名 / 标题 + 播放键；
+ * 下面两行（引用气泡 + 数据）从「封面 + 间距」之后开始，
+ * 与参考图的错位版式一致。
+ * ---------------------------------------------------------------- */
+.ni_picks {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 7px;
+}
+
+.ni_pick_head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: inherit;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_pick_head:active {
+  opacity: 0.65;
+}
+
+.ni_pick_cover {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f0f0f3;
+}
+
+.ni_pick_body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.ni_pick_pod {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9b9ba4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_pick_title {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ni_color_text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ni_pick_play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  margin-top: 16px;
+  border-radius: 50%;
+  background: #e9f6fd;
+  color: #2bb8e8;
+  transition: transform var(--ni_transition);
+}
+
+.ni_pick_play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 1px;
+}
+
+.ni_pick_head:active .ni_pick_play {
+  transform: scale(0.9);
+}
+
+/* 引用评论气泡 */
+.ni_pick_quote {
+  position: relative;
+  margin: 9px 0 0 81px;
+  padding: 11px 14px 13px;
+  background: #f7f8fa;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.ni_pick_quote_text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7e7e88;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* 右下角淡灰引号 */
+.ni_pick_quote::after {
+  content: "\201D";
+  position: absolute;
+  right: 9px;
+  bottom: -10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1;
+  color: #e8eaee;
+}
+
+/* 数据行：头像 + 听过 | 耳机数 · 评论数 */
+.ni_pick_meta {
+  display: flex;
+  align-items: center;
+  margin: 11px 0 0 81px;
+  font-size: 12px;
+  color: #b3b3ba;
+}
+
+.ni_pick_avatars {
+  display: flex;
+  align-items: center;
+  margin-right: 7px;
+}
+
+.ni_pick_avatars img {
+  width: 20px;
+  height: 20px;
+  margin-left: -6px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #f0f0f3;
+}
+
+.ni_pick_avatars img:first-child {
+  margin-left: 0;
+}
+
+.ni_pick_stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.ni_pick_stat svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.ni_pick_dot {
+  margin: 0 4px;
+  color: #c6c6cd;
+}
+
+/* 查看往日精选：居中浅灰按钮 */
+.ni_picks_more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: fit-content;
+  height: 40px;
+  margin: 22px auto 0;
+  padding: 0 18px;
+  background: #f5f6f8;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #8b8b93;
+  transition: background var(--ni_transition);
+}
+
+.ni_picks_more svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ni_picks_more:active {
+  background: #ededf1;
+}
+
+/* ----------------------------------------------------------------
+ * 七、付费节目横幅
+ * ---------------------------------------------------------------- */
+.ni_paid {
+  position: relative;
+  display: block;
+  height: 79px;
+  margin-top: 25px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: linear-gradient(100deg, #fdf9ee 0%, #fbf1d8 52%, #f7e4ba 100%);
+}
+
+.ni_paid_kicker {
+  position: absolute;
+  left: 20px;
+  top: 12px;
+  z-index: 2;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #c99a3f;
+}
+
+.ni_paid_title {
+  position: absolute;
+  left: 52px;
+  top: 40px;
+  z-index: 2;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #d8ad63;
+}
+
+/* 右侧几何拼贴 */
+.ni_paid_art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ni_paid_art i {
+  position: absolute;
+  display: block;
+  font-style: normal;
+}
+
+.ni_paid_block_a {
+  right: 16%;
+  top: 11px;
+  width: 86px;
+  height: 108px;
+  background: #f4dfa8;
+  border-radius: 5px;
+  transform: rotate(-7deg);
+}
+
+.ni_paid_block_b {
+  right: 30%;
+  top: 29px;
+  width: 67px;
+  height: 70px;
+  background: #ffffff;
+  border-radius: 4px;
+  opacity: 0.92;
+}
+
+.ni_paid_block_c {
+  right: -16px;
+  top: 34px;
+  width: 94px;
+  height: 65px;
+  background: #f2cf8c;
+  border-radius: 5px;
+}
+
+.ni_paid_star_a,
+.ni_paid_star_b {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ni_paid_star_a {
+  right: 25%;
+  top: 18px;
+}
+
+.ni_paid_star_b {
+  right: 6%;
+  top: 47px;
+  font-size: 14px;
+  color: #fdf3d8;
+}
+
+.ni_paid_close {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  font-size: 16px;
+  line-height: 1;
+  color: #c9b48b;
+}
+
+/* ----------------------------------------------------------------
+ * 八、TA 们开始创作新播客
+ * ---------------------------------------------------------------- */
+.ni_newpods {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 7px;
+}
+
+.ni_np {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  transition: opacity var(--ni_transition);
+}
+
+.ni_np:active {
+  opacity: 0.65;
+}
+
+.ni_np_cover {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f0f0f3;
+}
+
+.ni_np_body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.ni_np_pod {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9b9ba4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_np_title {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ni_color_text);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ni_np_meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  font-size: 12px;
+  color: #b3b3ba;
+}
+
+.ni_np_meta svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: #c6c6cd;
+}
+
+/* 视频播客小图标（第三条） */
+.ni_np_video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #c9c9d0;
+}
+
+.ni_np_video svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ni_np_play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9f6fd;
+  color: #2bb8e8;
+  transition: transform var(--ni_transition);
+}
+
+.ni_np_play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 1px;
+}
+
+.ni_np:active .ni_np_play {
+  transform: scale(0.9);
+}
+
+/* ----------------------------------------------------------------
+ * 九、更多分类 + 播放条
+ * ---------------------------------------------------------------- */
+.ni_more_cat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 29px 0 7px;
+  font-size: 14px;
+  color: #9b9ba3;
+}
+
+.ni_more_cat svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ni_more_cat:active {
+  color: var(--ni_color_primary_deep);
+}
+
+/* 播放条：按参考图改为「小封面 + 两行文字 + 空心播放键 + 浅蓝列表键」 */
+/* ----------------------------------------------------------------
+ * 十、深色主题适配（保持首页可读）
+ * ---------------------------------------------------------------- */
+body.ni_theme_dark .ni_home_search_box {
+  background: #2a2a31;
+}
+
+body.ni_theme_dark .ni_home_search_box:active {
+  background: #32323a;
+}
+
+body.ni_theme_dark .ni_op_cat,
+body.ni_theme_dark .ni_op_activity {
+  background: #1e2b36;
+  border-color: #2b3d4b;
+  color: #6fc9ee;
+}
+
+body.ni_theme_dark .ni_op_treasure {
+  background: #232329;
+  border-color: #33333c;
+  color: #6fc9ee;
+}
+
+body.ni_theme_dark .ni_rec_cover,
+body.ni_theme_dark .ni_pick_cover,
+body.ni_theme_dark .ni_np_cover {
+  background: #2c2c34;
+}
+
+body.ni_theme_dark .ni_pick_quote {
+  background: #26262c;
+}
+
+body.ni_theme_dark .ni_pick_quote_text {
+  color: #b9b9c4;
+}
+
+body.ni_theme_dark .ni_pick_quote::after {
+  color: #3a3a44;
+}
+
+body.ni_theme_dark .ni_pick_avatars img {
+  border-color: #232329;
+}
+
+body.ni_theme_dark .ni_picks_more {
+  background: #26262c;
+  color: #a9a9b6;
+}
+
+body.ni_theme_dark .ni_paid {
+  background: linear-gradient(100deg, #2c2517 0%, #3a2e1a 52%, #46351c 100%);
+}
+
+body.ni_theme_dark .ni_paid_kicker {
+  color: #e0b968;
+}
+
+body.ni_theme_dark .ni_paid_title {
+  color: #cfa963;
+}
+
+/* ----------------------------------------------------------------
+ * 十一、AI 悬浮球
+ * ----------------------------------------------------------------
+ * 悬浮球由 js/common.js 的 niInitAiFab() 全站注入，样式在 global.css。
+ * 首页早期为贴合参考截图曾在这里单独隐藏它，现已恢复全站显示。
+ * ---------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------
+ * 十二、移动端自适应微调（2026-12-04 补充）
+ * ----------------------------------------------------------------
+ * 首页在 480px 画布内按参考图排版；360px 及以上沿用这套基准值，
+ * 只在 359px 及以下的小屏手机收紧封面、字号与左右留白。
+ * ---------------------------------------------------------------- */
+@media (max-width: 359px) {
+  .ni_home .ni_wrap {
+    padding: 0 14px;
+  }
+
+  .ni_rec_cover {
+    width: 62px;
+    height: 62px;
+  }
+
+  .ni_rec_title {
+    font-size: 14px;
+  }
+
+  .ni_sec_title {
+    font-size: 17px;
+  }
+}

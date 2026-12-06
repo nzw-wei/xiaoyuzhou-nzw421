@@ -1,0 +1,374 @@
+/* ================================================================
+ * search.css —— search.html 搜索页专属样式
+ * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
+ * 作者：倪紫微    学号：24002120421
+ * 创建时间：2026-10-11 12:00
+ * 最后修改：2026-12-03 18:40（按参考 App 截图 1:1 重做）
+ * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ *
+ * 版式参照参考 App 的搜索页：
+ *   · 顶部：灰底圆角搜索框（放大镜 + 占位符）+ 右侧「返回」
+ *   · 搜索前：搜搜看（两列词条）→ 挖分类（箭头 + 分类胶囊）
+ *             → 搜索历史（标题 + 清空按钮 + 历史胶囊）
+ *   · 底部：全局迷你播放条（与首页、推荐页等复用同一组件）
+ *   · 全页白底、无顶栏、无底部 Tab 栏
+ *
+ * 本页结构：
+ *   一、顶部搜索区
+ *   二、搜索前的三段内容
+ *   三、搜索结果
+ *   四、底部迷你播放条
+ *   五、深色主题
+ * ================================================================ */
+
+/* 本页白底（全局画布底色是 #f6f6f8，搜索页按截图改为纯白） */
+.ni_search_page {
+  background: #ffffff;
+}
+
+.ni_search_page .ni_main {
+  padding: 0 0 73px;   /* 让出全局迷你播放条（54px）的高度 */
+}
+
+/* ----------------------------------------------------------------
+ * 一、顶部搜索区
+ * ---------------------------------------------------------------- */
+.ni_search_top {
+  display: flex;
+  align-items: center;
+  padding: 20px 5.1% 0;
+}
+
+.ni_search_box {
+  flex: 1;
+  min-width: 0;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px 0 14px;
+  background: #f3f3f6;
+  border-radius: 7px;
+  transition: background var(--ni_transition);
+}
+
+.ni_search_box:focus-within {
+  background: #f0f0f4;
+}
+
+.ni_search_icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #c3c3ca;
+}
+
+.ni_search_box input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: #26262a;
+  background: transparent;
+}
+
+.ni_search_box input::placeholder {
+  color: #ababb2;
+}
+
+/* 有输入时才出现的清空按钮 */
+.ni_search_clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #dcdce2;
+  color: #ffffff;
+}
+
+.ni_search_clear svg {
+  width: 8px;
+  height: 8px;
+}
+
+.ni_search_clear_on {
+  display: flex;
+}
+
+.ni_search_back {
+  flex-shrink: 0;
+  margin-left: 14px;
+  padding: 4px 0 4px 2px;
+  font-size: 13px;
+  color: #727278;
+  letter-spacing: 0.5px;
+}
+
+.ni_search_back:active {
+  opacity: 0.6;
+}
+
+/* ----------------------------------------------------------------
+ * 二、搜索前的三段内容
+ * ---------------------------------------------------------------- */
+.ni_search_before {
+  padding: 0 5.1%;
+}
+
+.ni_ss_title {
+  font-size: 11px;
+  font-weight: 400;
+  color: #b0b0b6;
+  letter-spacing: 0.2px;
+}
+
+/* ---- 1. 搜搜看：两列词条 ---- */
+.ni_ss:first-child .ni_ss_title {
+  margin-top: 23px;
+}
+
+.ni_ss_words {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 11px;
+  margin-top: 4px;
+}
+
+.ni_ss_word {
+  display: block;
+  width: 100%;
+  height: 32px;
+  text-align: left;
+  font-size: 15px;
+  color: #6e6e74;
+  letter-spacing: 0.2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_ss_word:active {
+  color: #26262a;
+}
+
+/* ---- 2. 挖分类 ---- */
+.ni_ss_dig {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 18px;
+  font-size: 11px;
+  color: #b0b0b6;
+}
+
+.ni_ss_dig svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ni_ss_dig:active {
+  color: #8a8a92;
+}
+
+/* 胶囊组：分类与搜索历史共用 */
+.ni_ss_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.ni_chip {
+  height: 31px;
+  padding: 0 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #6f6f75;
+  letter-spacing: 0.3px;
+  background: #f4f4f7;
+  border-radius: 4px;
+  transition: background var(--ni_transition);
+}
+
+.ni_chip:active {
+  background: #ececf1;
+}
+
+/* ---- 3. 搜索历史 ---- */
+.ni_ss_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 29px;
+}
+
+.ni_ss_clear {
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d9d9df;
+  color: #ffffff;
+}
+
+.ni_ss_clear svg {
+  width: 8px;
+  height: 8px;
+}
+
+.ni_ss_clear:active {
+  background: #d4d4da;
+}
+
+/* ----------------------------------------------------------------
+ * 三、搜索结果
+ * ---------------------------------------------------------------- */
+.ni_search_result {
+  padding: 20px 5.1% 0;
+}
+
+.ni_search_result_head {
+  font-size: 11px;
+  color: #b0b0b6;
+  margin-bottom: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ni_search_group_title {
+  margin: 16px 0 4px;
+  font-size: 11px;
+  color: #b0b0b6;
+}
+
+.ni_search_group_title span {
+  margin-left: 4px;
+}
+
+.ni_search_result_list {
+  display: block;
+}
+
+.ni_search_result_item {
+  display: flex;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ni_color_divider);
+}
+
+.ni_search_result_item:last-child {
+  border-bottom: none;
+}
+
+.ni_search_result_cover {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #f1f1f4;
+}
+
+.ni_search_result_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ni_search_result_main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ni_search_result_title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #26262a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ni_search_result_meta {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #ababb2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 关键词高亮：沿用全站淡蓝主色 */
+.ni_search_hl {
+  color: var(--ni_color_primary_deep);
+  font-weight: 600;
+}
+
+/* 结果区的空态与加载态压缩一些，避免大片留白 */
+.ni_search_result .ni_empty,
+.ni_search_result .ni_loading {
+  padding: 43px 0 29px;
+  font-size: 12px;
+  color: #b0b0b6;
+}
+
+/* ----------------------------------------------------------------
+ * 四、底部迷你播放条
+ * ----------------------------------------------------------------
+ * 白底通栏 + 上方柔和投影（截图中没有硬分隔线）；
+ * 播放键为白底圆形 + 细边框 + 右上角小蓝点，
+ * 列表键为浅蓝圆形，与参考 App 一致。
+ * ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+ * 四、底部迷你播放条
+ * 直接复用 common.js 注入的全局组件（.ni_playerbar），
+ * 本页没有底部 Tab 栏，所以把它贴到视口底边即可。
+ * ---------------------------------------------------------------- */
+.ni_search_page .ni_playerbar {
+  bottom: 0;
+}
+
+/* ----------------------------------------------------------------
+ * 五、深色主题
+ * ---------------------------------------------------------------- */
+body.ni_theme_dark .ni_search_page {
+  background: var(--ni_color_bg);
+}
+
+body.ni_theme_dark .ni_search_box {
+  background: #26262c;
+}
+
+body.ni_theme_dark .ni_search_box:focus-within {
+  background: #2b2b32;
+}
+
+body.ni_theme_dark .ni_search_box input {
+  color: #f2f2f5;
+}
+
+body.ni_theme_dark .ni_chip {
+  background: #26262c;
+  color: #a9a9b4;
+}
+
+body.ni_theme_dark .ni_search_back {
+  color: #b6b6c0;
+}
+
+body.ni_theme_dark .ni_ss_word {
+  color: #b6b6c0;
+}
+

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  页面：AI 知识库问答 ai.html（LLM 实验 · RAG）
+  项目：小宇宙 App 模仿（网页设计与开发三级项目）
+  作者：倪紫微    学号：24002120421
+  创建时间：2026-12-01 11:00
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  功能：① 前台提问，答案由后端检索知识库后调用大模型生成
+        ② 答案下方展示引用来源（文档名 + 片段序号 + 相似度）
+        ③ 未配置 API Key 时展示检索原文，保证功能可演示
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="倪紫微 24002120421">
+  <meta name="description" content="小宇宙 App 模仿 —— AI 知识库问答">
+  <meta name="theme-color" content="#ffffff">
+  <title>vv · 知识库问答 | 24002120421 倪紫微</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
+  <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../css/ai.css">
+</head>
+<body>
+  <div class="ni_app ni_ai_app">
+
+    <!-- ========== 页头 ========== -->
+    <header class="ni_nav ni_nav_blur ni_nav_bar ni_ai_nav" id="ni_nav">
+      <div class="ni_nav_wrap">
+        <button class="ni_nav_btn ni_nav_back" type="button" data-ni_action="back" aria-label="返回">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="ni_nav_center">AI 问答</span>
+        <button class="ni_nav_btn" type="button" data-ni_action="theme"
+                aria-label="切换深色 / 浅色主题" title="切换主题">
+          <svg class="ni_nav_icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== 主体 ========== -->
+    <main class="ni_main ni_ai_main" id="ni_main">
+      <div class="ni_wrap">
+
+        <!-- 介绍卡 -->
+        <section class="ni_ai_intro">
+          <div class="ni_ai_intro_head">
+            <span class="ni_ai_avatar" aria-hidden="true">vv</span>
+            <div class="ni_ai_intro_text">
+              <strong class="ni_ai_intro_name">vv · 知识库星球</strong>
+              <span class="ni_ai_status" id="ni_aiStatus">正在连接知识库…</span>
+            </div>
+          </div>
+          <p class="ni_ai_intro_desc">
+            我会先在你的知识库里检索相关片段，再基于片段回答，并标注引用来源。
+            没配置大模型时，会直接返回检索到的原文。
+          </p>
+          <div class="ni_ai_chips" id="ni_aiChips">
+            <button class="ni_ai_chip" type="button" data-ni_q="会员有哪些套餐？价格是多少？">会员价格</button>
+            <button class="ni_ai_chip" type="button" data-ni_q="会员可以退款吗？规则是什么？">退款规则</button>
+            <button class="ni_ai_chip" type="button" data-ni_q="人工客服的服务时间是几点到几点？">客服时间</button>
+          </div>
+        </section>
+
+        <!-- 对话区 -->
+        <section class="ni_ai_msgs" id="ni_aiMsgs" aria-live="polite">
+          <div class="ni_ai_msg ni_ai_msg_bot">
+            <div class="ni_ai_bubble">
+              你好，我是 vv。我是小宇宙的知识库星球——你可以问我知识库里的内容，例如会员价格、退款规则、客服时间。
+            </div>
+          </div>
+        </section>
+
+        <!-- 输入区 -->
+        <form class="ni_ai_composer" id="ni_aiForm" autocomplete="off">
+          <input class="ni_ai_input" id="ni_aiInput" type="text" maxlength="500"
+                 placeholder="输入你的问题，回车发送" aria-label="输入问题">
+          <button class="ni_ai_send" id="ni_aiSend" type="submit">发送</button>
+        </form>
+
+      </div>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="ni_footer ni_ai_footer" id="ni_footer"></footer>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/ai.js"></script>
+</body>
+</html>
