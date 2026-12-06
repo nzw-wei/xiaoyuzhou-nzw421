@@ -45,9 +45,10 @@ ni_App.use('/api', function (ni_Req, ni_Res) {
   });
 });
 
-/* 静态资源由 express.static 托管，HTML 不缓存，其余资源缓存 60 秒。 */
+/* 根路径跳转到 html 目录首页，保证页面内相对链接按 /html/ 解析。
+ * 静态资源由 express.static 托管，HTML 不缓存，其余资源缓存 60 秒。 */
 ni_App.get('/', function (ni_Req, ni_Res) {
-  return ni_Res.sendFile(ni_Path.join(ni_Root, 'html', 'index.html'));
+  return ni_Res.redirect(302, '/html/index.html');
 });
 ni_App.use(ni_Express.static(ni_Root, {
   index: 'index.html',
