@@ -2,7 +2,7 @@
  * subscriptions.js —— 订阅页（更新页）空态逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-12 14:00
  * 最后修改：2026-12-03 17:05（空态卡插画改为球体 + 心形贴纸，贴合参考截图）
  *
@@ -20,6 +20,22 @@ const ni_SubState = {
 function ni_RenderSubList() {
   const ni_Wrap = document.querySelector('#ni_subList');
   if (!ni_Wrap) return;
+
+  /* 游客只能看到登录引导，不展示或修改任何用户订阅状态。 */
+  if (!ni_IsLoggedIn()) {
+    ni_Wrap.innerHTML =
+      '<div class="ni_sub_empty">' +
+        '<div class="ni_sub_empty_text">' +
+          '<h2 class="ni_sub_empty_title">登录后查看我的订阅</h2>' +
+          '<p class="ni_sub_empty_desc">登录或注册成功后，才能查看和管理你的专属订阅内容</p>' +
+        '</div>' +
+        '<button class="ni_sub_import_btn" id="ni_subLoginBtn" type="button">登录 / 注册</button>' +
+      '</div>';
+    document.querySelector('#ni_subLoginBtn').addEventListener('click', function () {
+      ni_RequireLogin('查看我的订阅');
+    });
+    return;
+  }
 
   /* 插画：球体细线轮廓 + 浅蓝心形贴纸（白色虚线描边），右上角一个翻页折角 */
   const ni_ArtSvg =
@@ -69,6 +85,7 @@ function ni_InitSubEntries() {
 
   if (ni_AvatarBtn) {
     ni_AvatarBtn.addEventListener('click', function () {
+      if (!ni_RequireLogin('发布动态')) return;
       ni_ShowToast('发动态功能演示中');
       setTimeout(function () { window.location.href = 'profile.html'; }, 800);
     });

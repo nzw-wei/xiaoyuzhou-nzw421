@@ -210,24 +210,6 @@
   background: var(--ni_color_primary_soft);
 }
 
-.ni_admin_menu_badge {
-  margin-left: auto;
-  min-width: 18px;
-  height: 16px;
-  padding: 0 5px;
-  font-size: 10px;
-  line-height: 16px;
-  text-align: center;
-  color: #fff;
-  background: #e8a13c;
-  border-radius: 8px;
-}
-
-.ni_admin_menu_badge:empty,
-.ni_admin_menu_badge_zero {
-  display: none;
-}
-
 .ni_admin_side_foot {
   padding: 13px 11px 0;
   border-top: 1px solid var(--ni_color_line);
@@ -1301,10 +1283,6 @@ body.ni_theme_dark .ni_admin_kb_tip_warn {
   .ni_admin_menu_item svg {
     width: 17px;
     height: 17px;
-  }
-
-  .ni_admin_menu_badge {
-    margin-left: auto;
   }
 
   .ni_admin_side_foot {

@@ -2,7 +2,7 @@
  * login.js —— 登录页交互逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-11 15:20
  * 最后修改：2026-11-29 14:25（验证码改为服务端生成 + 服务端校验）
  *
@@ -13,8 +13,8 @@
  *   2. 字段级校验 + 抖动动画 + 表单级错误提示；
  *   3. 密码可见性切换（眼睛按钮）；
  *   4. 「记住账号」写入 localStorage，下次进入自动回填；
- *   5. 登录成功保存 token 与用户信息，按 ?redirect= 参数跳回来源页；
- *   6. 已登录用户直接进入目标页，不再展示登录表单。
+ *   5. 登录成功保存 token 与用户信息，管理员直达后台，普通用户按 ?redirect= 回来源页；
+ *   6. 已登录用户按角色进入对应页面，不再展示登录表单。
  * ================================================================ */
 
 /* ---------------- 状态 ---------------- */
@@ -241,6 +241,11 @@ function ni_GetRedirectTarget() {
   return ni_Redirect;
 }
 
+/* 管理员始终进入后台；普通用户才按来源页回跳。 */
+function ni_GetLoginTarget(ni_User) {
+  return ni_User && ni_User.role === 'admin' ? 'admin.html' : ni_GetRedirectTarget();
+}
+
 async function ni_DoLogin() {
   if (ni_LoginState.submitting) return;
 
@@ -279,7 +284,7 @@ async function ni_DoLogin() {
     ni_LoginState.submitting = false;
     ni_ShowToast('登录成功，正在进入…');
 
-    const ni_Target = ni_GetRedirectTarget();
+    const ni_Target = ni_GetLoginTarget(ni_Data.user);
     setTimeout(function () {
       window.location.href = ni_Target;
     }, 600);
@@ -313,19 +318,23 @@ function ni_InitLoginPage() {
 
   if (!ni_LoginEls.form) return;
 
-  /* 从后台入口进来的话（?redirect=admin.html），把「注册新账号」指向后台注册流，
-   * 注册完成后直接回后台，而不是回首页 */
+  /* 注册入口保留来源页；后台注册仍使用原有管理员注册流。 */
   const ni_ToReg = document.querySelector('#ni_loginToReg');
-  if (ni_ToReg && ni_GetRedirectTarget() === 'admin.html') {
-    ni_ToReg.href = 'register.html?from=admin';
-    ni_ToReg.textContent = '注册后台账号';
+  if (ni_ToReg) {
+    const ni_Redirect = ni_GetRedirectTarget();
+    if (ni_Redirect === 'admin.html') {
+      ni_ToReg.href = 'register.html?from=admin';
+      ni_ToReg.textContent = '注册后台账号';
+    } else if (ni_Redirect !== 'index.html') {
+      ni_ToReg.href = 'register.html?redirect=' + encodeURIComponent(ni_Redirect);
+    }
   }
 
   /* 已登录：直接进入目标页，避免重复登录 */
   if (ni_IsLoggedIn()) {
     ni_ShowToast('你已登录，正在进入…');
     setTimeout(function () {
-      window.location.href = ni_GetRedirectTarget();
+      window.location.href = ni_GetLoginTarget(ni_GetUser());
     }, 500);
     return;
   }

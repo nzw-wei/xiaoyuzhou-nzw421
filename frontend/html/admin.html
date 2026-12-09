@@ -6,13 +6,13 @@
   作者：倪紫微    学号：24002120421
   创建时间：2026-10-10 20:00
   最后修改：2026-11-30 15:58（补页脚，与前台统一为两行灰字）
-  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+  本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
   功能：① 仪表盘：4 个统计卡 + 3 张图表（柱状 / 环形 / 折线），
           数据全部来自 GET /api/admin/stat/overview
         ② 播客管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
         ③ 单集管理：列表 / 搜索 / 状态筛选 / 分页 / 新增 / 编辑 / 删除
         ④ 用户管理：列表 / 搜索 / 分页 / 新增 / 编辑 / 删除
-        ⑤ 未登录访问自动跳转 login.html 并回跳本页
+        ⑤ 未登录 / 普通用户就地拦截，管理员仅可访问后台页面
   ============================================================
 -->
 <html lang="zh-CN">
@@ -33,7 +33,7 @@
     <!-- ========== 页头：后台顶栏 ========== -->
     <header class="ni_admin_topbar">
       <div class="ni_admin_topbar_left">
-        <a class="ni_admin_logo" href="index.html">
+        <a class="ni_admin_logo" href="admin.html">
           <img src="../images/logo.svg" alt="小宇宙">
           <span class="ni_admin_logo_name">小宇宙</span>
         </a>
@@ -48,12 +48,6 @@
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
           </svg>
         </button>
-        <a class="ni_admin_topbtn" href="index.html" title="返回前台">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>
-          </svg>
-          <span>返回前台</span>
-        </a>
         <span class="ni_admin_role" id="ni_adminRole">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>
@@ -91,7 +85,6 @@
               <path d="M4 6h16M4 12h16M4 18h10"/><path d="M17 15l4 3-4 3"/>
             </svg>
             单集管理
-            <span class="ni_admin_menu_badge" id="ni_adminPendingBadge">0</span>
           </button>
 
           <button class="ni_admin_menu_item" type="button" data-ni_panel="kb">

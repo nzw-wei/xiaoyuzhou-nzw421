@@ -4,7 +4,7 @@
  * 作者：倪紫微    学号：24002120421
  * 创建时间：2026-10-11 09:20
  * 最后修改：2026-12-04 17:35（迷你播放条播放键改为就地播放，外圈加圆形进度环）
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  *
  * 命名规范：布局选择器 / 状态类 统一以 ni_ 前缀（姓"倪"拼音 ni + 下划线）
  *
@@ -811,6 +811,92 @@ body.ni_theme_dark .ni_playerbar_list {
 .ni_toast_show {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------------- 登录 / 注册提示弹窗 ---------------- */
+.ni_auth_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.ni_auth_dialog {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+  padding: 28px 24px 20px;
+  border-radius: var(--ni_radius_lg);
+  background: var(--ni_color_card);
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.24);
+  text-align: center;
+}
+
+.ni_auth_close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--ni_color_text_light);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.ni_auth_title {
+  color: var(--ni_color_text);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.ni_auth_desc {
+  margin-top: 12px;
+  color: var(--ni_color_text_sub);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ni_auth_actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ni_auth_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: var(--ni_radius_md);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ni_auth_btn_primary {
+  background: #4f8fc9;
+  color: #fff;
+}
+
+.ni_auth_btn_secondary {
+  background: var(--ni_color_primary_soft);
+  color: var(--ni_color_primary_deep);
+}
+
+.ni_auth_cancel {
+  margin-top: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ni_color_text_light);
+  font-size: 12px;
+  cursor: pointer;
 }
 
 /* ---------------- 3. 滚动淡入 ---------------- */

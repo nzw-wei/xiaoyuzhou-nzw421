@@ -357,14 +357,6 @@ function ni_AdminRenderSummary(ni_Summary) {
 
   ni_Set('ni_statPodUser', (ni_Summary.podcastCount || 0) + ' / ' + (ni_Summary.userCount || 0));
 
-  /* 左侧菜单的待审核角标 */
-  const ni_Badge = document.querySelector('#ni_adminPendingBadge');
-  if (ni_Badge) {
-    const ni_Pending = Number(ni_Summary.pending) || 0;
-    ni_Badge.textContent = ni_Pending;
-    ni_Badge.classList.toggle('ni_admin_menu_badge_zero', ni_Pending === 0);
-  }
-
   /* 审核状态分布进度条 */
   ni_AdminRenderStatusBars(ni_Summary);
 }

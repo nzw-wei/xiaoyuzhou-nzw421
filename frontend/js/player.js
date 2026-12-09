@@ -2,7 +2,7 @@
  * player.js —— 全屏播放器页逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-11 16:20
  * 最后修改：2026-12-04 14:40（按 ?id= 直接查单集详情，图文严格对应；切换后同步播放条）
  *
@@ -155,8 +155,8 @@ function ni_PlayerRenderEpisode() {
   }
 
   ni_PlayerState.duration = Number(ni_Ep.duration) || 0;
-  ni_PlayerState.liked = localStorage.getItem('ni_like_' + ni_Ep.id) === '1';
-  ni_PlayerState.starred = localStorage.getItem('ni_fav_' + ni_Ep.id) === '1';
+  ni_PlayerState.liked = ni_IsLoggedIn() && localStorage.getItem('ni_like_' + ni_Ep.id) === '1';
+  ni_PlayerState.starred = ni_IsLoggedIn() && localStorage.getItem('ni_fav_' + ni_Ep.id) === '1';
 
   document.title = (ni_Ep.title || '正在播放') + ' | 正在播放 · 24002120421 倪紫微';
 
@@ -434,8 +434,9 @@ function ni_PlayerInitSubscribe() {
   ni_Btn.addEventListener('click', function () {
     if (!ni_PlayerState.episode) return;
     const ni_PodId = ni_PlayerState.episode.podcastId;
-    ni_ToggleSubscription(ni_PodId)
-      .then(function (ni_On) {
+    const ni_Task = ni_ToggleSubscription(ni_PodId);
+    if (!ni_Task) return;
+    ni_Task.then(function (ni_On) {
         ni_PlayerSyncSubscribe();
         ni_ShowToast(ni_On ? '已订阅「' + (ni_PlayerState.episode.podcastName || '') + '」' : '已取消订阅');
       })
@@ -703,7 +704,7 @@ function ni_PlayerInitControls() {
 
   if (ni_LikeBtn) {
     ni_LikeBtn.addEventListener('click', function () {
-      if (!ni_PlayerState.episode) return;
+      if (!ni_PlayerState.episode || !ni_RequireLogin('点赞单集')) return;
       ni_PlayerState.liked = !ni_PlayerState.liked;
       localStorage.setItem('ni_like_' + ni_PlayerState.episode.id, ni_PlayerState.liked ? '1' : '0');
       ni_PlayerSyncLike();
@@ -713,7 +714,7 @@ function ni_PlayerInitControls() {
 
   if (ni_StarBtn) {
     ni_StarBtn.addEventListener('click', function () {
-      if (!ni_PlayerState.episode) return;
+      if (!ni_PlayerState.episode || !ni_RequireLogin('收藏单集')) return;
       ni_PlayerState.starred = !ni_PlayerState.starred;
       localStorage.setItem('ni_fav_' + ni_PlayerState.episode.id, ni_PlayerState.starred ? '1' : '0');
       ni_PlayerSyncStar();

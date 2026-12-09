@@ -2,17 +2,17 @@
  * common.js —— 公共交互逻辑（所有页面共用）
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-12 10:15
  * 最后修改：2026-12-04 17:35（播放条播放键改为就地播放，外圈加进度环）
  *
  * 包含：
  *   一、Toast 提示
  *   二、顶部导航高亮 + 登录状态渲染
- *   三、登录态管理（token 读写、退出登录）
+ *   三、登录态管理（token 读写、退出登录、管理员页面限制）
  *   四、主题切换（深色 / 浅色）
  *   五、全站页脚渲染
- *   六、订阅管理（已登录走接口，未登录走本地缓存）
+ *   六、订阅管理（仅登录后可用，游客统一提示登录 / 注册）
  *   七、滚动淡入（IntersectionObserver）
  *   八、全局事件委托
  *   九、迷你播放条（全局复用）
@@ -95,8 +95,10 @@ function ni_RenderNavUser() {
 
   if (ni_User) {
     const ni_Avatar = ni_User.avatar || '../images/avatar-user.svg';
+    const ni_UserHome = ni_User.role === 'admin' ? 'admin.html' : 'profile.html';
+    const ni_UserTitle = ni_User.role === 'admin' ? '管理员后台' : '进入个人中心';
     ni_Wrap.innerHTML =
-      '<a class="ni_nav_user" href="profile.html" title="进入个人中心">' +
+      '<a class="ni_nav_user" href="' + ni_UserHome + '" title="' + ni_UserTitle + '">' +
       '<span class="ni_nav_avatar"><img src="' + ni_EscapeHtml(ni_Avatar) + '" alt="头像"></span>' +
       '<span class="ni_nav_uname">' + ni_EscapeHtml(ni_User.nickname || ni_User.userId) + '</span>' +
       '</a>' +
@@ -158,6 +160,68 @@ function ni_ClearAuth() {
 /* 是否已登录 */
 function ni_IsLoggedIn() {
   return !!ni_GetToken();
+}
+
+function ni_IsAdmin() {
+  const ni_User = ni_GetUser();
+  return ni_IsLoggedIn() && !!ni_User && ni_User.role === 'admin';
+}
+
+/* 管理员登录后仅使用后台，访问其他页面时直接送回后台。 */
+function ni_EnforceAdminPage() {
+  if (!ni_IsAdmin()) return true;
+  const ni_Page = window.location.pathname.split('/').pop() || 'index.html';
+  if (ni_Page === 'admin.html') return true;
+  window.location.replace('admin.html');
+  return false;
+}
+
+/* 当前页面地址用于登录 / 注册成功后回跳。 */
+function ni_GetAuthRedirect() {
+  const ni_Page = window.location.pathname.split('/').pop() || 'index.html';
+  return ni_Page + window.location.search + window.location.hash;
+}
+
+function ni_CloseLoginPrompt() {
+  const ni_OldPrompt = document.querySelector('#ni_authPrompt');
+  if (ni_OldPrompt) ni_OldPrompt.remove();
+}
+
+/* 游客进行账户操作时，提供登录与注册两个明确入口。 */
+function ni_ShowLoginPrompt(ni_Action) {
+  ni_CloseLoginPrompt();
+  const ni_Redirect = encodeURIComponent(ni_GetAuthRedirect());
+  const ni_Overlay = document.createElement('div');
+  ni_Overlay.className = 'ni_auth_mask';
+  ni_Overlay.id = 'ni_authPrompt';
+  ni_Overlay.innerHTML =
+    '<section class="ni_auth_dialog" role="dialog" aria-modal="true" aria-labelledby="ni_authTitle">' +
+      '<button class="ni_auth_close" type="button" data-ni_auth_close aria-label="关闭登录提示">&times;</button>' +
+      '<h2 class="ni_auth_title" id="ni_authTitle">登录后继续</h2>' +
+      '<p class="ni_auth_desc">' + ni_EscapeHtml(ni_Action || '使用此功能') + '需要登录账号，登录或注册成功后即可继续。</p>' +
+      '<div class="ni_auth_actions">' +
+        '<a class="ni_auth_btn ni_auth_btn_primary" href="login.html?redirect=' + ni_Redirect + '">去登录</a>' +
+        '<a class="ni_auth_btn ni_auth_btn_secondary" href="register.html?redirect=' + ni_Redirect + '">去注册</a>' +
+      '</div>' +
+      '<button class="ni_auth_cancel" type="button" data-ni_auth_close>暂不登录，继续浏览</button>' +
+    '</section>';
+  ni_Overlay.addEventListener('click', function (ni_Event) {
+    if (ni_Event.target === ni_Overlay || ni_Event.target.closest('[data-ni_auth_close]')) {
+      ni_CloseLoginPrompt();
+    }
+  });
+  ni_Overlay.addEventListener('keydown', function (ni_Event) {
+    if (ni_Event.key === 'Escape') ni_CloseLoginPrompt();
+  });
+  document.body.appendChild(ni_Overlay);
+  const ni_LoginLink = ni_Overlay.querySelector('.ni_auth_btn_primary');
+  if (ni_LoginLink) ni_LoginLink.focus();
+}
+
+function ni_RequireLogin(ni_Action) {
+  if (ni_IsLoggedIn()) return true;
+  ni_ShowLoginPrompt(ni_Action);
+  return false;
 }
 
 /* ----------------------------------------------------------------
@@ -237,11 +301,13 @@ function ni_SetSubCache(ni_List) {
 }
 
 function ni_IsSubscribed(ni_PodcastId) {
-  return ni_GetSubCache().indexOf(ni_PodcastId) > -1;
+  return ni_IsLoggedIn() && ni_GetSubCache().indexOf(ni_PodcastId) > -1;
 }
 
-/* 切换订阅，返回 Promise<boolean>（订阅后的状态） */
+/* 游客返回 null；登录用户返回 Promise<boolean>（订阅后的状态）。 */
 function ni_ToggleSubscription(ni_PodcastId) {
+  if (!ni_RequireLogin('订阅或取消订阅播客')) return null;
+
   const ni_List = ni_GetSubCache();
   const ni_Index = ni_List.indexOf(ni_PodcastId);
   const ni_WillSubscribe = ni_Index === -1;
@@ -253,10 +319,6 @@ function ni_ToggleSubscription(ni_PodcastId) {
     ni_List.splice(ni_Index, 1);
   }
   ni_SetSubCache(ni_List);
-
-  if (!ni_IsLoggedIn()) {
-    return Promise.resolve(ni_WillSubscribe);
-  }
 
   /* 已登录：同步到后端，失败则回滚本地缓存 */
   return ni_ToggleSubscribeApi(ni_PodcastId, ni_WillSubscribe).catch(function (ni_Error) {
@@ -1132,8 +1194,12 @@ function ni_InitAiFab() {
   });
 }
 
+/* 前进 / 后退从浏览器缓存恢复页面时，也重新检查管理员角色。 */
+window.addEventListener('pageshow', ni_EnforceAdminPage);
+
 /* DOM 就绪后自动初始化 */
 document.addEventListener('DOMContentLoaded', function () {
+  if (!ni_EnforceAdminPage()) return;
   ni_InitCommon();
   ni_InitPlayerbar();
   ni_InitAiFab();

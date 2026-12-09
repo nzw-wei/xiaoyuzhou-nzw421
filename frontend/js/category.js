@@ -2,7 +2,7 @@
  * category.js —— 推荐（栏目）页逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-12 10:20
  * 最后修改：2026-12-04 17:10（去掉栏目详情模式，点节目一律进播放器）
  *
@@ -335,8 +335,9 @@ function ni_InitRecEvents() {
         ni_Event.preventDefault();
         ni_Event.stopPropagation();
         const ni_Id = ni_SubBtn.getAttribute('data-ni_sub');
-        ni_ToggleSubscription(ni_Id)
-          .then(function (ni_Subscribed) {
+        const ni_Task = ni_ToggleSubscription(ni_Id);
+        if (!ni_Task) return;
+        ni_Task.then(function (ni_Subscribed) {
             ni_ShowToast(ni_Subscribed ? '已订阅该栏目' : '已取消订阅');
             ni_RenderRecList();
           })

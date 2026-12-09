@@ -2,7 +2,7 @@
  * profile.js —— 个人中心页逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-12 15:00
  * 最后修改：2026-12-04 16:05（新增退出登录：系统区一行 + 点昵称弹出菜单）
  *
@@ -124,6 +124,7 @@ function ni_InitSwitch() {
     ni_Switch.setAttribute('role', 'switch');
 
     function ni_ToggleSwitch() {
+      if (!ni_RequireLogin('修改个人播放设置')) return;
       const ni_Key = ni_Switch.getAttribute('data-ni_setting');
       const ni_On = ni_Switch.classList.toggle('ni_switch_on');
       ni_Switch.setAttribute('aria-checked', ni_On ? 'true' : 'false');
@@ -190,7 +191,7 @@ function ni_InitPlayRate() {
 
   ni_Panel.addEventListener('click', function (ni_Event) {
     const ni_Item = ni_Event.target.closest('.ni_rate_item');
-    if (!ni_Item) return;
+    if (!ni_Item || !ni_RequireLogin('修改个人播放设置')) return;
 
     const ni_Rate = Number(ni_Item.getAttribute('data-ni_rate'));
     ni_ProfileState.playRate = ni_Rate;
@@ -212,12 +213,18 @@ function ni_InitEntries() {
   const ni_Map = {
     subscriptions: 'subscriptions.html',
     admin: 'admin.html',
-    login: 'login.html'
+    login: 'login.html?redirect=profile.html'
   };
 
   document.querySelectorAll('[data-ni_entry]').forEach(function (ni_Entry) {
     ni_Entry.addEventListener('click', function (ni_Event) {
       const ni_Target = ni_Entry.getAttribute('data-ni_entry');
+
+      if (ni_Target !== 'login' && !ni_IsLoggedIn()) {
+        ni_Event.preventDefault();
+        ni_RequireLogin(ni_Target === 'admin' ? '访问内容管理后台' : '查看我的订阅');
+        return;
+      }
 
       /* 后台只有管理员能进：普通用户点击时只给一句提示，
        * 不跳 login.html，避免「后台 → 登录 → 后台」来回打转。 */
@@ -247,7 +254,11 @@ function ni_InitMeTop() {
   /* 快捷入口列表 */
   document.querySelectorAll('.ni_me_item[data-ni_me]').forEach(function (ni_Item) {
     ni_Item.addEventListener('click', function (ni_Event) {
-      if (!ni_Logged) return;
+      if (!ni_Logged) {
+        ni_Event.preventDefault();
+        ni_RequireLogin('使用个人中心功能');
+        return;
+      }
 
       ni_Event.preventDefault();
       const ni_Key = ni_Item.getAttribute('data-ni_me');
@@ -273,11 +284,15 @@ function ni_InitMeTop() {
     });
   });
 
-  /* PLUS 卡：已登录时提示，未登录走登录页 */
+  /* PLUS 卡：游客先登录，登录用户再进入会员功能。 */
   const ni_Plus = document.querySelector('.ni_me_plus');
-  if (ni_Plus && ni_Logged) {
+  if (ni_Plus) {
     ni_Plus.addEventListener('click', function (ni_Event) {
       ni_Event.preventDefault();
+      if (!ni_Logged) {
+        ni_RequireLogin('开通小宇宙 PLUS');
+        return;
+      }
       ni_ShowToast('小宇宙 PLUS 会员暂未开放购买');
     });
   }
@@ -298,6 +313,7 @@ function ni_InitMeTop() {
   const ni_Sticker = document.querySelector('#ni_meSticker');
   if (ni_Sticker) {
     ni_Sticker.addEventListener('click', function () {
+      if (!ni_RequireLogin('使用个人贴纸')) return;
       ni_ShowToast('贴纸功能正在内测中');
     });
   }

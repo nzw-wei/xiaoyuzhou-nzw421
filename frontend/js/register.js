@@ -2,7 +2,7 @@
  * register.js —— 注册页交互逻辑
  * 项目：小宇宙 App 模仿（网页设计与开发三级项目）
  * 作者：倪紫微    学号：24002120421
- * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
  * 创建时间：2026-10-18 17:35
  * 最后修改：2026-11-29 18:00
  *
@@ -319,13 +319,16 @@ async function ni_DoRegister() {
  *   只认白名单里的值，不把 URL 参数直接当地址用，避免开放重定向。
  * ---------------------------------------------------------------- */
 function ni_RegRedirectTarget() {
-  let ni_From = '';
   try {
-    ni_From = new URLSearchParams(window.location.search).get('from') || '';
+    const ni_Params = new URLSearchParams(window.location.search);
+    if (ni_Params.get('from') === 'admin') return 'admin.html';
+    const ni_Redirect = ni_Params.get('redirect') || '';
+    /* 与登录页一致，只接受站内相对路径，注册成功后回到来源页。 */
+    if (ni_Redirect && !/^(https?:)?\/\//i.test(ni_Redirect)) return ni_Redirect;
   } catch (ni_e) {
-    ni_From = '';
+    /* URL 参数异常时回首页 */
   }
-  return ni_From === 'admin' ? 'admin.html' : 'index.html';
+  return 'index.html';
 }
 
 function ni_InitRegisterPage() {
