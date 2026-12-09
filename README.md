@@ -68,7 +68,7 @@ npm start
 
 > ⚠️ **必须通过服务器访问**。本项目使用 `fetch` 调用同源接口（`/api/*`），直接双击 HTML 文件（`file://` 协议）会因跨域限制导致数据加载失败。
 >
-> **GitHub Pages 静态预览**：<https://nzw-wei.github.io/xiaoyuzhou-nzw421/>。发布工作流将 `frontend/html/index.html` 复制为站点根目录 `index.html`，并通过 `<base>` 保留现有 CSS、JS、图片和字体路径。Pages 不提供 Express / SQLite，因此 `/api/` 数据、登录等动态功能仍需运行本地后端。
+> **GitHub Pages 静态预览**：<https://nzw-wei.github.io/xiaoyuzhou-nzw421/>。仓库根目录 `index.html` 是 `frontend/html/index.html` 的发布副本，通过 `<base href="./frontend/html/">` 保留现有 CSS、JS、图片、字体和页面路径，现有分支 Pages 会直接发布该首页。Pages 不提供 Express / SQLite，因此 `/api/` 数据、登录等动态功能仍需运行本地后端。
 
 ### 1.3 演示账号
 
@@ -120,10 +120,6 @@ LLM_EMBED_MODEL=BAAI/bge-m3
 
 ```
 xiaoyuzhou-app/
-├── .github/
-│   └── workflows/
-│       └── pages.yml           将 frontend/html/index.html 发布为 Pages 根入口
-│
 ├── frontend/                   前端静态资源
 │   ├── html/                   页面（10 个）
 │   │   ├── index.html          首页 · 发现
@@ -197,6 +193,7 @@ xiaoyuzhou-app/
 │       ├── init-db.js          数据库初始化脚本
 │       └── xiaoyuzhou.db       SQLite 数据文件（随项目交付，开箱即用）
 │
+├── index.html                  Pages 根入口（frontend/html/index.html 的发布副本）
 ├── AGENTS.md                   项目开发约定（技术栈约束 / 命名规范 / 常见坑位 / 自检清单）
 ├── 24002120421-倪紫微-prompt.md     LLM 提示词记录（11 条开发对话 + 站内 RAG 提示词设计）
 ├── 24002120421-倪紫微-interface.md  28 个接口的完整说明（参数表 + 真实响应示例 + 状态码）
