@@ -1,7 +1,7 @@
 /* ================================================================
  * app.js —— 小宇宙网站 Express 统一启动入口
  * 姓名：倪紫微 | 学号：24002120421 |
- * 时间：2026-12-06 | 大模型：Kimi-K3.1-Pro
+ * 时间：2026-12-09 | 大模型：Kimi-K3.1-Pro
  *
  * 架构：Express + RESTful 路由 + MVC 分层 + CORS + 静态资源托管。
  * 所有业务接口以 /api/ 为前缀，服务端口固定为 8421。
@@ -21,7 +21,7 @@ const { niApiRouter: ni_ApiRouter } = require('./routes/ni_api.routes.js');
 const { niAiRouter: ni_AiRouter, niLlmConfig: ni_LlmConfig } = require('./routes/ni_ai.routes.js');
 
 const ni_Port = 8421;
-const ni_Root = ni_Path.resolve(__dirname, '..');
+const ni_FrontendRoot = ni_Path.resolve(__dirname, '..', 'frontend');
 const ni_App = ni_Express();
 
 ni_App.disable('x-powered-by');
@@ -50,7 +50,7 @@ ni_App.use('/api', function (ni_Req, ni_Res) {
 ni_App.get('/', function (ni_Req, ni_Res) {
   return ni_Res.redirect(302, '/html/index.html');
 });
-ni_App.use(ni_Express.static(ni_Root, {
+ni_App.use(ni_Express.static(ni_FrontendRoot, {
   index: 'index.html',
   dotfiles: 'ignore',
   setHeaders: function (ni_Res, ni_FilePath) {

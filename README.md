@@ -10,18 +10,18 @@
 
 一个模仿「小宇宙」App 的**移动端播客网站**，前端为移动端单列布局（390px 手机画布 + 底部 Tab 导航），后端为 Node.js + Express + SQLite（**路径 A：真实后端 + 真实数据库**），采用 RESTful + MVC 分层结构，所有接口以 `/api/` 为前缀，端口固定为 **8421**。
 
-**技术栈严格限定**：前端只用原生 HTML5 + CSS3 + JavaScript（ES6+），**不使用任何框架或第三方库**（无 Bootstrap / Vue / React / jQuery / ECharts）；后端统一使用 Express 路由与控制器，按模型、控制器、路由、鉴权中间件分层，通过 `cors` 开放跨域、`express.static` 托管静态资源，并通过 `multer` + `pdf-parse` 处理知识库文件上传与 PDF 解析。所有图片、图标、字体、样式、脚本均为本地资源（字体为 `fonts/` 下自带的思源黑体 woff2 子集），**全程不加载任何 CDN 或外部网络资源**。
+**技术栈严格限定**：前端只用原生 HTML5 + CSS3 + JavaScript（ES6+），**不使用任何框架或第三方库**（无 Bootstrap / Vue / React / jQuery / ECharts）；后端统一使用 Express 路由与控制器，按模型、控制器、路由、鉴权中间件分层，通过 `cors` 开放跨域、`express.static` 托管静态资源，并通过 `multer` + `pdf-parse` 处理知识库文件上传与 PDF 解析。所有图片、图标、字体、样式、脚本均为本地资源（字体为 `frontend/fonts/` 下自带的思源黑体 woff2 子集），**全程不加载任何 CDN 或外部网络资源**。
 
-> **LLM 实验（知识库管理 / RAG）**：新增 `html/ai.html` 前台问答页与后台「知识库」面板，
+> **LLM 实验（知识库管理 / RAG）**：新增 `frontend/html/ai.html` 前台问答页与后台「知识库」面板，
 > 支持上传 TXT / PDF → 解析 → 切分 → 硅基流动向量化 → Top-K 检索 → 大模型生成答案并标注引用来源。
-> 前台首页、分类、搜索、个人、订阅、单集页右下角有可拖动的「vv 星球」悬浮球（`js/common.js` 的 `niInitAiFab()` 注入，
-> 样式在 `css/global.css`），点击进入 AI 问答页；拖到任意位置后刷新仍会记住。
+> 前台首页、分类、搜索、个人、订阅、单集页右下角有可拖动的「vv 星球」悬浮球（`frontend/js/common.js` 的 `niInitAiFab()` 注入，
+> 样式在 `frontend/css/global.css`），点击进入 AI 问答页；拖到任意位置后刷新仍会记住。
 
 **移动端说明**：本项目按任务书「移动端网站，不要求响应式」的要求，前台整站以 390px 手机为基准的单列布局，所有尺寸按 390/480 等比收敛，真机 1:1 呈现。
 在桌面浏览器中打开时，会居中显示为一块手机大小的画布（便于演示与截图）；
 在真机或浏览器 DevTools 的移动模拟（iPhone / Android）下，自然铺满整屏。
 
-**后台说明**：`html/admin.html` 是面向管理员的内容管理后台，按**电脑端**设计——
+**后台说明**：`frontend/html/admin.html` 是面向管理员的内容管理后台，按**电脑端**设计——
 宽屏（≥ 900px）下为「左侧竖排导航 + 右侧宽内容区」，统计卡四列、图表三列、表格铺满；
 窄屏自动回退为顶部分类条，保证在手机上也能查看。后台数据全部来自 SQLite 真实库，
 未登录或普通用户（`role` 非 `admin`）访问会被前端守卫与后端 `403` 双重拦截：
@@ -67,6 +67,8 @@ npm start
 浏览器打开 **<http://127.0.0.1:8421/html/index.html>** 即可。
 
 > ⚠️ **必须通过服务器访问**。本项目使用 `fetch` 调用同源接口（`/api/*`），直接双击 HTML 文件（`file://` 协议）会因跨域限制导致数据加载失败。
+>
+> **GitHub Pages 静态预览**：<https://nzw-wei.github.io/xiaoyuzhou-nzw421/>。发布工作流将 `frontend/html/index.html` 复制为站点根目录 `index.html`，并通过 `<base>` 保留现有 CSS、JS、图片和字体路径。Pages 不提供 Express / SQLite，因此 `/api/` 数据、登录等动态功能仍需运行本地后端。
 
 ### 1.3 演示账号
 
@@ -118,50 +120,55 @@ LLM_EMBED_MODEL=BAAI/bge-m3
 
 ```
 xiaoyuzhou-app/
-├── html/                       页面（10 个）
-│   ├── index.html              首页 · 发现
-│   ├── ai.html                 AI 知识库问答（LLM 实验）
-│   ├── category.html           二级 · 栏目首页
-│   ├── search.html             搜索
-│   ├── subscriptions.html      我的订阅
-│   ├── profile.html            我的 · 个人中心
-│   ├── player.html             沉浸式播放器（内容铺满 390 画布）
-│   ├── login.html              登录
-│   ├── register.html           注册
-│   └── admin.html              后台管理
+├── .github/
+│   └── workflows/
+│       └── pages.yml           将 frontend/html/index.html 发布为 Pages 根入口
 │
-├── css/                        样式（1 个统一入口 + 1 个全局 + 8 个页面级，按需拆分不硬凑）
-│   ├── niziwei.css             统一入口（文件名为本人姓名全拼），10 个页面第一行都引它
-│   ├── global.css              全局：变量 / 重置 / 顶栏 / 按钮 / 卡片 / 页脚 / 深色模式
-│   ├── index.css               首页
-│   ├── category.css            栏目首页
-│   ├── search.css              搜索
-│   ├── subscriptions.css       订阅管理
-│   ├── profile.css             个人中心
-│   ├── player.css              播放器
-│   ├── login.css               登录 + 注册（两页共用一套表单样式）
-│   ├── ai.css                  AI 问答（气泡 / 引用来源 / 底部输入条）
-│   └── admin.css               后台管理
-│
-├── js/                         脚本（2 个公共 + 9 个页面级）
-│   ├── api.js                  接口层：统一请求封装、缓存、鉴权头、格式化工具
-│   ├── common.js               公共：顶栏渲染、登录态、主题切换、页脚、全局交互
-│   ├── index.js                首页
-│   ├── category.js             栏目首页
-│   ├── search.js               搜索
-│   ├── subscriptions.js        订阅管理
-│   ├── profile.js              个人中心
-│   ├── player.js               播放器
-│   ├── login.js                登录
-│   ├── register.js             注册
-│   ├── ai.js                   AI 问答（提问、渲染答案与引用来源）
-│   └── admin.js                后台管理（含知识库面板）
-│
-├── fonts/                      本地字体文件（2 个 woff2，思源黑体子集，SIL OFL 1.1 授权，随项目分发）
-│   ├── niziwei-sans-regular.woff2
-│   └── niziwei-sans-bold.woff2
-│
-├── images/                     本地图片（29 个：18 个 SVG 图标与头像 + 11 张 JPG 封面）
+├── frontend/                   前端静态资源
+│   ├── html/                   页面（10 个）
+│   │   ├── index.html          首页 · 发现
+│   │   ├── ai.html             AI 知识库问答（LLM 实验）
+│   │   ├── category.html       二级 · 栏目首页
+│   │   ├── search.html         搜索
+│   │   ├── subscriptions.html  我的订阅
+│   │   ├── profile.html        我的 · 个人中心
+│   │   ├── player.html         沉浸式播放器（内容铺满 390 画布）
+│   │   ├── login.html          登录
+│   │   ├── register.html       注册
+│   │   └── admin.html          后台管理
+│   │
+│   ├── css/                    样式（1 个统一入口 + 1 个全局 + 8 个页面级，按需拆分不硬凑）
+│   │   ├── niziwei.css         统一入口（文件名为本人姓名全拼），10 个页面第一行都引它
+│   │   ├── global.css          全局：变量 / 重置 / 顶栏 / 按钮 / 卡片 / 页脚 / 深色模式
+│   │   ├── index.css           首页
+│   │   ├── category.css        栏目首页
+│   │   ├── search.css          搜索
+│   │   ├── subscriptions.css   订阅管理
+│   │   ├── profile.css         个人中心
+│   │   ├── player.css          播放器
+│   │   ├── login.css           登录 + 注册（两页共用一套表单样式）
+│   │   ├── ai.css              AI 问答（气泡 / 引用来源 / 底部输入条）
+│   │   └── admin.css           后台管理
+│   │
+│   ├── js/                     脚本（2 个公共 + 9 个页面级）
+│   │   ├── api.js              接口层：统一请求封装、缓存、鉴权头、格式化工具
+│   │   ├── common.js           公共：顶栏渲染、登录态、主题切换、页脚、全局交互
+│   │   ├── index.js            首页
+│   │   ├── category.js         栏目首页
+│   │   ├── search.js           搜索
+│   │   ├── subscriptions.js    订阅管理
+│   │   ├── profile.js          个人中心
+│   │   ├── player.js           播放器
+│   │   ├── login.js            登录
+│   │   ├── register.js         注册
+│   │   ├── ai.js               AI 问答（提问、渲染答案与引用来源）
+│   │   └── admin.js            后台管理（含知识库面板）
+│   │
+│   ├── fonts/                  本地字体文件（2 个 woff2，思源黑体子集，SIL OFL 1.1 授权，随项目分发）
+│   │   ├── niziwei-sans-regular.woff2
+│   │   └── niziwei-sans-bold.woff2
+│   │
+│   └── images/                 本地图片（29 个：18 个 SVG 图标与头像 + 11 张 JPG 封面）
 │
 ├── data/                       种子数据源（5 个 JSON，仅在 init-db.js 生成 seed.sql 时读取；运行时不读 JSON）
 │   ├── podcasts.json
@@ -204,18 +211,18 @@ xiaoyuzhou-app/
 
 | 序号 | 文件 | 层级 | 主要功能 |
 | --- | --- | --- | --- |
-| 0 | `html/ai.html` | 自选（LLM） | 知识库问答：快捷问题、气泡对话、引用来源与相似度、底部固定输入条、大模型 / 降级模式标记 |
-| 1 | `html/index.html` | 一级（首页） | 大标题页头（滚动收起）、搜索入口、分类胶囊（运营入口 + 分类筛选）、左文右图广告位轮播、「为你推荐」横向滑动卡片与「换一批」、「付费节目 · 精品推荐」横幅、「TA 们开始创作新播客」、「宇宙无垠，探索更多分类」收尾、常驻迷你播放条 |
-| 2 | `html/category.html` | 二级 | 「推荐」列表（顶部横向分类卡 + 全部/近期热门 + 只看未订阅 + 播客条目 + 迷你播放条）；**点任意节目直接进 `player.html` 播放该栏目最新一集**，不再单独做栏目详情页 |
-| 3 | `html/search.html` | 自选 | 搜索框 + 返回（无顶栏 / 无 Tab 栏）、搜搜看两列词条、挖分类胶囊、搜索历史（本地存储 + 一键清空）、防抖实时搜索、关键词高亮、分类结果分组、底部迷你播放条（复用全局组件，与其他页面同一套样式） |
-| 4 | `html/subscriptions.html` | 自选 | 我的订阅列表、三种排序、单个取消 / 批量取消订阅 |
-| 5 | `html/profile.html` | 自选 | 用户资料、播放偏好设置、深色模式开关、功能入口、退出登录（点昵称弹出账号菜单） |
-| 6 | `html/player.html` | 自选 | 沉浸式播放：宝丽来封面、波形进度（点击/拖拽/±15·30 秒）、倍速与循环设置、收藏点赞分享、播放列表抽屉、订阅栏目；**全站所有单集入口都跳到这一页**，按 `?id=` 渲染对应单集，左下「i」弹出单集简介与章节抽屉 |
-| 7 | `html/login.html` | 自选 | 图形验证码、记住账号、密码可见性、表单级校验、登录后跳转回原页面 |
-| 8 | `html/register.html` | 自选 | 7 字段表单校验、实时密码强度条、协议勾选、注册即登录；邮箱 / 手机号并排、整页压到一屏 |
-| 9 | `html/admin.html` | 后台 | **电脑端**宽屏布局（左导航 + 右内容）：仪表盘 4 图表 + 三实体（播客 / 单集 / 用户）完整 CRUD、搜索、分页、状态筛选，数据取自 SQLite 真实库，仅管理员可进 |
+| 0 | `frontend/html/ai.html` | 自选（LLM） | 知识库问答：快捷问题、气泡对话、引用来源与相似度、底部固定输入条、大模型 / 降级模式标记 |
+| 1 | `frontend/html/index.html` | 一级（首页） | 大标题页头（滚动收起）、搜索入口、分类胶囊（运营入口 + 分类筛选）、左文右图广告位轮播、「为你推荐」横向滑动卡片与「换一批」、「付费节目 · 精品推荐」横幅、「TA 们开始创作新播客」、「宇宙无垠，探索更多分类」收尾、常驻迷你播放条 |
+| 2 | `frontend/html/category.html` | 二级 | 「推荐」列表（顶部横向分类卡 + 全部/近期热门 + 只看未订阅 + 播客条目 + 迷你播放条）；**点任意节目直接进 `player.html` 播放该栏目最新一集**，不再单独做栏目详情页 |
+| 3 | `frontend/html/search.html` | 自选 | 搜索框 + 返回（无顶栏 / 无 Tab 栏）、搜搜看两列词条、挖分类胶囊、搜索历史（本地存储 + 一键清空）、防抖实时搜索、关键词高亮、分类结果分组、底部迷你播放条（复用全局组件，与其他页面同一套样式） |
+| 4 | `frontend/html/subscriptions.html` | 自选 | 我的订阅列表、三种排序、单个取消 / 批量取消订阅 |
+| 5 | `frontend/html/profile.html` | 自选 | 用户资料、播放偏好设置、深色模式开关、功能入口、退出登录（点昵称弹出账号菜单） |
+| 6 | `frontend/html/player.html` | 自选 | 沉浸式播放：宝丽来封面、波形进度（点击/拖拽/±15·30 秒）、倍速与循环设置、收藏点赞分享、播放列表抽屉、订阅栏目；**全站所有单集入口都跳到这一页**，按 `?id=` 渲染对应单集，左下「i」弹出单集简介与章节抽屉 |
+| 7 | `frontend/html/login.html` | 自选 | 图形验证码、记住账号、密码可见性、表单级校验、登录后跳转回原页面 |
+| 8 | `frontend/html/register.html` | 自选 | 7 字段表单校验、实时密码强度条、协议勾选、注册即登录；邮箱 / 手机号并排、整页压到一屏 |
+| 9 | `frontend/html/admin.html` | 后台 | **电脑端**宽屏布局（左导航 + 右内容）：仪表盘 4 图表 + 三实体（播客 / 单集 / 用户）完整 CRUD、搜索、分页、状态筛选，数据取自 SQLite 真实库，仅管理员可进 |
 
-> 迷你播放条（`js/common.js` 的 `niInitPlayerbar()`）出现在首页 / 推荐 / 搜索 / 订阅四页：**播放键可以反复点击，就地播放、暂停**，不跳页；按钮外圈是一圈进度环，蓝色弧长等于已播占比，播完正好绕满一圈；点封面、标题、列表键或空白处才进当前单集的播放页。
+> 迷你播放条（`frontend/js/common.js` 的 `niInitPlayerbar()`）出现在首页 / 推荐 / 搜索 / 订阅四页：**播放键可以反复点击，就地播放、暂停**，不跳页；按钮外圈是一圈进度环，蓝色弧长等于已播占比，播完正好绕满一圈；点封面、标题、列表键或空白处才进当前单集的播放页。
 >
 > 播放条与播放器页**共用 `localStorage` 里的 `ni_playing` 这一份状态**（含进度、暂停标记、倍速、写入时间戳）：播放条点播放后进入播放器就是播放中并接着走，在播放器里暂停后收起，播放条也停在同一秒；反过来同样成立，两边不会各算一套计时。
 
@@ -333,7 +340,7 @@ node backend/api-test.js
 | 9 | 类名 / 变量 / 函数 / 表名以 `ni_` 开头 | ✅ 全项目统一：CSS class / id `ni_xxx`、CSS 变量 `--ni_xxx`、JS 常量 `ni_XXX`、函数 `ni_Xxx`、表名 `ni_user` 等 |
 | 10 | 根目录有 `AGENTS.md` | ✅ 见 `AGENTS.md` |
 | 11 | 文件头注释含姓名、学号、时间、大模型 | ✅ 所有 HTML / CSS / JS / SQL 文件头部注释齐备 |
-| 12 | 资源全本地，禁用 CDN | ✅ 零外链。图标为**内联 SVG**，图片为本地 SVG，字体为项目自带的 **woff2 子集文件**（`fonts/`，思源黑体 OFL 授权，常规 + 粗体各约 165KB） |
+| 12 | 资源全本地，禁用 CDN | ✅ 零外链。图标为**内联 SVG**，图片为本地 SVG，字体为项目自带的 **woff2 子集文件**（`frontend/fonts/`，思源黑体 OFL 授权，常规 + 粗体各约 165KB） |
 | 13 | 前端原生技术，禁用框架类库 | ✅ 前端无 Bootstrap / Vue / React / jQuery、无构建工具；后端仅在 LLM 实验中使用 Express / multer / pdf-parse / dotenv 四个服务端依赖 |
 
 ### 5.1 JS 效果清单（14 个 / 9 种类型）
@@ -395,7 +402,7 @@ node backend/api-test.js
 - **密码存储**：`crypto.scryptSync(password, salt, 32)`，随机 16 字节 salt（hex 编码），存为 `scrypt$salt$hash` 三段式字符串，**不存明文**；校验时用 `crypto.timingSafeEqual` 比对，防时序攻击。
 - **会话管理**：登录成功后用 `crypto.randomBytes(24)` 生成 48 位十六进制 token 存内存 `Map`，8 小时过期，服务重启后需重新登录（教学项目取舍，见 `AGENTS.md`）。
 - **SQL 注入**：全部使用 `db.prepare(...)` 参数化查询，无字符串拼接 SQL。
-- **路径穿越**：静态文件服务先 `path.normalize(path.join(ROOT, url))` 再校验前缀，越出项目根目录一律 `403`。
+- **路径穿越**：静态资源仅由 `express.static` 托管 `frontend/` 目录，`backend/`、`data/` 等项目根目录其他内容不对外暴露。
 
 ---
 

@@ -2,12 +2,12 @@
 
 ## 项目结构与技术栈
 
-- 前端：项目根目录下的 `html/`、`css/`、`js/`、`fonts/`、`images/`；
+- 前端：`frontend/` 目录，包含 `html/`、`css/`、`js/`、`fonts/`、`images/`；
   原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接；
-  `fonts/` 存放本地字体与 iconfont 图标文件（如果有）。
+  `frontend/fonts/` 存放本地字体与 iconfont 图标文件（如果有）。
 - 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
   所有接口以 `/api/` 为前缀，端口固定为 8421。
-- 使用 `express.static` 托管项目根目录中的前端静态资源。
+- 使用 `express.static` 托管 `frontend/` 目录中的前端静态资源。
 - 后端通过 `cors` 中间件开放全部跨域访问，本配置仅用于课程作业。
 - 后端依赖安装：预先将 npm 源切换为国内镜像：
 
