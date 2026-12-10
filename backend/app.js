@@ -75,13 +75,13 @@ ni_App.use(function (ni_Error, ni_Req, ni_Res, ni_Next) {
   });
 });
 
-ni_App.listen(ni_Port, '127.0.0.1', function () {
+ni_App.listen(ni_Port, 'localhost', function () {
   const ni_Config = ni_LlmConfig();
   console.log('');
   console.log('  小宇宙网站已启动（Express + RESTful MVC）');
-  console.log('  前台首页：http://127.0.0.1:' + ni_Port + '/html/index.html');
-  console.log('  AI 问答： http://127.0.0.1:' + ni_Port + '/html/ai.html');
-  console.log('  管理后台：http://127.0.0.1:' + ni_Port + '/html/admin.html');
+  console.log('  前台首页：http://localhost:' + ni_Port + '/html/index.html');
+  console.log('  AI 问答： http://localhost:' + ni_Port + '/html/ai.html');
+  console.log('  管理后台：http://localhost:' + ni_Port + '/html/admin.html');
   console.log('  LLM 配置：' + (ni_Config.apiKey ? '已读取 API Key' : '未配置 LLM_API_KEY（将降级为本地检索）'));
   console.log('  对话模型：' + ni_Config.model + '　向量模型：' + ni_Config.embedModel);
   console.log('  登录账号：24002120421 / admin123456（管理员）');

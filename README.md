@@ -58,13 +58,13 @@ npm start
 
 ```
   小宇宙网站已启动
-  前台首页：http://127.0.0.1:8421/html/index.html
-  管理后台：http://127.0.0.1:8421/html/admin.html
+  前台首页：http://localhost:8421/html/index.html
+  管理后台：http://localhost:8421/html/admin.html
   登录账号：24002120421 / admin123456（管理员）
              demo / demo123456（普通用户）
 ```
 
-浏览器打开 **<http://127.0.0.1:8421/html/index.html>** 即可。
+浏览器打开 **<http://localhost:8421/html/index.html>** 即可。
 
 > ⚠️ **必须通过服务器访问**。本项目使用 `fetch` 调用同源接口（`/api/*`），直接双击 HTML 文件（`file://` 协议）会因跨域限制导致数据加载失败。
 >
@@ -109,7 +109,7 @@ LLM_EMBED_MODEL=BAAI/bge-m3
 ```
 
 3. 重启 `npm start`，启动日志出现「已读取 API Key」即成功；
-4. 进入后台「知识库」面板上传 TXT / PDF，再打开前台 <http://127.0.0.1:8421/html/ai.html> 提问。
+4. 进入后台「知识库」面板上传 TXT / PDF，再打开前台 <http://localhost:8421/html/ai.html> 提问。
 
 > 对话与向量模型名请以硅基流动控制台的「模型广场」为准，改 `.env` 即可切换，无需改代码。
 > 服务端口固定为 **8421**，不通过环境变量覆盖。

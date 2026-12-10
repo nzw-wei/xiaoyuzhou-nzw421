@@ -20,7 +20,7 @@ const ni_path = require('node:path');
 require('dotenv').config({ path: ni_path.join(__dirname, '.env'), quiet: true });
 const { niLoadFont: ni_LoadFont } = require(ni_path.join(__dirname, 'ttf-glyph.js'));
 
-const ni_Base = 'http://127.0.0.1:8421';
+const ni_Base = 'http://localhost:8421';
 
 let ni_Pass = 0;
 let ni_FailCount = 0;

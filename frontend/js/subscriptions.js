@@ -32,7 +32,8 @@ function ni_RenderSubList() {
         '<button class="ni_sub_import_btn" id="ni_subLoginBtn" type="button">登录 / 注册</button>' +
       '</div>';
     document.querySelector('#ni_subLoginBtn').addEventListener('click', function () {
-      ni_RequireLogin('查看我的订阅');
+      /* 此入口直接进入登录页，不再弹出登录引导弹窗 */
+      window.location.href = 'login.html?redirect=' + encodeURIComponent(ni_GetAuthRedirect());
     });
     return;
   }
