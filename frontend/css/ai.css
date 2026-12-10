@@ -8,7 +8,7 @@
  * 本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
  *
  * 依赖：niziwei.css → global.css 的变量与基础组件
- * 结构：介绍卡 → 对话气泡 → 引用来源 → 底部固定输入条
+ * 结构：介绍卡 → 对话气泡 → 底部固定输入条
  * ================================================================ */
 
 /* ---------------- 一、页面骨架 ---------------- */
@@ -200,47 +200,6 @@
     transform: translateY(-5px);
     opacity: 1;
   }
-}
-
-/* ---------------- 四、引用来源 ---------------- */
-.ni_ai_sources {
-  margin-top: 9px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--ni_color_line);
-}
-
-.ni_ai_sources_title {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 10px;
-  color: var(--ni_color_text_light);
-}
-
-.ni_ai_source {
-  display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding: 6px 9px;
-  border: 1px solid var(--ni_color_line);
-  border-radius: var(--ni_radius_sm);
-  background: var(--ni_color_bg);
-  color: var(--ni_color_text_sub);
-  font-size: 10px;
-  line-height: 1.6;
-  text-align: left;
-  font-family: inherit;
-  cursor: default;
-}
-
-.ni_ai_source b {
-  color: var(--ni_color_primary_deep);
-  font-weight: 600;
-}
-
-.ni_ai_source_score {
-  float: right;
-  color: var(--ni_color_text_light);
-  font-variant-numeric: tabular-nums;
 }
 
 /* 模式标记（大模型 / 原文降级） */

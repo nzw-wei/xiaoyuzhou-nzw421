@@ -8,7 +8,7 @@
  * 流程：
  *   1. 页面加载时请求 GET /api/ai/health，显示知识库与模型状态
  *   2. 用户提问 → POST /api/ai/chat（后端检索 + 调用大模型）
- *   3. 渲染答案气泡、引用来源与生成模式标记
+ *   3. 渲染答案气泡与生成模式标记
  *   4. 请求期间禁用发送按钮，并显示三点跳动占位
  * ================================================================ */
 
@@ -47,24 +47,6 @@ function ni_AiAppendMessage(ni_Role, ni_InnerHtml) {
 function ni_AiAppendLoading() {
   return ni_AiAppendMessage('bot',
     '<span class="ni_ai_dots" aria-label="正在思考"><span></span><span></span><span></span></span>');
-}
-
-/* 引用来源列表 */
-function ni_AiRenderSources(ni_Sources) {
-  if (!ni_Sources || !ni_Sources.length) return '';
-
-  const ni_Items = ni_Sources.map(function (ni_Item, ni_Index) {
-    const ni_Percent = Math.round((Number(ni_Item.score) || 0) * 100);
-    return '<div class="ni_ai_source">' +
-      '<span class="ni_ai_source_score">相似度 ' + ni_Percent + '%</span>' +
-      '<b>[资料' + (ni_Index + 1) + ']</b> ' + ni_EscapeHtml(ni_Item.docName) +
-      ' · 片段 #' + (Number(ni_Item.chunkIndex) + 1) +
-      '</div>';
-  }).join('');
-
-  return '<div class="ni_ai_sources">' +
-    '<span class="ni_ai_sources_title">引用来源</span>' + ni_Items +
-    '</div>';
 }
 
 /* 生成模式标记 */
@@ -115,15 +97,11 @@ async function ni_AiAsk(ni_Question) {
     const ni_Data = await ni_AiChat(ni_QuestionText, 4);
     if (!ni_Bubble) return;
 
-    let ni_Html = ni_AiTextToHtml(ni_Data.answer || '（没有返回内容）');
-    ni_Html += ni_AiRenderSources(ni_Data.sources);
-
+    const ni_Html = ni_AiTextToHtml(ni_Data.answer || '（没有返回内容）');
     const ni_ModeText = ni_AiModeLabel(ni_Data.mode);
-    if (ni_ModeText) {
-      ni_Html += '<span class="ni_ai_mode">' + ni_EscapeHtml(ni_ModeText) + '</span>';
-    }
-
-    ni_Bubble.innerHTML = ni_Html;
+    ni_Bubble.innerHTML = ni_ModeText
+      ? ni_Html + '<span class="ni_ai_mode">' + ni_EscapeHtml(ni_ModeText) + '</span>'
+      : ni_Html;
   } catch (ni_Error) {
     if (ni_Bubble) {
       ni_Bubble.innerHTML = ni_AiTextToHtml('抱歉，回答失败：' + ni_Error.message);

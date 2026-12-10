@@ -13,7 +13,7 @@
 **技术栈严格限定**：前端只用原生 HTML5 + CSS3 + JavaScript（ES6+），**不使用任何框架或第三方库**（无 Bootstrap / Vue / React / jQuery / ECharts）；后端统一使用 Express 路由与控制器，按模型、控制器、路由、鉴权中间件分层，通过 `cors` 开放跨域、`express.static` 托管静态资源，并通过 `multer` + `pdf-parse` 处理知识库文件上传与 PDF 解析。所有图片、图标、字体、样式、脚本均为本地资源（字体为 `frontend/fonts/` 下自带的思源黑体 woff2 子集），**全程不加载任何 CDN 或外部网络资源**。
 
 > **LLM 实验（知识库管理 / RAG）**：新增 `frontend/html/ai.html` 前台问答页与后台「知识库」面板，
-> 支持上传 TXT / PDF → 解析 → 切分 → 硅基流动向量化 → Top-K 检索 → 大模型生成答案并标注引用来源。
+> 支持上传 TXT / PDF → 解析 → 切分 → 硅基流动向量化 → Top-K 检索 → 大模型直接生成答案。
 > 前台首页、分类、搜索、个人、订阅、单集页右下角有可拖动的「vv 星球」悬浮球（`frontend/js/common.js` 的 `niInitAiFab()` 注入，
 > 样式在 `frontend/css/global.css`），点击进入 AI 问答页；拖到任意位置后刷新仍会记住。
 
@@ -143,7 +143,7 @@ xiaoyuzhou-app/
 │   │   ├── profile.css         个人中心
 │   │   ├── player.css          播放器
 │   │   ├── login.css           登录 + 注册（两页共用一套表单样式）
-│   │   ├── ai.css              AI 问答（气泡 / 引用来源 / 底部输入条）
+│   │   ├── ai.css              AI 问答（气泡 / 底部输入条）
 │   │   └── admin.css           后台管理
 │   │
 │   ├── js/                     脚本（2 个公共 + 9 个页面级）
@@ -157,7 +157,7 @@ xiaoyuzhou-app/
 │   │   ├── player.js           播放器
 │   │   ├── login.js            登录
 │   │   ├── register.js         注册
-│   │   ├── ai.js               AI 问答（提问、渲染答案与引用来源）
+│   │   ├── ai.js               AI 问答（提问、渲染答案）
 │   │   └── admin.js            后台管理（含知识库面板）
 │   │
 │   ├── fonts/                  本地字体文件（2 个 woff2，思源黑体子集，SIL OFL 1.1 授权，随项目分发）
@@ -208,7 +208,7 @@ xiaoyuzhou-app/
 
 | 序号 | 文件 | 层级 | 主要功能 |
 | --- | --- | --- | --- |
-| 0 | `frontend/html/ai.html` | 自选（LLM） | 知识库问答：快捷问题、气泡对话、引用来源与相似度、底部固定输入条、大模型 / 降级模式标记 |
+| 0 | `frontend/html/ai.html` | 自选（LLM） | 知识库问答：快捷问题、气泡对话、底部固定输入条、大模型 / 降级模式标记 |
 | 1 | `frontend/html/index.html` | 一级（首页） | 大标题页头（滚动收起）、搜索入口、分类胶囊（运营入口 + 分类筛选）、左文右图广告位轮播、「为你推荐」横向滑动卡片与「换一批」、「付费节目 · 精品推荐」横幅、「TA 们开始创作新播客」、「宇宙无垠，探索更多分类」收尾、常驻迷你播放条 |
 | 2 | `frontend/html/category.html` | 二级 | 「推荐」列表（顶部横向分类卡 + 全部/近期热门 + 只看未订阅 + 播客条目 + 迷你播放条）；**点任意节目直接进 `player.html` 播放该栏目最新一集**，不再单独做栏目详情页 |
 | 3 | `frontend/html/search.html` | 自选 | 搜索框 + 返回（无顶栏 / 无 Tab 栏）、搜搜看两列词条、挖分类胶囊、搜索历史（本地存储 + 一键清空）、防抖实时搜索、关键词高亮、分类结果分组、底部迷你播放条（复用全局组件，与其他页面同一套样式） |
@@ -274,7 +274,7 @@ xiaoyuzhou-app/
 | --- | --- | --- | --- |
 | POST | `/api/ai/summary` | 否 | 传入 `episodeId` 生成单集智能摘要；无 key 时降级为本地摘要 |
 | GET | `/api/ai/health` | 否 | 知识库状态：`llmReady` / 文档数 / 切片数 / 已向量化数 |
-| POST | `/api/ai/chat` | 否 | **RAG 问答**：问题向量化 → 余弦 Top-K → 拼提示词 → 大模型 → 返回 `answer` + `sources` |
+| POST | `/api/ai/chat` | 否 | **RAG 问答**：问题向量化 → 余弦 Top-K → 拼提示词 → 大模型 → 返回 `answer` |
 | POST | `/api/ai/kb/upload` | 管理员 | `multipart/form-data` 上传 TXT / PDF（≤10MB），解析 → 切分 → 向量化入库 |
 | GET | `/api/ai/kb/docs` | 管理员 | 知识库文档分页列表，支持 `kw` 搜索 |
 | GET | `/api/ai/kb/docs/:id/chunks` | 管理员 | 查看某文档的切片内容与是否已向量化 |
@@ -333,7 +333,7 @@ node backend/api-test.js
 | 5 | 登录注册：表单校验 + token 保持 + 密码加密或验证码（至少 1 项） | ✅ **全部实现**：前后端双重格式校验、图形验证码、`crypto.scryptSync` 加盐哈希、localStorage 持久化 token、失效自动跳登录并回跳原页面 |
 | 6 | 后台 ≥ 3 个实体，全 CRUD + 搜索 + 分页 + 未登录拦截 | ✅ 播客 / 单集 / 用户三实体，均含增删改查、关键词搜索、分页、状态筛选；未登录一律 `401` 并跳转登录页 |
 | 7 | 后台仪表盘图表由真实数据驱动 | ✅ 4 张图全部读 `/api/admin/stat/overview`，**Canvas 2D 手写绘制**（柱状图 / 环形图 / 折线图）+ 进度条，无图表库 |
-| 8 | 至少 1 项 LLM 功能 | ✅ **知识库管理（RAG）**：TXT/PDF 上传解析 → 切分 → 向量化 → Top-K 检索 → 大模型生成 + 引用来源（`/api/ai/chat`）；另有单集 AI 摘要。均支持真实大模型与本地降级双模式 |
+| 8 | 至少 1 项 LLM 功能 | ✅ **知识库管理（RAG）**：TXT/PDF 上传解析 → 切分 → 向量化 → Top-K 检索 → 大模型直接生成答案（`/api/ai/chat`）；另有单集 AI 摘要。均支持真实大模型与本地降级双模式 |
 | 9 | 类名 / 变量 / 函数 / 表名以 `ni_` 开头 | ✅ 全项目统一：CSS class / id `ni_xxx`、CSS 变量 `--ni_xxx`、JS 常量 `ni_XXX`、函数 `ni_Xxx`、表名 `ni_user` 等 |
 | 10 | 根目录有 `AGENTS.md` | ✅ 见 `AGENTS.md` |
 | 11 | 文件头注释含姓名、学号、时间、大模型 | ✅ 所有 HTML / CSS / JS / SQL 文件头部注释齐备 |

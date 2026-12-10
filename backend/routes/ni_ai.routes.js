@@ -4,7 +4,7 @@
  * 时间：2026-12-06 | 大模型：Kimi-K3.1-Pro
  *
  * 功能：TXT / PDF 上传解析、文本切分与向量化、Top-K 检索、
- * 大模型问答及引用来源返回；未配置 API Key 时降级为关键词检索。
+ * 大模型问答；未配置 API Key 时降级为关键词检索。
  * 挂载路径：/api/ai。
  * ================================================================ */
 
@@ -256,11 +256,10 @@ async function ni_Retrieve(ni_Question, ni_TopK, ni_Config) {
   return ni_Scored.slice(0, ni_TopK);
 }
 
-/* 拼系统提示词：只依据资料回答 + 标注引用 + 不知道就说不知道 */
+/* 拼系统提示词：只依据资料回答 + 直接给答案 + 不知道就说不知道 */
 function ni_BuildMessages(ni_Question, ni_Contexts) {
-  const ni_Context = ni_Contexts.map(function (ni_Item, ni_Index) {
-    return '[资料' + (ni_Index + 1) + '] 来源：' + ni_Item.niDocName +
-      '（片段 #' + (ni_Item.niChunkIndex + 1) + '）\n' + ni_Item.niContent;
+  const ni_Context = ni_Contexts.map(function (ni_Item) {
+    return ni_Item.niContent;
   }).join('\n\n');
 
   const ni_System =
@@ -269,7 +268,7 @@ function ni_BuildMessages(ni_Question, ni_Contexts) {
     '1. 只使用资料中的信息，不得编造、不得引入资料以外的常识；\n' +
     '2. 如果资料不足以回答，直接回答“知识库里没有找到相关内容，建议换个问法或联系人工客服”，不要猜测；\n' +
     '3. 用简洁的中文回答，条理清晰，必要时分点；\n' +
-    '4. 每个结论后用 [资料1]、[资料2] 的形式标注引用来源。\n\n' +
+    '4. 直接给出最终答案，不要输出 [资料1] 之类的引用标记，也不要说明来源、文件名或检索过程。\n\n' +
     '知识库资料：\n' + (ni_Context || '（当前知识库为空）');
 
   return [
@@ -495,21 +494,10 @@ ni_AiRouter.post('/chat', ni_Express.json({ limit: '64kb' }), async function (ni
     if (!ni_Contexts.length || ni_Contexts[0].niScore <= 0) {
       return ni_AiOk(ni_Res, {
         answer: '知识库里还没有找到相关内容。请先在后台「知识库」面板上传 TXT 或 PDF 资料，再过来提问。',
-        sources: [],
         mode: 'empty',
         model: ni_Config.model
       });
     }
-
-    const ni_Sources = ni_Contexts.map(function (ni_Item) {
-      return {
-        docId: ni_Item.niDocId,
-        docName: ni_Item.niDocName,
-        chunkIndex: ni_Item.niChunkIndex,
-        score: Number(ni_Item.niScore.toFixed(4)),
-        snippet: ni_Item.niContent.slice(0, 120)
-      };
-    });
 
     let ni_Answer = '';
     let ni_Mode = 'fallback';
@@ -547,12 +535,11 @@ ni_AiRouter.post('/chat', ni_Express.json({ limit: '64kb' }), async function (ni
       }
     }
 
-    /* 无 Key 或调用失败：直接把检索到的片段当作答案，并显式说明 */
+    /* 无 Key 或调用失败：直接把检索到的内容当作答案，并显式说明 */
     if (!ni_Answer) {
-      ni_Answer = '当前未配置大模型 API Key（或调用失败），以下是知识库中检索到的原文片段，供你参考：\n\n' +
-        ni_Contexts.map(function (ni_Item, ni_Index) {
-          return '[资料' + (ni_Index + 1) + '] ' + ni_Item.niDocName +
-            '（片段 #' + (ni_Item.niChunkIndex + 1) + '）\n' + ni_Item.niContent;
+      ni_Answer = '当前未配置大模型 API Key（或调用失败），以下是知识库中检索到的相关内容：\n\n' +
+        ni_Contexts.map(function (ni_Item) {
+          return ni_Item.niContent;
         }).join('\n\n');
       ni_Mode = 'fallback';
     }
@@ -562,7 +549,6 @@ ni_AiRouter.post('/chat', ni_Express.json({ limit: '64kb' }), async function (ni
 
     return ni_AiOk(ni_Res, {
       answer: ni_Answer,
-      sources: ni_Sources,
       mode: ni_Mode,
       model: ni_Config.model
     });
