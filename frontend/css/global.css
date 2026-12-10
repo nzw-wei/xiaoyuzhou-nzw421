@@ -509,9 +509,11 @@ body.ni_theme_dark .ni_nav_blur {
   height: 23px;
 }
 
-/* iconfont Symbol 图标：跟随 Tab 文字颜色变化 */
+/* iconfont 图标字体：尺寸与 Tab 文字对齐 */
 .ni_tabbar_icon {
-  fill: currentColor;
+  font-size: 23px;
+  line-height: 23px;
+  height: 23px;
 }
 
 /* 选中态：图标换成实心版，文字与图标一起变成浅蓝 */

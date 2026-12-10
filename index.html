@@ -6,8 +6,7 @@
   作者：倪紫微    学号：24002120421
   创建时间：2026-10-11 09:20
   最后修改：2026-12-03 10:20（按参考图逐像素重排首页）
-  本次修改：2026-12-09 | 大模型：Kimi-K3.1-Pro
-  用途：GitHub Pages 仓库根入口，源文件为 frontend/html/index.html。
+  本次修改：2026-12-06 | 大模型：Kimi-K3.1-Pro
   布局：移动端单列（480px 画布）
         页头大标题（发现 + 星球）
         → 搜索条（占位文案 + 扫描图标）
@@ -22,7 +21,6 @@
 -->
 <html lang="zh-CN">
 <head>
-  <!-- Pages 根入口以 frontend/html/ 为相对链接基准。 -->
   <base href="./frontend/html/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -33,6 +31,7 @@
   <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <!-- 全站统一入口样式表（文件名为本人姓名全拼） -->
   <link rel="stylesheet" href="../css/niziwei.css">
+  <link rel="stylesheet" href="../fonts/ni_iconfont.css">
   <link rel="stylesheet" href="../css/index.css">
 </head>
 <body>
@@ -224,26 +223,15 @@
     <!-- ========== 底部 Tab 栏（移动端主导航，3 项） ========== -->
     <nav class="ni_tabbar" aria-label="主导航">
       <a class="ni_tabbar_item ni_tabbar_item_active" href="index.html">
-        <svg viewBox="0 0 24 24" fill="none">
-          <ellipse cx="12" cy="12" rx="10.1" ry="3.7" transform="rotate(-30 12 12)" stroke="currentColor" stroke-width="1.7"/>
-          <circle cx="12" cy="12" r="7" fill="currentColor"/>
-          <path d="M4.9 15.7c3.5 2.8 9.9 2.1 13.4-2" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
+        <i class="ni_iconfont ni_tabbar_icon ni_icon-a-516935648" aria-hidden="true"></i>
         <span>发现</span>
       </a>
       <a class="ni_tabbar_item" href="subscriptions.html">
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="3.6" y="5" width="16.8" height="11.4" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M8.6 19.6h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <i class="ni_iconfont ni_tabbar_icon ni_icon-a-516935750" aria-hidden="true"></i>
         <span>订阅</span>
       </a>
       <a class="ni_tabbar_item" href="profile.html">
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="8.4" r="3.5" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M5.4 19.4c0-3.6 2.9-5.6 6.6-5.6s6.6 2 6.6 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="18.7" cy="5.3" r="1.9" fill="#f2686e"/>
-        </svg>
+        <i class="ni_iconfont ni_tabbar_icon ni_icon-personal" aria-hidden="true"></i>
         <span>个人</span>
       </a>
     </nav>

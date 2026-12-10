@@ -55,4 +55,6 @@
 
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）；
 - 新页面按实际导航需求设置入口；不要求所有页面都在首页添加超链接。
+- 根目录 `index.html` 是 `frontend/html/index.html` 的 GitHub Pages 发布副本（含
+  `<base href="./frontend/html/">`）；前台页面每次改动后必须同步该副本，保证发布页与本地一致。
 - 首页保留可拖拽的 vv 悬浮球，并使用 localStorage 记忆位置。

@@ -1,0 +1,34 @@
+/* ================================================================
+ * ni_iconfont.css —— iconfont 图标字体（本地化，禁止 CDN 引用）
+ * 姓名：倪紫微 | 学号：24002120421 |
+ * 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+ * 来源：iconfont 项目 5231915，字体文件本地托管
+ * 图标：ni_icon-a-516935648 首页 / ni_icon-a-516935750 订阅 / ni_icon-personal 个人
+ * ================================================================ */
+
+@font-face {
+  font-family: "ni_iconfont";
+  src: url("ni_iconfont.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ni_iconfont {
+  font-family: "ni_iconfont" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ni_icon-a-516935648::before {
+  content: "\e603";
+}
+
+.ni_icon-a-516935750::before {
+  content: "\e604";
+}
+
+.ni_icon-personal::before {
+  content: "\e63f";
+}
